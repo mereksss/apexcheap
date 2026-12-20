@@ -896,16 +896,19 @@ apexcheapHandlePayPalReturn();
  const countSeasonNames=(txt,kind)=>{
   const find=new Set();
   const pieces=txt.split(/\n|[;•|]/);
-  const term=kind==='predator'?'predator|\\bpred\\b':'master|masters';
+  const term=kind==='predator'?'\\bpredator\\b|\\bpred\\b':'\\bmasters?\\b';
   const termRe=new RegExp('(?:'+term+')','i');
   for(const line of pieces){
    if(!termRe.test(line))continue;
    let matchResult;
-   const re=/(?:season|s)\s*(\d{1,2})\b/gi;
+   const re=/\b(?:season|s)\s*(\d{1,2})\b/gi;
    while((matchResult=re.exec(line))!==null) find.add(Number(matchResult[1]));
    // Historical shorthand: "Season 10,12,13,14 Master".
-   const multi=line.match(/(?:season|s)\s*(\d{1,2}(?:\s*[,/&-]\s*\d{1,2})+)\s*(?:master|masters|predator|pred)\b/i);
+   const multi=line.match(/\b(?:seasons?|s)\s*(\d{1,2}(?:\s*[,/&-]\s*\d{1,2})+)\s*(?:master|masters|predator|pred)\b/i);
    if(multi){for(const n of multi[1].match(/\d{1,2}/g)||[]) find.add(Number(n));}
+   // Lists such as "Master: Season 17, 22, 25, 26, 29 & 30" or "Season 30, 27, 17 & 12 - Master".
+   const listRe=/\b(?:seasons?|s)\s*(\d{1,2}(?:\s*(?:,|&|and|\/)\s*\d{1,2})+)/gi;
+   let lm;while((lm=listRe.exec(line))!==null){for(const n of lm[1].match(/\d{1,2}/g)||[]) find.add(Number(n));}
   }
   return [...find].sort((a,b)=>a-b);
  };
@@ -944,8 +947,8 @@ apexcheapHandlePayPalReturn();
   vals.legends=metric(a,txt,['legends','unlocked_legends'],[/\bunlocked\s*legends?\s*[:#\-–]+\s*(\d[\d,]*)/i,/\b(\d[\d,]*)\s*unlocked\s*legends?\b/i]);
   const predSeasons=countSeasonNames(txt,'predator');
   const masterSeasons=countSeasonNames(txt,'master');
-  vals.predatorSeasons=predSeasons.length?predSeasons.join(', '):metric(a,txt,['predator_seasons'],[]);
-  vals.masterSeasons=masterSeasons.length?masterSeasons.join(', '):metric(a,txt,['master_seasons'],[]);
+  vals.predatorSeasons=predSeasons.length?predSeasons.map(n=>'S'+n).join(', '):metric(a,txt,['predator_seasons'],[]);
+  vals.masterSeasons=masterSeasons.length?masterSeasons.map(n=>'S'+n).join(', '):metric(a,txt,['master_seasons'],[]);
   vals.predatorFinishes=predSeasons.length?String(predSeasons.length):'';
   vals.masterFinishes=masterSeasons.length?String(masterSeasons.length):'';
   vals.heirlooms=metric(a,txt,['heirloom_count','heirlooms'],[/(\d+)\s*heirlooms?\b/i,/\bheirlooms?\s*[:#\-–]+\s*(\d+)/i]);

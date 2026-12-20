@@ -157,3 +157,99 @@ body{line-height:1.5}
 .quote-only-label{font:700 13px/1 var(--f-cond)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)!important}
 .drawer-item-right .manual-review{font-size:13px}
 @media(max-width:700px){.select-wrap select{font-size:14px;padding-left:10px;min-width:0}.toolbar-button{font-size:13px;padding:0 10px}}
+
+/* =====================================================================
+   Gold unification — every Studio item shares the heirloom look:
+   warm gold glow behind the art box, contained art at the same size,
+   gold-edged plates and emblems for items that have no picture yet.
+   (No pictures are invented: cards without art stay honest, symbolic plates.)
+   ===================================================================== */
+.cosmetic-card[data-tone] .card-art:not(:has(.card-real-art)){
+  background:
+    radial-gradient(ellipse at 50% 66%,rgba(246,195,83,.15),transparent 68%),
+    radial-gradient(circle at 80% 6%,rgba(246,195,83,.05),transparent 55%),
+    #1b1c20;
+}
+/* diamond frame: same gold line on every card without art */
+.cosmetic-card[data-tone] .card-art:not(:has(.card-real-art)):before{border-color:rgba(246,195,83,.30)}
+.cosmetic-card[data-tone] .card-art:not(:has(.card-real-art)):after{border-color:rgba(246,195,83,.14)}
+
+/* emblem (prestige, artifacts, passes, mythic guns, events, rare skins) */
+.cosmetic-card[data-tone] .art-symbol{
+  font-size:58px;color:var(--gold);
+  text-shadow:0 0 26px rgba(246,195,83,.34),0 6px 14px rgba(0,0,0,.6);
+  transform:translateY(-4px);
+}
+.cosmetic-card[data-tone] .art-monogram{color:var(--gold);opacity:.07}
+.cosmetic-card[data-tone] .card-art small{color:#8d8675;letter-spacing:.16em}
+
+/* rank / season / weapon plate (ranked badges, reactive weapons, battle passes) */
+.cosmetic-card[data-tone] .card-lens-mark{
+  width:132px;height:100px;top:56%;
+  border:1px solid rgba(246,195,83,.40);
+  background:radial-gradient(circle at 50% 28%,rgba(246,195,83,.13),transparent 72%),linear-gradient(155deg,#2a2419,#17161a);
+  box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 0 24px rgba(246,195,83,.07);
+}
+.cosmetic-card[data-tone] .card-lens-mark:before,.cosmetic-card[data-tone] .card-lens-mark:after{background:linear-gradient(90deg,transparent,rgba(246,195,83,.34),transparent)}
+.cosmetic-card[data-tone] .card-lens-mark .plate-small{font-size:11px;color:var(--gold);letter-spacing:.2em;margin-bottom:8px}
+.cosmetic-card[data-tone] .card-lens-mark .plate-small{margin-bottom:6px}
+.cosmetic-card[data-tone] .card-lens-mark .plate-icon{font-size:26px}
+.cosmetic-card[data-tone] .card-lens-mark .plate-title{font-size:12.5px;max-width:118px;margin-top:6px;color:#fbf0d6;letter-spacing:0;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+/* rank colour stays on the icon (it identifies the tier); the plate gets a faint tint of it */
+.cosmetic-card[data-rank="Apex Predator"] .card-lens-mark{background:radial-gradient(circle at 50% 28%,rgba(236,147,128,.17),transparent 72%),linear-gradient(155deg,#2c2118,#17161a)}
+.cosmetic-card[data-rank="Master"] .card-lens-mark{background:radial-gradient(circle at 50% 28%,rgba(189,172,249,.15),transparent 72%),linear-gradient(155deg,#272235,#17161a)}
+.cosmetic-card[data-rank="Diamond"] .card-lens-mark{background:radial-gradient(circle at 50% 28%,rgba(142,214,233,.14),transparent 72%),linear-gradient(155deg,#1f2d30,#17161a)}
+
+/* detail window: items without a picture get the same tall gold stage as the heirlooms */
+.modal-top:not(:has(.modal-real-art)){
+  height:265px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 58%,rgba(246,195,83,.16),transparent 68%),#1b1b1d;
+}
+.modal-top:not(:has(.modal-real-art)):before,.modal-top:not(:has(.modal-real-art)):after{
+  content:'';position:absolute;left:50%;top:50%;border:1px solid rgba(246,195,83,.26);transform:translate(-50%,-50%) rotate(45deg);pointer-events:none;
+}
+.modal-top:not(:has(.modal-real-art)):before{width:178px;height:178px}
+.modal-top:not(:has(.modal-real-art)):after{width:124px;height:124px;border-color:rgba(246,195,83,.14)}
+.modal-top:not(:has(.modal-real-art))>span{
+  position:relative;z-index:1;font-size:92px;color:var(--gold);
+  text-shadow:0 0 34px rgba(246,195,83,.36),0 8px 18px rgba(0,0,0,.6);
+}
+
+@media(max-width:560px){
+  .cosmetic-card[data-tone] .art-symbol{font-size:44px}
+  .cosmetic-card[data-tone] .card-lens-mark{width:112px;height:88px}
+  .cosmetic-card[data-tone] .card-lens-mark .plate-icon{font-size:22px}
+  .cosmetic-card[data-tone] .card-lens-mark .plate-title{font-size:11px;max-width:98px}
+  .modal-top:not(:has(.modal-real-art)){height:215px}
+  .modal-top:not(:has(.modal-real-art))>span{font-size:72px}
+}
+
+/* "New in archive" tag sits bottom-right so it never covers a plate or emblem */
+.cosmetic-card .card-new{top:auto;bottom:9px;left:auto;right:10px;font-size:10px;padding:5px 8px;z-index:4}
+
+/* category chip: leave room for the + button only */
+.cosmetic-card .card-type{max-width:calc(100% - 56px)}
+@media(max-width:560px){
+  .cosmetic-card .card-type{font-size:7.5px;letter-spacing:.04em;padding:5px 6px}
+  .cosmetic-card .card-new{font-size:0;padding:4px 7px;bottom:8px;right:8px}
+  .cosmetic-card .card-new:after{content:'NEW';font:700 10px/1 var(--f-cond);letter-spacing:.14em}
+}
+
+/* Pictures from the wiki (studio-art): same contained gold look as the heirlooms.
+   "RESEMBLING ART" marks a closest-real-picture card so it is never mistaken for the item's own image. */
+.art-note{position:absolute;left:10px;bottom:9px;z-index:6;pointer-events:none;
+  font:600 10.5px/1 var(--f-cond);letter-spacing:.16em;color:#b4aa8f;
+  background:rgba(14,14,16,.78);border:1px solid rgba(246,195,83,.24);padding:4px 7px 3px;border-radius:2px}
+.modal-top .art-note{left:16px;bottom:13px;font-size:11px;color:#b4aa8f}
+@media(max-width:560px){.art-note{left:8px;bottom:7px;font-size:9.5px;letter-spacing:.12em;padding:3px 5px 2px}.modal-top .art-note{left:12px;bottom:10px}}
+.modal-top:has(.modal-real-art)>.art-note{opacity:1}
+/* wiki pictures are tight cut-outs: leave room for the category chip, the + button and the note */
+.cosmetic-card.is-wiki-art .card-real-art{padding:30px 22px 26px}
+.modal-real-art.is-wiki-art{padding:22px 40px 30px}
+@media(max-width:560px){.cosmetic-card.is-wiki-art .card-real-art{padding:28px 14px 24px}.modal-real-art.is-wiki-art{padding:16px 26px 26px}}
+/* wide weapon renders use the full card width; tall figure renders use the full card height */
+.cosmetic-card.is-wiki-art .card-real-art.wiki-wide{padding:32px 9px 28px}
+.cosmetic-card.is-wiki-art .card-real-art.wiki-tall{padding:29px 20px 10px}
+.modal-real-art.is-wiki-art.wiki-wide{padding:26px 20px 34px}
+.modal-real-art.is-wiki-art.wiki-tall{padding:14px 40px 12px}
+@media(max-width:560px){.cosmetic-card.is-wiki-art .card-real-art.wiki-wide{padding:30px 6px 26px}.cosmetic-card.is-wiki-art .card-real-art.wiki-tall{padding:30px 12px 8px}.modal-real-art.is-wiki-art.wiki-wide{padding:20px 10px 30px}.modal-real-art.is-wiki-art.wiki-tall{padding:12px 30px 10px}}
