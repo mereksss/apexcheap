@@ -3,13 +3,13 @@
 "use strict";
 const $=id=>document.getElementById(id),R=Math,mq=q=>matchMedia(q).matches;
 const still=mq("(prefers-reduced-motion: reduce)");
-const ART=(window.AC_ART||[]).map(a=>({src:"./"+a[0],name:new RegExp(a[1],"i"),legend:a[2]?new RegExp(a[2],"i"):null,h:a[3],w:a[4],hh:a[5],ang:a[6],s:a[7],group:/^assets/.test(a[0])?a[0].split("/")[2].split("-")[0]:""}));
-const RANK={predator:{src:"./studio-art/ranked-tier7-apex-predator.webp",h:22,w:400,hh:400,ang:null},master:{src:"./studio-art/ranked-tier6-master.webp",h:300,w:400,hh:400,ang:null}};
+const ART=(window.AC_ART||[]).map(a=>({src:"./"+a[0],name:new RegExp(a[1],"i"),legend:a[2]?new RegExp(a[2],"i"):null,h:a[3],w:a[4],hh:a[5],ang:a[6],s:a[7],label:a[8],id:a[0].split("/").pop().replace(".webp",""),group:/^assets/.test(a[0])?a[0].split("/")[2].split("-")[0]:""}));
+const RANK={predator:{label:"Predator badge",src:"./studio-art/ranked-tier7-apex-predator.webp",h:22,w:400,hh:400,ang:null},master:{label:"Master badge",src:"./studio-art/ranked-tier6-master.webp",h:300,w:400,hh:400,ang:null}};
 const looks=new Map();
 function find(a){
  const details=String(a.details||""),title=String(a.title||"");
  const all=(title+"\n"+details).replace(/[^·•\n]*\bkills?\b[^·•\n]*/gi," ");
- const myth=title+"\n"+((details.match(/^MYTHICS[^\n]*\n([\s\S]*?)(\n\s*\n|$)/m)||[])[1]||"");
+ const myth=title+"\n"+APEX.section(a,"MYTHICS");
  const named=ART.map(x=>({x,at:all.search(x.name)})).filter(o=>o.at>=0).sort((p,q)=>(q.x.group?1:0)-(p.x.group?1:0)||p.at-q.at).map(o=>o.x);
  const groups=new Set(named.map(x=>x.group).filter(Boolean));
  const byLegend=ART.filter(x=>x.legend&&!groups.has(x.group)).map(x=>({x,at:myth.search(x.legend)})).filter(o=>o.at>=0).sort((p,q)=>p.at-q.at).map(o=>o.x);
@@ -23,7 +23,7 @@ function assign(list){
   if(k>0)items=[items[k],...items.filter((_,i)=>i!==k)];
   if(!items.length){const r=ac8Rank(a);items=[RANK[r]||{src:(ac19ImageList(a)[0]||"./assets/logo-112.webp"),h:345,w:1120,hh:630,ang:null}]}
   const twin=used.has(items[0].src);used.add(items[0].src);
-  looks.set(Number(a.id),{items:items.slice(0,3),h:(items[0].h+(twin?70:0))%360});
+  looks.set(Number(a.id),{all:items,items:items.slice(0,3),h:(items[0].h+(twin?70:0))%360});
  }
 }
 const look=id=>looks.get(Number(id))||{items:[],h:345};
@@ -41,12 +41,16 @@ window.acFacts=function(a){
 };
 
 /* ---------------------------------------------------------------- rows */
+window.acSeasonList=function(a,max){
+ const all=Object.entries(APEX.seasons(a)).map(([n,v])=>({n:Number(n),...v})).sort((p,q)=>(q.kind==="predator")-(p.kind==="predator")||q.n-p.n),show=all.slice(0,max);
+ return show.length?`<ul class="seas">${show.map(s=>`<li title="Season ${s.n}${APEX.NAMES[s.n]?": "+APEX.NAMES[s.n]:""}"><img src="${APEX.badge(s.kind,s.n)}" alt="${s.kind==="predator"?"Predator":"Master"}" loading="lazy" width="46" height="46"><span>S${s.n}${s.place?` <b>#${s.place}</b>`:""}</span></li>`).join("")}${all.length>max?`<li class="more">+${all.length-max}</li>`:""}</ul>`:"";
+};
 window.acCardHtml=function(a){
- const id=Number(a.id),l=lines(a),e=marketEscape,shot=ac19ImageList(a)[0]||"",vid=acListingVideo(a);
+ const id=Number(a.id),l=lines(a),e=marketEscape,shot=ac19ImageList(a)[0]||"",vid=acListingVideo(a),f=acFacts(a),lead=APEX.leads(id)[0],hasS=Object.keys(APEX.seasons(a)).length;
  return `<article class="band live-account-card" data-account-id="${id}" tabindex="0" style="--h:${look(id).h};view-transition-name:b${id}" aria-label="View ${e(a.title)}, ${money(a.price)}">`+
- `<div class="band-copy"><h2>${e(l[0]||"Apex account")}${l[1]?`<small>${e(l.slice(1).join(" "))}</small>`:""}</h2><p>${acFacts(a).map(e).join("<br>")}</p></div>`+
+ `<div class="band-copy"><h2>${e(l[0]||"Apex account")}${l[1]?`<small>${e(l.slice(1).join(" "))}</small>`:""}</h2>${acSeasonList(a,innerWidth<=700?4:6)}<p>${[f[0],hasS?"":f[1],e(String(a.platform||"").replace(/\s*·\s*/g,", "))].filter(Boolean).join(". ")}</p></div>`+
  `<div class="band-mid"><div class="band-art" aria-hidden="true"></div>${shot?`<div class="band-show" data-vid="${e(vid)}"><img src="${e(shot)}" alt="" loading="lazy" decoding="async"></div>`:""}</div>`+
- `<div class="band-buy"><span class="band-price">${money(a.price)}</span><button type="button" class="go live-buy" data-buy-id="${id}">Buy account</button></div></article>`;
+ `<div class="band-buy">${lead?`<span class="lead">${lead}</span>`:""}<span class="band-price">${money(a.price)}</span><button type="button" class="go live-buy" data-buy-id="${id}">Buy account</button></div></article>`;
 };
 function hang(){
  document.querySelectorAll(".band").forEach(b=>{
@@ -60,6 +64,7 @@ function hang(){
  });
 }
 window.acAfterRender=function(){
+ if(APEX.list().length)$("stockTitle").textContent=`${APEX.list().length} Apex Legends accounts`;
  hang();
  if(!mq("(hover:hover)"))return;
  document.querySelectorAll(".band").forEach(b=>{
@@ -74,7 +79,7 @@ const stage=$("stage"),holder=$("stageItems"),title=$("stageTitle"),rail=$("stag
 let list=[],cur=-1,groups=new Map(),raf=0,last=0,seen=true,auto=0,tx=0,ty=0,mx=0,my=0,drag=null,out=0,hue=20;
 function build(i){
  if(groups.has(i))return groups.get(i);
- const g={p:0,v:0,t:0,els:look(list[i].id).items.map((it,k)=>{const im=new Image();im.src=it.src;im.alt="";im.draggable=false;holder.appendChild(im);return{im,it,k}})};
+ const g={p:0,v:0,t:0,els:look(list[i].id).items.slice(0,stage.clientWidth<=700?1:3).map((it,k)=>{const im=new Image();im.src=it.src;im.alt="";im.draggable=false;holder.appendChild(im);return{im,it,k}})};
  groups.set(i,g);size(g);return g;
 }
 function size(g){
@@ -103,7 +108,7 @@ function tick(now){
  raf=0;const dt=R.min(.032,(now-last)/1000||.016);last=now;
  groups.forEach((g,i)=>{if(drag&&i===cur)return;g.v+=((g.t-g.p)*92-g.v*13.5)*dt;g.p+=g.v*dt});
  tx+=(mx-tx)*R.min(1,dt*6);ty+=(my-ty)*R.min(1,dt*6);
- paint(now);if(seen&&!document.hidden)raf=requestAnimationFrame(tick);
+ stage.style.setProperty("--tx",tx.toFixed(3));stage.style.setProperty("--ty",ty.toFixed(3));paint(now);if(seen&&!document.hidden)raf=requestAnimationFrame(tick);
 }
 function wake(){if(!raf&&!still){last=performance.now();raf=requestAnimationFrame(tick)}}
 function write(a){
@@ -123,13 +128,17 @@ function go(i,dir=1,vel=0){
  if(prev){prev.t=-dir*1.5;prev.v+=vel}
  g.p=dir*1.2;g.v=vel*.5;g.t=0;cur=i;
  {let h=look(a.id).h;hue+=((h-hue)%360+540)%360-180;stage.style.setProperty("--h",hue)}write(a);
- $("stagePrice").textContent=money(a.price);$("stageFacts").textContent=acFacts(a).join(". ")+".";
+ closeRing();sweep(dir);$("stagePrice").textContent=money(a.price);$("stageSeas").innerHTML=acSeasonList(a,stage.clientWidth<=700?3:5);{const f=acFacts(a);if(Object.keys(APEX.seasons(a)).length)f.splice(1,1);$("stageFacts").textContent=f.join(". ")+"."};
  [...rail.children].forEach((b,n)=>b.setAttribute("aria-current",String(n===i)));
  const b=rail.children[i];if(b&&rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:b.offsetLeft-rail.clientWidth/2+b.offsetWidth/2,behavior:first?"auto":"smooth"});
  build((i+1)%list.length);groups.forEach((x,n)=>{if(n!==i&&x!==prev){x.p=x.t=3}});if(still){groups.forEach(x=>x.p=x.t);paint(0)}wake();
 }
-function hold(){auto&&clearInterval(auto);auto=0;rail.classList.remove("auto")}
-function startAuto(){if(still||list.length<2)return;rail.classList.add("auto");auto=setInterval(()=>{if(seen&&!document.hidden&&!document.body.classList.contains("modal-open"))go(cur+1)},7000)}
+/* the ring closes on the account while its turn runs out */
+const ring=$("stageRing");
+function closeRing(){if(still)return;ring.getAnimations().forEach(x=>x.cancel());if(auto)ring.animate([{transform:"translate(-50%,-50%) scale(1.75)",opacity:0},{opacity:1,offset:.08},{transform:"translate(-50%,-50%) scale(.52)",opacity:1}],{duration:7000,easing:"linear",fill:"forwards"})}
+function sweep(d){if(still)return;stage.querySelectorAll(".slab").forEach((b,i)=>b.animate([{translate:`${d*(70+i*26)}vw 0`},{translate:"0 0"}],{duration:900+i*130,easing:"cubic-bezier(.16,1,.3,1)"}))}
+function hold(){auto&&clearInterval(auto);auto=0;rail.classList.remove("auto");ring.getAnimations().forEach(x=>{x.playState==="running"&&x.pause()});ring.classList.add("off")}
+function startAuto(){if(still||list.length<2)return;rail.classList.add("auto");ring.classList.remove("off");auto=setInterval(()=>{if(seen&&!document.hidden&&!document.body.classList.contains("modal-open"))go(cur+1)},7000);closeRing()}
 function open(){if(list[cur])openAccountDetails(list[cur].id)}
 holder.addEventListener("pointerdown",e=>{if(e.button)return;hold();drag={x:e.clientX,t:e.timeStamp,x0:e.clientX,v:0};holder.setPointerCapture(e.pointerId);wake()});
 holder.addEventListener("pointermove",e=>{if(!drag)return;const g=groups.get(cur),W=stage.clientWidth,dt=R.max(1,e.timeStamp-drag.t);drag.v=.6*drag.v+.4*((e.clientX-drag.x)/W/dt*1000);drag.x=e.clientX;drag.t=e.timeStamp;g.p=(e.clientX-drag.x0)/W;g.v=0;if(still)paint(0)});
@@ -144,11 +153,13 @@ new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()}).observe(
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake()});
 
 /* called before the rows are drawn, then once after */
-window.acBeforeLoad=assign;
+window.acBeforeLoad=l=>{APEX.load(l);assign(l)};
+window.AC={ART,look,money,lines,turn,box,still,go:id=>go(list.findIndex(a=>a.id===id))};
 window.acAfterLoad=function(accounts){
  list=[...accounts].sort((a,b)=>b.id-a.id).slice(0,12);hold();groups.forEach(g=>g.els.forEach(e=>e.im.remove()));groups.clear();cur=-1;
  rail.replaceChildren(...list.map((a,i)=>{const b=document.createElement("button"),im=new Image(),p=document.createElement("b");b.type="button";b.setAttribute("aria-label",a.title);im.src=look(a.id).items[0].src;im.alt="";p.textContent=money(a.price);b.append(document.createElement("i"),im,p);b.onclick=()=>{hold();go(i,i>cur?1:-1)};return b}));
  $("stockTitle").textContent=accounts.length?`${accounts.length} Apex Legends accounts`:"Apex Legends accounts";
+ if(window.acReady)window.acReady(list);
  if(!list.length){title.className="stage-title wide";title.style.fontSize="clamp(44px,8vw,130px)";title.textContent="Next drop soon";$("stageLine").hidden=true;return}
  $("stageLine").hidden=false;
  (document.fonts&&document.fonts.load?document.fonts.load('900 100px Archivo').catch(()=>{}):Promise.resolve()).then(()=>{go(0);startAuto()});

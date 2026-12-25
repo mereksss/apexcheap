@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="apple-touch-icon" href="./apexcheaplogo.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v100-stage">
+<meta name="apexcheap-build" content="v110-ring">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
@@ -45,33 +45,52 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=101">
-<link rel="stylesheet" href="./assets/store.css?v=101">
+<link rel="stylesheet" href="./assets/site.css?v=110">
+<link rel="stylesheet" href="./assets/store.css?v=110">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
 <header class="ac-header">
   <div class="ac-wrap ac-nav-frame">
     <a aria-label="APEXCHEAP home" class="ac-brand" href="#top"><span aria-hidden="true" class="ac-brand-mark"><img alt="" src="./assets/logo-112.webp" width="40" height="40"></span><span class="ac-brand-name">APEXCHEAP</span></a>
-    <nav aria-label="Main" class="ac-nav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a></nav>
+    <nav aria-label="Main" class="ac-nav"><a href="#find">Find yours</a><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a></nav>
     <a class="go quiet" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a>
     <button aria-controls="acMobileNav" aria-expanded="false" aria-label="Open menu" class="ac-menu" id="acMenu" type="button"><span></span><span></span></button>
   </div>
-  <nav aria-label="Menu" class="ac-mobile-nav" hidden id="acMobileNav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav>
+  <nav aria-label="Menu" class="ac-mobile-nav" hidden id="acMobileNav"><a href="#find">Find yours</a><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav>
 </header>
 
 <main>
 <section aria-label="Accounts on show" class="stage" id="stage"><span id="top"></span>
+  <i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i><div class="stage-ring" id="stageRing"></div>
   <p class="stage-title" id="stageTitle" aria-live="off"></p>
   <div class="stage-items" id="stageItems" aria-hidden="true"></div>
   <div class="stage-foot">
     <div class="stage-line" id="stageLine" hidden>
+      <div id="stageSeas" style="flex-basis:100%"></div>
       <span class="stage-price" id="stagePrice"></span>
       <p class="stage-facts" id="stageFacts"></p>
       <div class="stage-cta"><button class="go" id="stageBuy" type="button">Buy account</button><button class="go quiet" id="stageView" type="button">View details</button></div>
     </div>
     <div class="rail" id="stageRail" role="group" aria-label="Choose an account"></div>
   </div>
+</section>
+
+<section aria-labelledby="findTitle" class="find" id="find" hidden>
+  <div class="find-ask">
+    <h2 class="wide" id="findTitle">Close the ring</h2>
+    <div><span class="q">Which heirlooms must it have?</span><div class="legends" id="legends" role="group" aria-label="Heirlooms"></div></div>
+    <div class="find-row">
+      <div><span class="q">Rank badge</span><div class="seg" id="ringRank" role="group" aria-label="Rank badge"><button type="button" data-rank="" aria-pressed="true">Any</button><button type="button" data-rank="predator" aria-pressed="false">Predator</button><button type="button" data-rank="master" aria-pressed="false">Master</button></div></div>
+      <div><label for="ringSeason">From season</label><select id="ringSeason"></select></div>
+    </div>
+    <div class="find-row">
+      <div><label for="ringBudget">Budget <output id="ringBudgetOut">Any price</output></label><input id="ringBudget" type="range"></div>
+      <div><label for="ringPlat">Where you play</label><select id="ringPlat"><option value="">Anywhere</option><option value="pc">PC</option><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="switch">Switch</option></select></div>
+    </div>
+    <button class="find-reset" id="ringReset" type="button" hidden>Open the ring again</button>
+  </div>
+  <div class="ring-side"><div class="ring-map" id="ringMap"><canvas id="ringTerrain" aria-hidden="true"></canvas><div class="ring-zone" id="ringZone"></div><div id="ringTokens"></div></div><div class="ring-out" id="ringOut" aria-live="polite"></div></div>
 </section>
 
 <section class="stock" id="accounts">
@@ -89,6 +108,11 @@
     </div>
   </div>
   <div class="inventory" id="liveInventory" aria-live="polite"><p class="stock-none">Loading accounts</p></div>
+</section>
+
+<section aria-labelledby="recordTitle" class="record" id="record" hidden>
+  <div class="record-head"><h2 class="wide" id="recordTitle">Ranked record</h2><p>Every Predator and Master season in stock. Pick a season to find accounts with that badge. Predator goes to the top 750 players on each platform, and from Season 32 EA gives the badge only to the top 750 Grandmasters at the end of a season.</p></div>
+  <div class="record-t" id="recordTable"></div>
 </section>
 
 <section aria-labelledby="wallTitle" class="wall" id="wall">
@@ -129,7 +153,7 @@
     <button aria-label="Close listing details" class="account-modal-close" type="button">×</button>
     <div class="account-modal-grid">
       <div class="ac-gallery">
-        <div class="account-modal-media" id="accountModalMedia"></div>
+        <div class="inspect" id="inspect"></div><div class="inspect-tabs" id="inspectTabs"></div><div class="account-modal-media" id="accountModalMedia"></div>
         <div class="ac-gallery-nav" hidden id="acGalleryNav"><button aria-label="Previous image" id="acGalleryPrev" type="button">‹</button><span id="acGalleryCount"></span><button aria-label="Next image" id="acGalleryNext" type="button">›</button></div>
         <div class="ac-gallery-thumbs" id="acGalleryThumbs"></div>
         
@@ -149,7 +173,7 @@
         <div class="ac14-modal-extracts">
           <div class="ac14-summary-grid" id="ac14ModalSummary"></div>
           </div>
-        <div class="account-description"><div class="account-description-label">Full account description</div><div id="accountModalDescription"></div></div>
+        <ul class="inspect-leads" id="inspectLeads"></ul><div class="inspect-seas" id="inspectSeas"></div><p class="inspect-packs" id="inspectPacks">Opening Apex Packs yourself, one set of heirloom shards can take up to 500 packs.</p><div class="inspect-nav"><button class="go quiet" id="inspectPrev" type="button">Previous</button><button class="go quiet" id="inspectNext" type="button">Next account</button><button class="go quiet" id="inspectLink" type="button">Copy link</button></div><div class="account-description"><div class="account-description-label">Full account description</div><div id="accountModalDescription"></div></div>
         <div class="account-modal-actions">
           <a class="btn btn-dark" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch showcase</a>
           <button class="btn btn-red" id="accountModalBuy" type="button">Buy account</button>
@@ -242,7 +266,8 @@
   </div>
 </div>
 
-<script src="./assets/art.js?v=101"></script>
+<script src="./assets/art.js?v=110"></script>
+<script src="./assets/apex.js?v=110"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -789,7 +814,7 @@ apexcheapHandlePayPalReturn();
   const summ=document.getElementById('ac14ModalSummary');
   const highlights=document.getElementById('ac14ModalHighlights');
   const specs=document.getElementById('ac15ModalSpecifications');
-  const preview=[['kills','Kills'],['legendary','Legendary skins'],['heirlooms','Heirlooms'],['predatorPlacement','Predator placement'],['predatorSeasons','Predator seasons'],['masterSeasons','Master seasons'],['battlepass','Battle pass'],['badges','Badges']].filter(([key])=>data[key]);
+  const preview=[['kills','Kills'],['legendary','Legendary skins'],['heirlooms','Heirlooms'],['battlepass','Battle pass'],['badges','Badges']].filter(([key])=>data[key]);
   if(summ){summ.innerHTML=preview.length?preview.slice(0,6).map(([key,label])=>`<div class="ac14-summary-item"><span>${label}</span><strong>${esc(data[key])}${key==='predatorPlacement'?'':' '}</strong></div>`).join(''):'<div class="ac14-summary-item"><span>OVERVIEW</span><strong>VIEW DETAILS BELOW</strong></div>';}
   if(highlights){const arr=data.highlights.slice(0,7);highlights.innerHTML=arr.length?arr.map(v=>`<li>${esc(v)}</li>`).join(''):'<li>See the complete account description below for the available details.</li>';}
   if(specs){
@@ -906,6 +931,7 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script src="./assets/store.js?v=101"></script>
+<script src="./assets/store.js?v=110"></script>
+<script src="./assets/ring.js?v=110"></script>
 </body>
 </html>

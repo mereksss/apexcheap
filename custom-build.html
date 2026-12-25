@@ -132,7 +132,7 @@
 </style>
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="preload" href="./assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/studio-theme.css"><link rel="stylesheet" href="./assets/pages.css?v=101"></head>
+<link rel="stylesheet" href="./assets/studio-theme.css"><link rel="stylesheet" href="./assets/pages.css?v=110"></head>
 <body>
 <header class="site-header"><a href="./index.html" class="logo" aria-label="APEXCHEAP storefront"><span class="mark"><img src="./assets/logo-112.webp" alt="" onerror="this.remove()"></span><span class="logo-word">APEX<b>CHEAP</b></span><span class="header-divide"></span><span class="studio-badge">CUSTOM STUDIO</span></a><div class="header-right"><nav class="ac-snav" aria-label="Primary navigation"><a href="./index.html#accounts">Accounts</a><a href="./custom-build.html" aria-current="page">Custom build</a><a href="./index.html#order-tracking">Track order</a></nav><button class="header-build" id="openBuildTop" type="button">Your build <em id="topCount">0</em></button></div></header>
 <main class="main-wrap">
@@ -198,6 +198,7 @@ const monogram=x=>{const main=String(x.n).split(/\s*[—–]\s*/)[0].replace(/^S
 const toneOf=c=>(c.includes('Badge')||c==='Ranked Arenas')?'badge':c==='Battle Passes'?'pass':c==='Artifact Customizations'?'artifact':c==='Mythic Weapon Skins'?'mythicgun':c.includes('Prestige')?'prestige':c.includes('Reactive')?'reactive':'gold';
 const legacyHeirloomAliases={"wraith-hope-s-dusk":"wraith-kunai","wraith-hope-s-dawn":"wraith-hope-dawn","bloodhound-raven-s-bite":"bloodhound-ravens-bite","revenant-dead-man-s-curve":"revenant-scythe","fuse-razor-s-edge":"fuse-razor","octane-octane-s-prototype":"octane-prototype","bloodhound-winter-s-bane":"bloodhound-winter"};const persistKey='ac_studio_v85_draft';const chosen=new Set();const platformValues=new Set();const state={category:'all',search:'',sort:'featured',season:'',legend:'',maxPrice:'',availableOnly:false,offset:0,pricingReady:false,pricingError:'',basePrice:50,selectedOnly:false,rankTier:'all',weapon:'all',era:'all',passEra:'all',passSplit:'all',artifactSet:'all',drawer:'build',modal:null};
 try{const saved=JSON.parse(localStorage.getItem(persistKey)||'{}');(saved.items||[]).forEach(id=>{const canonical=legacyHeirloomAliases[id]||id;if(byId.has(canonical))chosen.add(canonical)});(saved.platforms||[]).forEach(x=>platformValues.add(x))}catch{}
+try{(new URLSearchParams(location.search).get('add')||'').split(',').forEach(id=>{if(byId.has(id))chosen.add(id)})}catch{}
 function persist(){try{localStorage.setItem(persistKey,JSON.stringify({items:[...chosen],platforms:[...platformValues]}))}catch{}}
 const selected=()=>catalog.filter(x=>chosen.has(x.id)&&x.available!==false);const total=()=>state.basePrice+selected().reduce((a,x)=>a+Number(x.p||0),0);
 const getSeason=x=>{const m=String(x.tag||'').match(/\b(?:Season|S)\s*(\d+)\b/i)||String(x.n).match(/\b(?:Season|S)\s*(\d+)\b/i);return m?m[1]:''};
