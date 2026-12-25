@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="apple-touch-icon" href="./apexcheaplogo.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v130-olympus">
+<meta name="apexcheap-build" content="v140-reactive">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
@@ -44,10 +44,9 @@
     ]
 }
 </script>
-<link rel="preload" as="image" href="./assets/olympus.webp">
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=130">
-<link rel="stylesheet" href="./assets/store.css?v=130">
+<link rel="stylesheet" href="./assets/site.css?v=140">
+<link rel="stylesheet" href="./assets/store.css?v=140">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
@@ -63,9 +62,9 @@
 
 <main>
 <section aria-label="Accounts on show" class="stage" id="stage"><span id="top"></span>
-  <div class="scene" id="scene"><video id="sceneVideo" muted loop playsinline preload="none" poster="./assets/olympus.webp" aria-hidden="true"></video></div><div class="stage-floor" id="stageFloor" aria-hidden="true"></div><div class="stage-ring" id="stageRing"></div>
+  <canvas class="stage-world" id="stageWorld" aria-hidden="true"></canvas><div class="stage-veil"></div>
   <p class="stage-title" id="stageTitle" aria-live="off"></p>
-  <div class="stage-items" id="stageItems" aria-hidden="true"></div>
+  <div class="stage-items" id="stageItems" aria-hidden="true"><canvas class="stage-energy" id="stageEnergy"></canvas></div><p class="stage-hint" id="stageHint">Hold the item to power it up</p>
   <button class="stage-arrow prev" id="stagePrev" type="button" aria-label="Previous account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button><button class="stage-arrow next" id="stageNext" type="button" aria-label="Next account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button>
   <div class="stage-foot">
     <div class="stage-line" id="stageLine" hidden>
@@ -79,10 +78,10 @@
 </section>
 
 <nav class="cats" aria-label="Shop by type">
-  <button class="cat" type="button" data-cat="predator" style="--h:22"><img src="./studio-art/ranked-tier7-apex-predator.webp" alt="" style="width:58%;left:25%;top:7%"><span>Predator accounts<small></small></span></button>
-  <button class="cat" type="button" data-cat="mythics" style="--h:275"><img src="./assets/art/valkyrie-suzaku.webp" alt="" style="width:62%;left:36%;top:4%;rotate:8deg"><img src="./assets/art/wraith-kunai.webp" alt="" style="width:66%;left:6%;top:9%"><span>Mythic accounts<small></small></span></button>
-  <button class="cat" type="button" data-cat="cheap" style="--h:150"><img src="./assets/art/octane-knife.webp" alt="" style="height:78%;left:58%;top:4%;rotate:14deg"><img src="./assets/art/bangalore-emerald-edge.webp" alt="" style="width:62%;left:9%;top:10%"><span>Under $200<small></small></span></button>
-  <a class="cat" href="./custom-build.html" style="--h:345"><img src="./studio-art/apex-voidshifter-wraith-tier-1.webp" alt="" style="height:94%;left:14%;top:5%"><img src="./studio-art/apex-interceptor-valkyrie-tier-1.webp" alt="" style="height:96%;left:60%;top:5%"><img src="./studio-art/apex-hunter-bloodhound-tier-1.webp" alt="" style="height:104%;left:34%;top:2%"><span>Custom build<small>Choose what is on it</small></span></a>
+  <button class="cat" type="button" data-cat="predator" data-world="predator" style="--h:25"><img src="./studio-art/ranked-tier7-apex-predator.webp" alt="" style="width:58%;left:25%;top:7%"><span>Predator accounts<small></small></span></button>
+  <button class="cat" type="button" data-cat="mythics" data-world="gravity" style="--h:285"><img src="./assets/art/valkyrie-suzaku.webp" alt="" style="width:62%;left:36%;top:4%;rotate:8deg"><img src="./assets/art/wraith-kunai.webp" alt="" style="width:66%;left:6%;top:9%"><span>Mythic accounts<small></small></span></button>
+  <button class="cat" type="button" data-cat="cheap" data-world="toxic" style="--h:140"><img src="./assets/art/octane-knife.webp" alt="" style="height:78%;left:58%;top:4%;rotate:14deg"><img src="./assets/art/bangalore-emerald-edge.webp" alt="" style="width:62%;left:9%;top:10%"><span>Under $200<small></small></span></button>
+  <a class="cat" href="./custom-build.html" data-world="rift" style="--h:262"><img src="./studio-art/apex-voidshifter-wraith-tier-1.webp" alt="" style="height:94%;left:14%;top:5%"><img src="./studio-art/apex-interceptor-valkyrie-tier-1.webp" alt="" style="height:96%;left:60%;top:5%"><img src="./studio-art/apex-hunter-bloodhound-tier-1.webp" alt="" style="height:104%;left:34%;top:2%"><span>Custom build<small>Choose what is on it</small></span></a>
 </nav>
 
 <section class="stock" id="accounts">
@@ -256,8 +255,8 @@
   </div>
 </div>
 
-<script src="./assets/art.js?v=130"></script>
-<script src="./assets/apex.js?v=130"></script>
+<script src="./assets/art.js?v=140"></script>
+<script src="./assets/apex.js?v=140"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -922,7 +921,8 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script src="./assets/store.js?v=130"></script>
-<script src="./assets/shop.js?v=130"></script>
+<script src="./assets/fx.js?v=140"></script>
+<script src="./assets/store.js?v=140"></script>
+<script src="./assets/shop.js?v=140"></script>
 </body>
 </html>
