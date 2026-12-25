@@ -21,14 +21,25 @@ const PLAT={pc:/\bpc\b|\bea\b|steam/i,playstation:/psn|playstation|ps[45]/i,xbox
 function runsOn(a,p){if(!p)return true;const t=String(a.platform||"");if(!t||/any/i.test(t))return true;return t.split(/·|,/).some(x=>PLAT[p].test(x)&&!/not\s+link/i.test(x))}
 const num=s=>{const m=String(s||"").match(/([\d,.]+)\s*([kKmM]?)/);return m?Number(m[1].replace(/,/g,""))*({k:1e3,m:1e6}[m[2].toLowerCase()]||1):0};
 function kills(a){try{return num(window.ac15ExtractStats(a).kills)}catch(e){return 0}}
+/* stat trackers, read from the listing text */
+function stats(a){let v={};try{v=window.ac15ExtractStats(a)}catch(e){}
+ const d=String(a.details||""),rankedKd=/ranked\s+k\s*\/\s*d/i.test(d);
+ return[["level","Level",a.level],["mythics","Mythics",a.mythics],["kills","Career kills",v.kills],["damage","Career damage",v.damage],["wins",/ranked wins/i.test(d)&&!/career wins/i.test(d)?"Ranked wins":"Career wins",v.wins],["kd",rankedKd?"Ranked K/D":"Lifetime K/D",v.kd],["legendary","Legendary skins",v.legendary]]
+ .map(([k,label,raw])=>({k,label,n:num(raw),text:/[km]$/i.test(String(raw||"").trim())?String(raw).trim().toUpperCase():num(raw).toLocaleString("en-US")})).filter(x=>x.n>0).map(x=>({...x,share:top[x.k]?Math.min(1,x.n/top[x.k]):1,best:list0>2&&top[x.k]===x.n}))}
+let top={},list0=0;
+/* level and mythics always, then whatever this account is strongest at compared with the rest of the shop */
+function trackers(a,n){const s=stats(a),fixed=s.filter(x=>x.k==="level"||x.k==="mythics"),rest=s.filter(x=>!fixed.includes(x)).sort((p,q)=>q.share-p.share);return[...fixed,...rest].slice(0,n)}
+const works=a=>[["pc","PC"],["playstation","PlayStation"],["xbox","Xbox"],["switch","Switch"]].map(([k,t])=>({t,ok:runsOn(a,k)}));
+function similar(a,groups,n){const mine=groups(a),pred=x=>Object.values(seasons(x)).filter(s=>s.kind==="predator").length;
+ return all.filter(b=>b.id!==a.id).map(b=>({b,s:groups(b).filter(g=>mine.includes(g)).length*2+(Math.sign(pred(a))===Math.sign(pred(b))?1:0)-Math.abs(Math.log(Number(b.price||1)/Number(a.price||1)))*2.2})).sort((p,q)=>q.s-p.s).slice(0,n).map(o=>o.b)}
 let all=[],best={};
-function load(list){all=list;best={};if(list.length<3)return;
- const top=(f,label)=>{const v=[...list].map(a=>[f(a),a]).sort((p,q)=>q[0]-p[0]);if(v[0][0]>0&&v[0][0]>v[1][0])(best[v[0][1].id]=best[v[0][1].id]||[]).push(label)};
- top(a=>Number(a.mythics||0),"Most mythics in the shop");top(kills,"Most kills in the shop");
- top(a=>Object.values(seasons(a)).filter(s=>s.kind==="predator").length,"Most Predator seasons in the shop");
- top(a=>Object.values(seasons(a)).length,"Longest ranked record in the shop");
- top(a=>1e5-Math.min(1e5,...Object.values(seasons(a)).map(s=>s.place||1e5)),"Highest Predator placement in the shop");
- top(a=>1e6-Number(a.price||1e6),"Lowest price in the shop");
+function load(list){all=list;best={};list0=list.length;top={};for(const a of list)for(const x of stats(a))top[x.k]=Math.max(top[x.k]||0,x.n);if(list.length<3)return;
+ const lead=(f,label)=>{const v=[...list].map(a=>[f(a),a]).sort((p,q)=>q[0]-p[0]);if(v[0][0]>0&&v[0][0]>v[1][0])(best[v[0][1].id]=best[v[0][1].id]||[]).push(label)};
+ lead(a=>Number(a.mythics||0),"Most mythics in the shop");lead(kills,"Most kills in the shop");
+ lead(a=>Object.values(seasons(a)).filter(s=>s.kind==="predator").length,"Most Predator seasons in the shop");
+ lead(a=>Object.values(seasons(a)).length,"Longest ranked record in the shop");
+ lead(a=>1e5-Math.min(1e5,...Object.values(seasons(a)).map(s=>s.place||1e5)),"Highest Predator placement in the shop");
+ lead(a=>1e6-Number(a.price||1e6),"Lowest price in the shop");
 }
-return{section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
+return{stats,trackers,works,similar,section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
 })();

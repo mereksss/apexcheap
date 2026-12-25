@@ -93,3 +93,5 @@ select option{color:#111;background:#fff}
  .dock-summary span,.dock-price span{display:none!important}.dock-summary strong{font-size:15px!important}#dockPrice{font-size:24px!important}
 }
 @media(prefers-reduced-motion:reduce){.cosmetic-card .card-real-art{transition:none!important}}
+body{background:var(--bg)!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(oklch(.17 .035 345/.4),oklch(.17 .035 345/.76)),url("./olympus-night.webp") center/cover}

@@ -37,7 +37,12 @@ function show(a){
   if(!still)im.animate([{translate:`${(d||1)*60}% 0`,opacity:0,rotate:`${(d||1)*24}deg`},{translate:"0 0",opacity:1,rotate:"0deg"}],{duration:720,easing:"cubic-bezier(.16,1,.3,1)"});at=i};
  insp.replaceChildren();requestAnimationFrame(()=>put(0,0));
  $("inspectTabs").onclick=e=>{const b=e.target.closest("[data-i]");if(!b||Number(b.dataset.i)===at)return;const i=Number(b.dataset.i);[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put(i,i>at?1:-1)};
+ {const l=lines(a),c0=code(a);$("accountModalTitle").innerHTML=(c0?`<small>#${c0}</small>`:"")+E(l[0]||a.title)+(l[1]?`<span>${E(l.slice(1).join(" "))}</span>`:"")}
  $("inspectLeads").innerHTML=APEX.leads(a.id).map(t=>`<li>${t}</li>`).join("");
+ $("inspectTrack").innerHTML=APEX.stats(a).map(t=>`<div${t.best?' class="top"':""}><dt>${t.label}</dt><dd>${t.text}</dd><i style="--v:${t.share.toFixed(3)}"></i></div>`).join("");
+ $("inspectWorks").innerHTML="<h3>Works on</h3>"+acWorks(a);
+ const near=APEX.similar(a,x=>look(x.id).all.map(y=>y.group||y.src),3);$("inspectLike").innerHTML=near.length?`<h3>Similar accounts</h3><div>${near.map(b=>`<button type="button" data-like="${b.id}" style="--h:${look(b.id).h}"><img src="${look(b.id).items[0].src}" alt="" loading="lazy"><span>${E(lines(b).join(" "))}</span><b>${money(b.price)}</b></button>`).join("")}</div>`:"";
+ document.querySelectorAll("#accountModalDescription .ac-desc-sec").forEach(d=>{const h=d.querySelector("h4");if(h){const t=h.textContent.trim().toUpperCase();if(t==="RANKED")d.remove();else h.textContent={MYTHICS:"Mythics",COLLECTION:"Collection",DELIVERY:"Delivery"}[t]||h.textContent}});
  const n=Object.keys(s).length;$("inspectSeas").innerHTML=n?`<h3>Ranked record</h3>${acSeasonList(a,40)}`:"";
  const heir=L.all.some(x=>x.group&&x.group!=="raptor");$("inspectPacks").hidden=!heir;
  const c=code(a);if(c)history.replaceState(null,"","#"+c);
@@ -46,6 +51,7 @@ const fill=window.ac15PopulateModal;window.ac15PopulateModal=a=>{fill&&fill(a);s
 const shut=()=>{if(location.hash&&/^#\d+$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)};
 new MutationObserver(()=>{if(!modal.classList.contains("open")&&openId){openId=0;shut()}}).observe(modal,{attributes:true,attributeFilter:["class"]});
 const step=d=>{const i=list.findIndex(a=>Number(a.id)===openId);if(i>=0){openAccountDetails(list[(i+d+list.length)%list.length].id);modal.scrollTop=0}};
+$("inspectLike").onclick=e=>{const b=e.target.closest("[data-like]");if(b){openAccountDetails(b.dataset.like);modal.scrollTop=0}};
 $("inspectPrev").onclick=()=>step(-1);$("inspectNext").onclick=()=>step(1);
 $("inspectLink").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
 function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id)}

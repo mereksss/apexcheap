@@ -204,11 +204,6 @@ body>#ac19Lightbox{font-family:var(--f-body)}
 
 /* =============== v2: Apex layer =============== */
 /* stage: slabs + closing ring */
-.slab{position:absolute;z-index:0;top:-20%;height:140%;width:26vw;transform:skewX(-18deg) translateX(calc(var(--tx,0)*var(--d)*1px));pointer-events:none}
-.slab:nth-of-type(1){left:47%;--d:-18;background:oklch(.62 .18 var(--h)/.5)}
-.slab:nth-of-type(2){left:66%;width:9vw;--d:-34;background:oklch(.74 .15 var(--h)/.42)}
-.slab:nth-of-type(3){left:82%;width:30vw;--d:-10;background:oklch(.33 .12 var(--h)/.62)}
-.slab:nth-of-type(4){left:36%;width:3vw;--d:-50;background:oklch(.74 .15 var(--h)/.25)}
 .stage-ring{position:absolute;z-index:1;left:71%;top:45%;width:min(74vh,60vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--cream);box-shadow:0 0 0 1px oklch(.2 .08 var(--h)/.5),inset 0 0 90px oklch(.9 .1 var(--h)/.16);transform:translate(-50%,-50%) scale(.98);transition:opacity .5s;pointer-events:none}
 .stage-ring.off{opacity:.28!important}
 .rail i{display:none}
@@ -249,7 +244,6 @@ body>#ac19Lightbox{font-family:var(--f-body)}
 }
 @media(max-width:700px){
  .stage-ring{left:54%;top:50%;width:92vw}
- .slab{width:44vw}
  .stage-line .seas{gap:2px 12px}.stage-line .seas img{width:42px;height:42px}.stage-line .seas li{font-size:14px}
  .stage-title{top:calc(var(--header-h) - 2px)}
 }
@@ -327,3 +321,71 @@ body>#ac19Lightbox{font-family:var(--f-body)}
  .bar .filters{width:100%}.bar select,.bar input{flex:1 1 44%;min-width:0;width:auto}.bar-count{margin:0;flex:1}
  .stage-arrow{display:none}
 }
+
+/* =============== v4: Olympus =============== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(oklch(.17 .035 345/.35),oklch(.17 .035 345/.72)),url("./olympus-night.webp") center/cover}
+body{background:var(--ink)}
+.stock,.cats{background:none}
+.stage{background:oklch(.3 .08 var(--h))}
+.scene{position:absolute;inset:-3%;z-index:0;transform:translate(calc(var(--tx,0)*-14px),calc(var(--ty,0)*-7px)) scale(1.02)}
+.scene video{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.scene::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(96deg,oklch(.22 .1 var(--h)/.9) 3%,oklch(.27 .12 var(--h)/.66) 30%,oklch(.32 .13 var(--h)/.12) 60%,transparent),
+ linear-gradient(transparent 62%,oklch(.17 .07 var(--h)/.78))}
+.stage-floor{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.34;-webkit-mask:linear-gradient(transparent 76%,#000 80%,transparent 99%);mask:linear-gradient(transparent 76%,#000 80%,transparent 99%);perspective:1400px}
+.stage-floor img{position:absolute;left:0;top:0;max-width:none}
+.stage-ring{top:81.5%;width:min(92vh,70vw);border-width:5px;border-color:oklch(.94 .09 80);transform:translate(-50%,-50%) scaleY(.2) scale(.98);box-shadow:0 0 34px oklch(.85 .15 70/.7),inset 0 0 60px oklch(.85 .15 70/.35)}
+.stage-ring.off{opacity:.6!important}
+.rail{background:oklch(.15 .05 var(--h)/.62)}
+.stage-title .ln>span{text-shadow:0 3px 26px oklch(.16 .08 var(--h)/.5)}
+
+.cat{background:none}
+.cat::before{left:0;top:0;bottom:0;width:100%;transform:none!important;background:linear-gradient(165deg,oklch(.5 .17 var(--h)/.62),oklch(.33 .14 var(--h)/.8)),url("./olympus-card.webp") var(--at,50%) 40%/auto 165%}
+.cat:nth-child(1){--at:12%}.cat:nth-child(2){--at:44%}.cat:nth-child(3){--at:66%}.cat:nth-child(4){--at:92%}
+
+.stock-head h1{text-shadow:0 2px 30px oklch(.12 .04 345/.7)}
+.bar select,.bar input,.filters{background-color:oklch(.27 .05 345/.88)}
+.acard.live-account-card{--trim:oklch(.7 .05 var(--h));clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));background:linear-gradient(oklch(.3 .095 var(--h)),oklch(.225 .075 var(--h)));border-radius:0}
+.acard.predator{--trim:oklch(.66 .22 27)}.acard.master{--trim:oklch(.66 .2 300)}
+.acard-pic{background:linear-gradient(oklch(.5 .17 var(--h)/.5),oklch(.36 .14 var(--h)/.42) 55%,oklch(.26 .1 var(--h)/.86)),url("./olympus-card.webp") 62% 46%/auto 150%;border-bottom:4px solid var(--trim)}
+.acard:nth-child(3n+2) .acard-pic{background-position:0 0,18% 40%;background-size:auto,auto 160%}
+.acard:nth-child(3n) .acard-pic{background-position:0 0,95% 50%;background-size:auto,auto 175%}
+.acard.wide2 .acard-pic{background-size:auto,cover!important;background-position:0 0,50% 30%!important}
+.acard-in{padding:20px 24px 26px 26px}
+.tracks{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 14px;margin:16px 0 0}
+.tracks div{display:flex;flex-direction:column-reverse;min-width:0}
+.tracks dt{margin-top:4px;font-size:13.5px;line-height:1.15;color:oklch(.88 .035 var(--h))}
+.tracks dd{margin:0;font-weight:850;font-size:20px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tracks .top dd{color:var(--gold)}
+.works{display:flex;flex-wrap:wrap;gap:4px 12px;margin:16px 0 0;padding:0;list-style:none;font-size:14.5px;font-weight:650}
+.works .no{color:oklch(.72 .035 var(--h));text-decoration:line-through;font-weight:500}
+.wall{background:oklch(.17 .035 345/.55)}.track{background:oklch(.19 .045 345/.86)}
+
+/* account page: one template, filled from the listing */
+.ac-gallery{background:linear-gradient(oklch(.42 .15 var(--h)/.34),oklch(.3 .12 var(--h)/.3) 40%,oklch(.2 .07 var(--h)/.96) 78%),url("./olympus.webp") 64% 0/auto max(74vh,560px) no-repeat,oklch(.2 .07 var(--h))}
+.account-stat-grid,.ac14-modal-extracts{display:none!important}
+.inspect-track{order:5;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:20px 22px;margin:28px 0 0}
+.inspect-track div{display:grid;grid-template-rows:auto auto auto}
+.inspect-track dt{grid-row:2;margin:5px 0 8px;font-size:15px;color:oklch(.88 .035 var(--h))}
+.inspect-track dd{grid-row:1;margin:0;font-weight:900;font-size:clamp(24px,2.1vw,33px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.inspect-track i{grid-row:3;height:4px;background:linear-gradient(var(--cream),var(--cream)) 0 0/calc(var(--v)*100%) 100% no-repeat,oklch(1 0 0/.16)}
+.inspect-track .top dd{color:var(--gold)}.inspect-track .top i{background:var(--gold)}
+.inspect-seas{order:6}.inspect-works{order:7}.account-description{order:8}.inspect-like{order:9}.inspect-packs{order:10}.inspect-nav{order:11}
+.inspect-works h3,.inspect-like h3{margin:26px 0 10px;font-size:19px;font-weight:800}.inspect-works .works{margin:0;font-size:17px;gap:4px 20px}
+.inspect-like div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.inspect-like button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;border:0;padding:12px;text-align:left;color:var(--cream);background:linear-gradient(oklch(.5 .16 var(--h)),oklch(.34 .12 var(--h)));font:700 14.5px/1.12 var(--f-body);transition:background-color .2s}
+.inspect-like img{width:100%;height:84px;object-fit:contain;transition:scale .4s var(--ease)}.inspect-like button:hover img{scale:1.08}
+.inspect-like b{margin-top:auto;font-size:19px;font-weight:900}
+@media(min-width:1101px){.acard.wide2 .tracks{justify-content:start;column-gap:44px}.acard.wide2 .tracks dd{font-size:25px}}
+@media(max-width:700px){
+ .stage-ring{left:54%;top:70%;width:104vw}
+ .stage-floor{-webkit-mask:linear-gradient(transparent 66%,#000 70%,transparent 90%);mask:linear-gradient(transparent 66%,#000 70%,transparent 90%)}
+ .scene video{object-position:70% 50%}
+ .scene::after{background:linear-gradient(oklch(.23 .1 var(--h)/.82) 10%,oklch(.3 .12 var(--h)/.1) 46%,transparent 58%,oklch(.17 .07 var(--h)/.9) 80%)}
+ .tracks{grid-template-columns:repeat(2,1fr)}.tracks dd{font-size:22px}
+ .account-modal-info .account-modal-actions{position:sticky;bottom:0;z-index:5;margin:0 -20px;padding:12px 20px;background:oklch(.25 .08 var(--h))}
+ .inspect-like div{grid-template-columns:1fr 1fr}.inspect-like button:nth-child(3){display:none}
+}
+@media(min-width:981px){.ac-gallery{position:sticky!important;top:0!important;align-self:start;min-height:100vh}}
+.account-modal-title span{display:block;color:oklch(.84 .1 var(--h))}
+.inspect-note{order:5;margin:12px 0 0;font-size:14.5px;color:oklch(.84 .03 var(--h))}

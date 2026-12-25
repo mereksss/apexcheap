@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="apple-touch-icon" href="./apexcheaplogo.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v120-shop">
+<meta name="apexcheap-build" content="v130-olympus">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
@@ -44,9 +44,10 @@
     ]
 }
 </script>
+<link rel="preload" as="image" href="./assets/olympus.webp">
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=120">
-<link rel="stylesheet" href="./assets/store.css?v=120">
+<link rel="stylesheet" href="./assets/site.css?v=130">
+<link rel="stylesheet" href="./assets/store.css?v=130">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
@@ -62,7 +63,7 @@
 
 <main>
 <section aria-label="Accounts on show" class="stage" id="stage"><span id="top"></span>
-  <i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i><div class="stage-ring" id="stageRing"></div>
+  <div class="scene" id="scene"><video id="sceneVideo" muted loop playsinline preload="none" poster="./assets/olympus.webp" aria-hidden="true"></video></div><div class="stage-floor" id="stageFloor" aria-hidden="true"></div><div class="stage-ring" id="stageRing"></div>
   <p class="stage-title" id="stageTitle" aria-live="off"></p>
   <div class="stage-items" id="stageItems" aria-hidden="true"></div>
   <button class="stage-arrow prev" id="stagePrev" type="button" aria-label="Previous account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button><button class="stage-arrow next" id="stageNext" type="button" aria-label="Next account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button>
@@ -162,7 +163,7 @@
         <div class="ac14-modal-extracts">
           <div class="ac14-summary-grid" id="ac14ModalSummary"></div>
           </div>
-        <ul class="inspect-leads" id="inspectLeads"></ul><div class="inspect-seas" id="inspectSeas"></div><p class="inspect-packs" id="inspectPacks">Opening Apex Packs yourself, one set of heirloom shards can take up to 500 packs.</p><div class="inspect-nav"><button class="go quiet" id="inspectPrev" type="button">Previous</button><button class="go quiet" id="inspectNext" type="button">Next account</button><button class="go quiet" id="inspectLink" type="button">Copy link</button></div><div class="account-description"><div class="account-description-label">Full account description</div><div id="accountModalDescription"></div></div>
+        <ul class="inspect-leads" id="inspectLeads"></ul><dl class="inspect-track" id="inspectTrack"></dl><p class="inspect-note">Bars show how each number compares with the best in the shop.</p><div class="inspect-seas" id="inspectSeas"></div><div class="inspect-works" id="inspectWorks"></div><div class="inspect-like" id="inspectLike"></div><p class="inspect-packs" id="inspectPacks">Opening Apex Packs yourself, one set of heirloom shards can take up to 500 packs.</p><div class="inspect-nav"><button class="go quiet" id="inspectPrev" type="button">Previous</button><button class="go quiet" id="inspectNext" type="button">Next account</button><button class="go quiet" id="inspectLink" type="button">Copy link</button></div><div class="account-description"><div class="account-description-label">Full account description</div><div id="accountModalDescription"></div></div>
         <div class="account-modal-actions">
           <a class="btn btn-dark" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch showcase</a>
           <button class="btn btn-red" id="accountModalBuy" type="button">Buy account</button>
@@ -255,8 +256,8 @@
   </div>
 </div>
 
-<script src="./assets/art.js?v=120"></script>
-<script src="./assets/apex.js?v=120"></script>
+<script src="./assets/art.js?v=130"></script>
+<script src="./assets/apex.js?v=130"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -921,7 +922,7 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script src="./assets/store.js?v=120"></script>
-<script src="./assets/shop.js?v=120"></script>
+<script src="./assets/store.js?v=130"></script>
+<script src="./assets/shop.js?v=130"></script>
 </body>
 </html>

@@ -45,11 +45,13 @@ window.acSeasonList=function(a,max){
  const all=Object.entries(APEX.seasons(a)).map(([n,v])=>({n:Number(n),...v})).sort((p,q)=>(q.kind==="predator")-(p.kind==="predator")||q.n-p.n),show=all.slice(0,max);
  return show.length?`<ul class="seas">${show.map(s=>`<li title="Season ${s.n}${APEX.NAMES[s.n]?": "+APEX.NAMES[s.n]:""}"><img src="${APEX.badge(s.kind,s.n)}" alt="${s.kind==="predator"?"Predator":"Master"}" loading="lazy" width="46" height="46"><span>S${s.n}${s.place?` <b>#${s.place}</b>`:""}</span></li>`).join("")}${all.length>max?`<li class="more">+${all.length-max}</li>`:""}</ul>`:"";
 };
+window.acTracks=(a,n)=>`<dl class="tracks">${APEX.trackers(a,n).map(t=>`<div${t.best?' class="top"':""}><dt>${t.label}</dt><dd>${t.text}</dd></div>`).join("")}</dl>`;
+window.acWorks=a=>`<ul class="works" aria-label="Works on">${APEX.works(a).map(w=>`<li${w.ok?"":' class="no"'}>${w.t}${w.ok?"":'<span class="sr-only"> not supported</span>'}</li>`).join("")}</ul>`;
 window.acCardHtml=function(a){
- const id=Number(a.id),l=lines(a),e=marketEscape,shot=ac19ImageList(a)[0]||"",vid=acListingVideo(a),f=acFacts(a),lead=APEX.leads(id)[0],hasS=Object.keys(APEX.seasons(a)).length;
- return `<article class="acard live-account-card" data-account-id="${id}" tabindex="0" style="--h:${look(id).h};view-transition-name:b${id}" aria-label="View ${e(a.title)}, ${money(a.price)}">`+
+ const id=Number(a.id),l=lines(a),e=marketEscape,shot=ac19ImageList(a)[0]||"",vid=acListingVideo(a),lead=APEX.leads(id)[0],kinds=Object.values(APEX.seasons(a)).map(s=>s.kind),trim=kinds.includes("predator")?"predator":kinds.length?"master":"";
+ return `<article class="acard live-account-card ${trim}" data-account-id="${id}" tabindex="0" style="--h:${look(id).h};view-transition-name:b${id}" aria-label="View ${e(a.title)}, ${money(a.price)}">`+
  `<div class="acard-pic"><div class="band-art" aria-hidden="true"></div>${shot?`<div class="band-show" data-vid="${e(vid)}"><img src="${e(shot)}" alt="" loading="lazy" decoding="async"></div>`:""}${lead?`<span class="lead">${lead}</span>`:""}</div>`+
- `<div class="acard-in"><h2>${e(l[0]||"Apex account")}${l[1]?`<small>${e(l.slice(1).join(" "))}</small>`:""}</h2>${acSeasonList(a,3)}<p>${[f[0],hasS?"":f[1],e(String(a.platform||"").replace(/\s*·\s*/g,", "))].filter(Boolean).join(". ")}</p>`+
+ `<div class="acard-in"><h2>${e(l[0]||"Apex account")}${l[1]?`<small>${e(l.slice(1).join(" "))}</small>`:""}</h2>${acSeasonList(a,3)}${acTracks(a,4)}${acWorks(a)}`+
  `<div class="acard-buy"><span class="acard-price">${money(a.price)}</span><button type="button" class="go live-buy" data-buy-id="${id}">Buy account</button></div></div></article>`;
 };
 function hang(){
@@ -80,11 +82,11 @@ window.acAfterRender=function(){
 };
 
 /* ---------------------------------------------------------------- stage */
-const stage=$("stage"),holder=$("stageItems"),title=$("stageTitle"),rail=$("stageRail");
+const stage=$("stage"),holder=$("stageItems"),floor=$("stageFloor"),title=$("stageTitle"),rail=$("stageRail");
 let list=[],cur=-1,groups=new Map(),raf=0,last=0,seen=true,auto=0,tx=0,ty=0,mx=0,my=0,drag=null,out=0,hue=20;
 function build(i){
  if(groups.has(i))return groups.get(i);
- const g={p:0,v:0,t:0,els:look(list[i].id).items.slice(0,stage.clientWidth<=700?1:3).map((it,k)=>{const im=new Image();im.src=it.src;im.alt="";im.draggable=false;holder.appendChild(im);return{im,it,k}})};
+ const g={p:0,v:0,t:0,els:look(list[i].id).items.slice(0,stage.clientWidth<=700?1:3).map((it,k)=>{const im=new Image();im.src=it.src;im.alt="";im.draggable=false;const rf=im.cloneNode();floor.append(rf);holder.insertBefore(im,null);return{im,rf,it,k}})};
  groups.set(i,g);size(g);return g;
 }
 function size(g){
@@ -94,18 +96,19 @@ function size(g){
   e.deg=turn(e.it.ang,gun?[-17]:[-52,52]);const[bw,bh,ox,oy]=box(e.it,e.deg);
   const big=e.k===0,room=slim?[W*(gun?1.04:.86),H*.4]:[W*(gun?.6:.5),H*(gun?.62:.7)];
   const s=R.min(room[0]/bw,room[1]/bh)*(big?1:.56);
-  e.w=e.it.w*s;e.h=e.it.hh*s;e.im.style.width=e.w+"px";e.im.style.height=e.h+"px";
+  e.w=e.it.w*s;e.h=e.it.hh*s;e.im.style.width=e.rf.style.width=e.w+"px";e.im.style.height=e.rf.style.height=e.h+"px";
   const spot=slim?[[.54,.5],[.14,.62],[.9,.36]]:[[n>1?.7:.71,.45],[.47,.6],[.92,.25]];
   e.x=W*spot[e.k][0]-ox*s;e.y=H*spot[e.k][1]-oy*s;e.d=big?1:e.k===1?.72:1.35;e.im.style.zIndex=big?2:1;
  });
 }
+const FLOOR=()=>stage.clientWidth<=700?.7:.815;
 function paint(now){
  const W=stage.clientWidth,H=stage.clientHeight;
  groups.forEach((g,i)=>{
   const gone=R.abs(g.p)>1.25&&g.t!==0;g.els.forEach(e=>{
-   e.im.style.visibility=gone?"hidden":"visible";if(gone)return;
+   e.im.style.visibility=e.rf.style.visibility=gone?"hidden":"visible";if(gone)return;
    const sway=still?0:R.sin(now/1700+e.k*1.9+i)*1.3,bob=still?0:R.cos(now/2100+e.k*2.3)*6;
-   e.im.style.transform=`translate3d(${e.x-e.w/2+g.p*W*e.d+tx*26*e.d}px,${e.y-e.h/2+bob+ty*16*e.d-out*H*.32*e.d+R.abs(g.p)*H*.1}px,0) rotateY(${tx*13}deg) rotateX(${-ty*9}deg) rotate(${e.deg+g.p*34+sway+out*16}deg)`;
+   const T=`translate3d(${e.x-e.w/2+g.p*W*e.d+tx*26*e.d}px,${e.y-e.h/2+bob+ty*16*e.d-out*H*.32*e.d+R.abs(g.p)*H*.1}px,0) rotateY(${tx*13}deg) rotateX(${-ty*9}deg) rotate(${e.deg+g.p*34+sway+out*16}deg)`;e.im.style.transform=T;e.rf.style.transform=`translateY(${2*FLOOR()*H}px) scaleY(-1) ${T}`;
   });
  });
 }
@@ -140,8 +143,8 @@ function go(i,dir=1,vel=0){
 }
 /* the ring closes on the account while its turn runs out */
 const ring=$("stageRing");
-function closeRing(){if(still)return;ring.getAnimations().forEach(x=>x.cancel());if(auto)ring.animate([{transform:"translate(-50%,-50%) scale(1.75)",opacity:0},{opacity:1,offset:.08},{transform:"translate(-50%,-50%) scale(.52)",opacity:1}],{duration:7000,easing:"linear",fill:"forwards"})}
-function sweep(d){if(still)return;stage.querySelectorAll(".slab").forEach((b,i)=>b.animate([{translate:`${d*(70+i*26)}vw 0`},{translate:"0 0"}],{duration:900+i*130,easing:"cubic-bezier(.16,1,.3,1)"}))}
+function closeRing(){if(still)return;ring.getAnimations().forEach(x=>x.cancel());if(auto)ring.animate([{transform:"translate(-50%,-50%) scaleY(.2) scale(1.9)",opacity:0},{opacity:1,offset:.08},{transform:"translate(-50%,-50%) scaleY(.2) scale(.55)",opacity:1}],{duration:7000,easing:"linear",fill:"forwards"})}
+function sweep(){}
 function hold(){auto&&clearInterval(auto);auto=0;rail.classList.remove("auto");ring.getAnimations().forEach(x=>{x.playState==="running"&&x.pause()});ring.classList.add("off")}
 function startAuto(){if(still||list.length<2)return;rail.classList.add("auto");ring.classList.remove("off");auto=setInterval(()=>{if(seen&&!document.hidden&&!document.body.classList.contains("modal-open"))go(cur+1)},7000);closeRing()}
 function open(){if(list[cur])openAccountDetails(list[cur].id)}
@@ -162,7 +165,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake()});
 window.acBeforeLoad=l=>{APEX.load(l);assign(l)};
 window.AC={ART,look,money,lines,turn,box,still,go:id=>go(list.findIndex(a=>a.id===id))};
 window.acAfterLoad=function(accounts){
- list=[...accounts].sort((a,b)=>b.id-a.id).slice(0,12);hold();groups.forEach(g=>g.els.forEach(e=>e.im.remove()));groups.clear();cur=-1;
+ list=[...accounts].sort((a,b)=>b.id-a.id).slice(0,12);hold();groups.forEach(g=>g.els.forEach(e=>{e.im.remove();e.rf.remove()}));groups.clear();cur=-1;
  rail.replaceChildren(...list.map((a,i)=>{const b=document.createElement("button"),im=new Image(),p=document.createElement("b");b.type="button";b.setAttribute("aria-label",a.title);im.src=look(a.id).items[0].src;im.alt="";p.textContent=money(a.price);b.append(document.createElement("i"),im,p);b.onclick=()=>{hold();go(i,i>cur?1:-1)};return b}));
  $("stockTitle").textContent=accounts.length?`${accounts.length} Apex Legends accounts`:"Apex Legends accounts";
  if(window.acReady)window.acReady(list);
@@ -180,6 +183,9 @@ function scrolled(){queued=0;const H=innerHeight;out=still?0:R.min(1,R.max(0,scr
  const b=wall.getBoundingClientRect();if(b.top<H&&b.bottom>0){const k=still?.5:(H-b.top)/(H+b.height);rows.forEach((r,n)=>{const span=R.max(0,r.scrollWidth-innerWidth);r.style.transform=`translate3d(${-span*(n===1?.62-k*.36:.2+k*.36)}px,0,0)`})}}
 addEventListener("scroll",()=>{if(!queued)queued=requestAnimationFrame(scrolled)},{passive:true});scrolled();
 let rs=0,lw=innerWidth;addEventListener("resize",()=>{clearTimeout(rs);rs=setTimeout(()=>{groups.forEach(size);if(innerWidth!==lw){lw=innerWidth;hang();if(list[cur])write(list[cur])}if(still)paint(0);scrolled()},140)});
+
+/* the clouds move once the page has settled; the still picture is there from the first moment */
+{const v=$("sceneVideo");if(!still&&!(navigator.connection&&navigator.connection.saveData)){const run=()=>{v.src="./assets/olympus.mp4";v.play().catch(()=>{})};document.readyState==="complete"?run():addEventListener("load",run);new IntersectionObserver(([e])=>{if(v.src)e.isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(stage)}}
 
 /* menu */
 const menu=$("acMenu"),nav=$("acMobileNav");
