@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="apple-touch-icon" href="./apexcheaplogo.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v110-ring">
+<meta name="apexcheap-build" content="v120-shop">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
@@ -45,19 +45,19 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=110">
-<link rel="stylesheet" href="./assets/store.css?v=110">
+<link rel="stylesheet" href="./assets/site.css?v=120">
+<link rel="stylesheet" href="./assets/store.css?v=120">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
 <header class="ac-header">
   <div class="ac-wrap ac-nav-frame">
     <a aria-label="APEXCHEAP home" class="ac-brand" href="#top"><span aria-hidden="true" class="ac-brand-mark"><img alt="" src="./assets/logo-112.webp" width="40" height="40"></span><span class="ac-brand-name">APEXCHEAP</span></a>
-    <nav aria-label="Main" class="ac-nav"><a href="#find">Find yours</a><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a></nav>
+    <nav aria-label="Main" class="ac-nav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a></nav>
     <a class="go quiet" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a>
     <button aria-controls="acMobileNav" aria-expanded="false" aria-label="Open menu" class="ac-menu" id="acMenu" type="button"><span></span><span></span></button>
   </div>
-  <nav aria-label="Menu" class="ac-mobile-nav" hidden id="acMobileNav"><a href="#find">Find yours</a><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav>
+  <nav aria-label="Menu" class="ac-mobile-nav" hidden id="acMobileNav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav>
 </header>
 
 <main>
@@ -65,6 +65,7 @@
   <i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i><div class="stage-ring" id="stageRing"></div>
   <p class="stage-title" id="stageTitle" aria-live="off"></p>
   <div class="stage-items" id="stageItems" aria-hidden="true"></div>
+  <button class="stage-arrow prev" id="stagePrev" type="button" aria-label="Previous account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button><button class="stage-arrow next" id="stageNext" type="button" aria-label="Next account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button>
   <div class="stage-foot">
     <div class="stage-line" id="stageLine" hidden>
       <div id="stageSeas" style="flex-basis:100%"></div>
@@ -76,43 +77,31 @@
   </div>
 </section>
 
-<section aria-labelledby="findTitle" class="find" id="find" hidden>
-  <div class="find-ask">
-    <h2 class="wide" id="findTitle">Close the ring</h2>
-    <div><span class="q">Which heirlooms must it have?</span><div class="legends" id="legends" role="group" aria-label="Heirlooms"></div></div>
-    <div class="find-row">
-      <div><span class="q">Rank badge</span><div class="seg" id="ringRank" role="group" aria-label="Rank badge"><button type="button" data-rank="" aria-pressed="true">Any</button><button type="button" data-rank="predator" aria-pressed="false">Predator</button><button type="button" data-rank="master" aria-pressed="false">Master</button></div></div>
-      <div><label for="ringSeason">From season</label><select id="ringSeason"></select></div>
-    </div>
-    <div class="find-row">
-      <div><label for="ringBudget">Budget <output id="ringBudgetOut">Any price</output></label><input id="ringBudget" type="range"></div>
-      <div><label for="ringPlat">Where you play</label><select id="ringPlat"><option value="">Anywhere</option><option value="pc">PC</option><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="switch">Switch</option></select></div>
-    </div>
-    <button class="find-reset" id="ringReset" type="button" hidden>Open the ring again</button>
-  </div>
-  <div class="ring-side"><div class="ring-map" id="ringMap"><canvas id="ringTerrain" aria-hidden="true"></canvas><div class="ring-zone" id="ringZone"></div><div id="ringTokens"></div></div><div class="ring-out" id="ringOut" aria-live="polite"></div></div>
-</section>
+<nav class="cats" aria-label="Shop by type">
+  <button class="cat" type="button" data-cat="predator" style="--h:22"><img src="./studio-art/ranked-tier7-apex-predator.webp" alt="" style="width:58%;left:25%;top:7%"><span>Predator accounts<small></small></span></button>
+  <button class="cat" type="button" data-cat="mythics" style="--h:275"><img src="./assets/art/valkyrie-suzaku.webp" alt="" style="width:62%;left:36%;top:4%;rotate:8deg"><img src="./assets/art/wraith-kunai.webp" alt="" style="width:66%;left:6%;top:9%"><span>Mythic accounts<small></small></span></button>
+  <button class="cat" type="button" data-cat="cheap" style="--h:150"><img src="./assets/art/octane-knife.webp" alt="" style="height:78%;left:58%;top:4%;rotate:14deg"><img src="./assets/art/bangalore-emerald-edge.webp" alt="" style="width:62%;left:9%;top:10%"><span>Under $200<small></small></span></button>
+  <a class="cat" href="./custom-build.html" style="--h:345"><img src="./studio-art/apex-voidshifter-wraith-tier-1.webp" alt="" style="height:94%;left:14%;top:5%"><img src="./studio-art/apex-interceptor-valkyrie-tier-1.webp" alt="" style="height:96%;left:60%;top:5%"><img src="./studio-art/apex-hunter-bloodhound-tier-1.webp" alt="" style="height:104%;left:34%;top:2%"><span>Custom build<small>Choose what is on it</small></span></a>
+</nav>
 
 <section class="stock" id="accounts">
-  <div class="stock-head">
-    <h1 class="wide" id="stockTitle">Apex Legends accounts</h1>
-    <div class="tools">
-      <div aria-label="Filter accounts" class="filters" role="group">
-        <button aria-pressed="true" class="filter active" data-market-filter="all" type="button">All</button>
-        <button aria-pressed="false" class="filter" data-market-filter="predator" type="button">Predator</button>
-        <button aria-pressed="false" class="filter" data-market-filter="master" type="button">Master</button>
-        <button aria-pressed="false" class="filter" data-market-filter="mythics" type="button">Mythics</button>
-      </div>
-      <input aria-label="Search accounts" autocomplete="off" id="marketSearch" placeholder="Search" type="search">
-      <select aria-label="Sort accounts" id="marketSort"><option value="recent">Newest</option><option value="price-low">Cheapest</option><option value="price-high">Most expensive</option><option value="mythics">Most mythics</option><option value="level-high">Highest level</option><option value="kills-high">Most kills</option></select>
+  <div class="stock-head"><h1 class="wide" id="stockTitle">Accounts</h1></div>
+  <div class="own" id="own" hidden><p>Shop by heirloom</p><div class="legends" id="legends" role="group" aria-label="Heirloom"></div></div>
+  <div class="bar">
+    <div aria-label="Rank" class="filters" role="group">
+      <button aria-pressed="true" class="filter active" data-market-filter="all" type="button">All</button>
+      <button aria-pressed="false" class="filter" data-market-filter="predator" type="button">Predator</button>
+      <button aria-pressed="false" class="filter" data-market-filter="master" type="button">Master</button>
+      <button aria-pressed="false" class="filter" data-market-filter="mythics" type="button">Mythics</button>
     </div>
+    <select id="fPrice" aria-label="Price"><option value="">Any price</option><option value="0-200">Under $200</option><option value="200-400">$200 to $400</option><option value="400-1000000">Over $400</option></select>
+    <select id="fPlat" aria-label="Platform"><option value="">Any platform</option><option value="pc">PC</option><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="switch">Switch</option></select>
+    <select id="fSeason" aria-label="Ranked season"><option value="0">Any ranked season</option></select>
+    <select aria-label="Sort accounts" id="marketSort"><option value="recent">Newest first</option><option value="price-low">Price, low to high</option><option value="price-high">Price, high to low</option><option value="mythics">Most mythics</option><option value="level-high">Highest level</option><option value="kills-high">Most kills</option></select>
+    <input aria-label="Search accounts" autocomplete="off" id="marketSearch" placeholder="Search" type="search">
+    <p class="bar-count" id="barCount" role="status"></p><button class="bar-clear" id="barClear" type="button" hidden>Clear filters</button>
   </div>
   <div class="inventory" id="liveInventory" aria-live="polite"><p class="stock-none">Loading accounts</p></div>
-</section>
-
-<section aria-labelledby="recordTitle" class="record" id="record" hidden>
-  <div class="record-head"><h2 class="wide" id="recordTitle">Ranked record</h2><p>Every Predator and Master season in stock. Pick a season to find accounts with that badge. Predator goes to the top 750 players on each platform, and from Season 32 EA gives the badge only to the top 750 Grandmasters at the end of a season.</p></div>
-  <div class="record-t" id="recordTable"></div>
 </section>
 
 <section aria-labelledby="wallTitle" class="wall" id="wall">
@@ -266,8 +255,8 @@
   </div>
 </div>
 
-<script src="./assets/art.js?v=110"></script>
-<script src="./assets/apex.js?v=110"></script>
+<script src="./assets/art.js?v=120"></script>
+<script src="./assets/apex.js?v=120"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -403,6 +392,7 @@ function ac8RankBadge(a){const rank=ac8Rank(a);if(!rank)return "";const src=rank
 function ac8SetModalBadge(a){const box=document.getElementById("ac8ModalRankBadge");if(!box)return;box.replaceChildren();const rank=ac8Rank(a);if(!rank){box.hidden=true;return}box.hidden=false;box.dataset.rank=rank;const img=document.createElement("img");img.alt="";img.src=rank==="predator"?"./predator-badge.gif":"./master-badge.gif";const fallback=document.createElement("span");fallback.className="ac8-rank-fallback";fallback.textContent=rank==="predator"?"P":"M";fallback.hidden=true;fallback.style.display="none";img.onerror=()=>{img.remove();fallback.hidden=false;fallback.style.display="block"};const txt=document.createElement("div");const strong=document.createElement("strong");strong.textContent=rank==="predator"?"APEX PREDATOR":"APEX MASTER";const small=document.createElement("small");small.textContent="RANK LISTED ON ACCOUNT";txt.append(strong,small);box.append(img,fallback,txt)}
 function marketHasRare(a){return /rare|legendary|exclusive|og skin|season 1|s1\b/i.test(String(a.title||"")+" "+String(a.details||""))}
 function marketMatches(a){
+ if(window.acFits&&!window.acFits(a))return false;
  const haystack=[a.title,a.ranks,a.platform,a.details,a.level,a.mythics,a.id].map(v=>String(v??"")).join(" ").toLowerCase();
  if(marketQuery&&!haystack.includes(marketQuery))return false;
  const platform=String(a.platform||"").toLowerCase();
@@ -429,7 +419,7 @@ function marketRenderCatalog(){
  if(marketSort==="kills-high")accounts.sort((a,b)=>{const kills=x=>{const d=String(x.details||x.description||"");const m=d.match(/(?:career\s*)?kills?\s*[:#-]?\s*([\d,.]+)\s*([kKmM]?)/i);if(!m)return -1;const v=Number(m[1].replace(/,/g,""));return v*(m[2].toLowerCase()==="k"?1000:m[2].toLowerCase()==="m"?1000000:1)};return kills(b)-kills(a)});
  if(marketSort==="recent")accounts.sort((a,b)=>Number(b.id||0)-Number(a.id||0));
  const inventory=document.getElementById("liveInventory");
- if(!accounts.length){inventory.classList.remove("has-listings");inventory.innerHTML=`<div class="stock-none"><h3>${marketplaceAccounts.length?"No account matches":"Nothing in stock right now"}</h3><p>${marketplaceAccounts.length?"Try another filter or search.":"New accounts are posted on Discord first."}</p></div>`;return}
+ if(!accounts.length){if(window.acCount)window.acCount(0);inventory.classList.remove("has-listings");inventory.innerHTML=`<div class="stock-none"><h3>${marketplaceAccounts.length?"No account matches":"Nothing in stock right now"}</h3><p>${marketplaceAccounts.length?'Change a filter, or tell us what you want on it.<br><button class="go" type="button" data-clear>Clear filters</button> <a class="go quiet" href="./custom-build.html">Request a custom build</a>':"New accounts are posted on Discord first."}</p></div>`;return}
  inventory.classList.add("has-listings");
  inventory.innerHTML=`<div class="live-account-grid">${accounts.map(acCardHtml).join("")}</div>`;
  inventory.querySelectorAll(".live-account-card").forEach(card=>{card.addEventListener("click",e=>{if(e.target.closest(".ac11-compare-toggle,.live-buy,.ac12-slot-remove,.ac12-compare-action,.ac12-compare-open"))return;openAccountDetails(card.dataset.accountId)});card.addEventListener("keydown",e=>{if(e.target!==card)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openAccountDetails(card.dataset.accountId)}})});
@@ -931,7 +921,7 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script src="./assets/store.js?v=110"></script>
-<script src="./assets/ring.js?v=110"></script>
+<script src="./assets/store.js?v=120"></script>
+<script src="./assets/shop.js?v=120"></script>
 </body>
 </html>

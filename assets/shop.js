@@ -1,0 +1,54 @@
+/* Shop filters, picture categories, and the full account view. */
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),R=Math,E=marketEscape,{ART,look,money,lines,turn,box,still}=AC;
+const LEG={raptor:"Raptor's Claw",shards:"Shards",bangalore:"Bangalore",horizon:"Horizon",wraith:"Wraith",valkyrie:"Valkyrie",bloodhound:"Bloodhound",lifeline:"Lifeline",pathfinder:"Pathfinder",octane:"Octane",mirage:"Mirage",caustic:"Caustic",gibraltar:"Gibraltar",revenant:"Revenant",rampart:"Rampart",wattson:"Wattson",crypto:"Crypto",loba:"Loba",seer:"Seer",ash:"Ash",fuse:"Fuse",buster:"Buster Sword"};
+let list=[],own="",season=0,price="",plat="";
+const has=(a,g)=>look(a.id).all.some(x=>x.group===g);
+window.acFits=a=>{const p=Number(a.price),[lo,hi]=price?price.split("-").map(Number):[0,1e9];
+ return (!own||has(a,own))&&(!season||!!APEX.seasons(a)[season])&&p>=lo&&p<=hi&&APEX.runsOn(a,plat)};
+const draw=()=>{paint();marketAnimate()};
+function paint(){$("legends").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===own)));
+ $("fPrice").value=price;$("fSeason").value=String(season);$("fPlat").value=plat;["fPrice","fPlat"].forEach(i=>$(i).classList.toggle("on",!!$(i).value));$("fSeason").classList.toggle("on",!!season)}
+function setKind(k){document.querySelector(`[data-market-filter="${k}"]`).click()}
+window.acCount=n=>{const active=own||season||price||plat||marketFilter!=="all"||marketQuery;$("barCount").textContent=active?`${n} of ${list.length} accounts`:"";$("barClear").hidden=!active};
+function clear(){own="";season=0;price="";plat="";marketQuery="";$("marketSearch").value="";paint();setKind("all")}
+$("barClear").onclick=clear;
+$("legends").onclick=e=>{const b=e.target.closest("button");if(b){own=own===b.dataset.g?"":b.dataset.g;draw()}};
+$("fPrice").onchange=e=>{price=e.target.value;draw()};$("fSeason").onchange=e=>{season=Number(e.target.value);draw()};$("fPlat").onchange=e=>{plat=e.target.value;draw()};
+document.addEventListener("click",e=>{if(e.target.closest("[data-clear]"))clear();const c=e.target.closest("[data-cat]");if(!c)return;own="";season=0;plat="";price=c.dataset.cat==="cheap"?"0-200":"";paint();setKind(c.dataset.cat==="cheap"?"all":c.dataset.cat);$("accounts").scrollIntoView({behavior:still?"auto":"smooth"})});
+function setup(){
+ const groups=["wraith",...new Set(list.flatMap(a=>look(a.id).all.map(x=>x.group)).filter(g=>g&&LEG[g]))].filter((g,i,l)=>l.indexOf(g)===i&&list.some(a=>has(a,g)));
+ $("legends").replaceChildren(...groups.map(g=>{const art=ART.find(x=>x.group===g),b=document.createElement("button");b.type="button";b.dataset.g=g;b.style.setProperty("--h",art.h);b.innerHTML=`<img src="${art.src}" alt=""><span>${LEG[g]}</span>`;return b}));$("own").hidden=!groups.length;
+ const S=new Set();list.forEach(a=>Object.keys(APEX.seasons(a)).forEach(n=>S.add(Number(n))));
+ $("fSeason").innerHTML='<option value="0">Any ranked season</option>'+[...S].sort((a,b)=>b-a).map(n=>`<option value="${n}">Season ${n} badge</option>`).join("");
+ const cheap=list.filter(a=>a.price<=200),count=(k,n)=>{const el=document.querySelector(`[data-cat="${k}"] small`);if(el)el.textContent=`${n} account${n===1?"":"s"}`;const t=document.querySelector(`[data-cat="${k}"]`);if(t)t.disabled=!n};
+ count("predator",list.filter(marketIsPredator).length);count("mythics",list.filter(a=>Number(a.mythics)>0).length);count("cheap",cheap.length);paint();
+}
+
+/* ---- full account view ---- */
+const modal=$("accountModal"),insp=$("inspect");let openId=0;
+const code=a=>(String(a.title).match(/#(\d{2,6})/)||[])[1]||"";
+function show(a){
+ openId=Number(a.id);const L=look(a.id),items=L.all.filter(x=>x.label),s=APEX.seasons(a);let at=0;
+ $("inspectTabs").innerHTML=items.length>1?items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><img src="${x.src}" alt="">${E(x.label)}</button>`).join(""):items[0]?`<span>${E(items[0].label)}</span>`:"";
+ const put=(i,d)=>{const it=(items[i]||L.items[0]),W=insp.clientWidth,H=insp.clientHeight,deg=turn(it.ang,it.ang!=null&&R.abs(it.ang)<=30?[-14]:[-46,46]),[bw,bh,ox,oy]=box(it,deg),k=R.min(W*.86/bw,H*.86/bh,1.5),im=new Image();im.src=it.src;im.alt=it.label||"";im.style.width=it.w*k+"px";const base=`translate(-50%,-50%) translate(${-ox*k}px,${-oy*k}px)`;im.style.transform=`${base} rotate(${deg}deg)`;
+  const old=insp.querySelector("img");insp.prepend(im);if(old)still||!d?old.remove():old.animate([{opacity:1},{opacity:0,translate:`${-d*45}% 0`}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)"}).finished.then(()=>old.remove());
+  if(!still)im.animate([{translate:`${(d||1)*60}% 0`,opacity:0,rotate:`${(d||1)*24}deg`},{translate:"0 0",opacity:1,rotate:"0deg"}],{duration:720,easing:"cubic-bezier(.16,1,.3,1)"});at=i};
+ insp.replaceChildren();requestAnimationFrame(()=>put(0,0));
+ $("inspectTabs").onclick=e=>{const b=e.target.closest("[data-i]");if(!b||Number(b.dataset.i)===at)return;const i=Number(b.dataset.i);[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put(i,i>at?1:-1)};
+ $("inspectLeads").innerHTML=APEX.leads(a.id).map(t=>`<li>${t}</li>`).join("");
+ const n=Object.keys(s).length;$("inspectSeas").innerHTML=n?`<h3>Ranked record</h3>${acSeasonList(a,40)}`:"";
+ const heir=L.all.some(x=>x.group&&x.group!=="raptor");$("inspectPacks").hidden=!heir;
+ const c=code(a);if(c)history.replaceState(null,"","#"+c);
+}
+const fill=window.ac15PopulateModal;window.ac15PopulateModal=a=>{fill&&fill(a);show(a)};
+const shut=()=>{if(location.hash&&/^#\d+$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)};
+new MutationObserver(()=>{if(!modal.classList.contains("open")&&openId){openId=0;shut()}}).observe(modal,{attributes:true,attributeFilter:["class"]});
+const step=d=>{const i=list.findIndex(a=>Number(a.id)===openId);if(i>=0){openAccountDetails(list[(i+d+list.length)%list.length].id);modal.scrollTop=0}};
+$("inspectPrev").onclick=()=>step(-1);$("inspectNext").onclick=()=>step(1);
+$("inspectLink").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
+function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id)}
+addEventListener("hashchange",fromHash);
+window.acReady=l=>{const first=!list.length;list=l;if(!l.length)return;setup();window.acCount(document.querySelectorAll(".acard").length);if(first)fromHash()};
+})();

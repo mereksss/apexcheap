@@ -47,27 +47,32 @@ window.acSeasonList=function(a,max){
 };
 window.acCardHtml=function(a){
  const id=Number(a.id),l=lines(a),e=marketEscape,shot=ac19ImageList(a)[0]||"",vid=acListingVideo(a),f=acFacts(a),lead=APEX.leads(id)[0],hasS=Object.keys(APEX.seasons(a)).length;
- return `<article class="band live-account-card" data-account-id="${id}" tabindex="0" style="--h:${look(id).h};view-transition-name:b${id}" aria-label="View ${e(a.title)}, ${money(a.price)}">`+
- `<div class="band-copy"><h2>${e(l[0]||"Apex account")}${l[1]?`<small>${e(l.slice(1).join(" "))}</small>`:""}</h2>${acSeasonList(a,innerWidth<=700?4:6)}<p>${[f[0],hasS?"":f[1],e(String(a.platform||"").replace(/\s*·\s*/g,", "))].filter(Boolean).join(". ")}</p></div>`+
- `<div class="band-mid"><div class="band-art" aria-hidden="true"></div>${shot?`<div class="band-show" data-vid="${e(vid)}"><img src="${e(shot)}" alt="" loading="lazy" decoding="async"></div>`:""}</div>`+
- `<div class="band-buy">${lead?`<span class="lead">${lead}</span>`:""}<span class="band-price">${money(a.price)}</span><button type="button" class="go live-buy" data-buy-id="${id}">Buy account</button></div></article>`;
+ return `<article class="acard live-account-card" data-account-id="${id}" tabindex="0" style="--h:${look(id).h};view-transition-name:b${id}" aria-label="View ${e(a.title)}, ${money(a.price)}">`+
+ `<div class="acard-pic"><div class="band-art" aria-hidden="true"></div>${shot?`<div class="band-show" data-vid="${e(vid)}"><img src="${e(shot)}" alt="" loading="lazy" decoding="async"></div>`:""}${lead?`<span class="lead">${lead}</span>`:""}</div>`+
+ `<div class="acard-in"><h2>${e(l[0]||"Apex account")}${l[1]?`<small>${e(l.slice(1).join(" "))}</small>`:""}</h2>${acSeasonList(a,3)}<p>${[f[0],hasS?"":f[1],e(String(a.platform||"").replace(/\s*·\s*/g,", "))].filter(Boolean).join(". ")}</p>`+
+ `<div class="acard-buy"><span class="acard-price">${money(a.price)}</span><button type="button" class="go live-buy" data-buy-id="${id}">Buy account</button></div></div></article>`;
 };
 function hang(){
- document.querySelectorAll(".band").forEach(b=>{
-  const host=b.querySelector(".band-art"),W=host.clientWidth,H=host.clientHeight,items=look(b.dataset.accountId).items,n=items.length;
+ const cards=[...document.querySelectorAll(".acard")],n0=cards.length,three=mq("(min-width:1101px)");
+ cards.forEach((c,i)=>c.classList.toggle("wide2",three&&n0>3&&(n0%3===1?i===0||i===3:n0%3===2&&i===0)));
+ const g=document.querySelector(".live-account-grid");if(g)g.classList.toggle("odd",n0%2===1);
+ cards.forEach(b=>{
+  const host=b.querySelector(".band-art"),W=host.clientWidth,H=host.clientHeight,L=look(b.dataset.accountId),items=(b.classList.contains("wide2")?L.all.length?L.all:L.items:L.items).slice(0,b.classList.contains("wide2")?4:2),n=items.length;
   host.replaceChildren();
   items.forEach((it,i)=>{
-   const deg=n===1?turn(it.ang,[-6,6]):turn(it.ang,[-58,58]),[bw,bh,ox,oy]=box(it,deg),k=R.min(W*(n===1?.98:1.2/n)/bw,H*(n===1?.84:.96)/bh);
+   const gun=it.ang!=null&&R.abs(it.ang)<=30&&it.w>it.hh*1.8,deg=turn(it.ang,n===1?(gun?[-12]:[-42,42]):[-62,62]),[bw,bh,ox,oy]=box(it,deg);
+   const share=n===1?1:i===0?.5+.14/n:(.5-.14/n)/(n-1),before=n===1?0:i===0?0:(.5+.14/n)+share*(i-1),k=R.min(W*(n===1?.8:share*1.12)/bw,H*(n===1?.86:i===0?.92:.7)/bh);
    const im=new Image();im.src=it.src;im.alt="";im.loading="lazy";im.decoding="async";im.width=it.w*k;im.height=it.hh*k;
-   im.style.transform=`translate(-50%,-50%) translate(${((i+.5)/n-.5)*W-ox*k}px,${-oy*k}px) rotate(${deg}deg)`;host.appendChild(im);
+   const px=n===1?0:((before+share/2)*.94+.03-.5)*W;
+   im.style.transform=`translate(-50%,-50%) translate(${px-ox*k}px,${-oy*k}px) rotate(${deg}deg)`;host.appendChild(im);
   });
  });
 }
 window.acAfterRender=function(){
- if(APEX.list().length)$("stockTitle").textContent=`${APEX.list().length} Apex Legends accounts`;
+ if(window.acCount)window.acCount(document.querySelectorAll(".acard").length);
  hang();
  if(!mq("(hover:hover)"))return;
- document.querySelectorAll(".band").forEach(b=>{
+ document.querySelectorAll(".acard").forEach(b=>{
   const box=b.querySelector(".band-show");if(!box||!box.dataset.vid)return;let v=null;
   const on=()=>{if(!v){v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.src=box.dataset.vid;v.onerror=()=>{v.remove()};box.appendChild(v)}v.play().catch(()=>{})},off=()=>v&&v.pause();
   b.addEventListener("pointerenter",on);b.addEventListener("pointerleave",off);b.addEventListener("focus",on);b.addEventListener("blur",off);
@@ -147,6 +152,7 @@ const drop=e=>{if(!drag)return;const d=drag,dx=d.x-d.x0;drag=null;const g=groups
  if(R.abs(g.p)>.16||R.abs(d.v)>.55)go(cur+(dx<0?1:-1),dx<0?1:-1,d.v);else{g.v=d.v;if(still){g.p=0;paint(0)}}};
 holder.addEventListener("pointerup",drop);holder.addEventListener("pointercancel",drop);
 if(mq("(hover:hover)"))stage.addEventListener("pointermove",e=>{mx=e.clientX/stage.clientWidth*2-1;my=e.clientY/stage.clientHeight*2-1});
+$("stagePrev").addEventListener("click",()=>{hold();go(cur-1,-1)});$("stageNext").addEventListener("click",()=>{hold();go(cur+1,1)});
 stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();hold();const d=e.key==="ArrowRight"?1:-1;go(cur+d,d)}});
 $("stageView").addEventListener("click",open);$("stageBuy").addEventListener("click",()=>{if(list[cur])acBuyFromCard(list[cur].id)});
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()}).observe(stage);
