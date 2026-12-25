@@ -1,7 +1,7 @@
 /* Shop filters, picture categories, and the full account view. */
 (()=>{
 "use strict";
-const $=id=>document.getElementById(id),R=Math,E=marketEscape,{ART,look,money,lines,turn,box,still}=AC;
+const $=id=>document.getElementById(id),R=Math,E=marketEscape,{ART,look,money,lines,turn,box,still,FACE,legSrc,legName,face}=AC;
 const LEG={raptor:"Raptor's Claw",shards:"Shards",bangalore:"Bangalore",horizon:"Horizon",wraith:"Wraith",valkyrie:"Valkyrie",bloodhound:"Bloodhound",lifeline:"Lifeline",pathfinder:"Pathfinder",octane:"Octane",mirage:"Mirage",caustic:"Caustic",gibraltar:"Gibraltar",revenant:"Revenant",rampart:"Rampart",wattson:"Wattson",crypto:"Crypto",loba:"Loba",seer:"Seer",ash:"Ash",fuse:"Fuse",buster:"Buster Sword"};
 let list=[],own="",season=0,price="",plat="";
 const has=(a,g)=>look(a.id).all.some(x=>x.group===g);
@@ -19,7 +19,7 @@ $("fPrice").onchange=e=>{price=e.target.value;draw()};$("fSeason").onchange=e=>{
 document.addEventListener("click",e=>{if(e.target.closest("[data-clear]"))clear();const c=e.target.closest("[data-cat]");if(!c)return;own="";season=0;plat="";price=c.dataset.cat==="cheap"?"0-200":"";paint();setKind(c.dataset.cat==="cheap"?"all":c.dataset.cat);$("accounts").scrollIntoView({behavior:still?"auto":"smooth"})});
 function setup(){
  const groups=["wraith",...new Set(list.flatMap(a=>look(a.id).all.map(x=>x.group)).filter(g=>g&&LEG[g]))].filter((g,i,l)=>l.indexOf(g)===i&&list.some(a=>has(a,g)));
- $("legends").replaceChildren(...groups.map(g=>{const art=ART.find(x=>x.group===g),b=document.createElement("button");b.type="button";b.dataset.g=g;b.style.setProperty("--h",art.h);b.innerHTML=`<img src="${art.src}" alt=""><span>${LEG[g]}</span>`;return b}));$("own").hidden=!groups.length;
+ $("legends").replaceChildren(...groups.map(g=>{const art=ART.find(x=>x.group===g),b=document.createElement("button");b.type="button";b.dataset.g=g;b.innerHTML=`<img src="${art.src}" alt=""><span>${LEG[g]}</span>`;return b}));$("own").hidden=!groups.length;
  const S=new Set();list.forEach(a=>Object.keys(APEX.seasons(a)).forEach(n=>S.add(Number(n))));
  $("fSeason").innerHTML='<option value="0">Any ranked season</option>'+[...S].sort((a,b)=>b-a).map(n=>`<option value="${n}">Season ${n} badge</option>`).join("");
  const cheap=list.filter(a=>a.price<=200),count=(k,n)=>{const el=document.querySelector(`[data-cat="${k}"] small`);if(el)el.textContent=`${n} account${n===1?"":"s"}`;const t=document.querySelector(`[data-cat="${k}"]`);if(t)t.disabled=!n};
@@ -28,22 +28,23 @@ function setup(){
 
 /* ---- full account view ---- */
 const modal=$("accountModal"),insp=$("inspect");let openId=0,spot=null;
-{const set=w=>{if(insp.__view){insp.__view.want=w;FX.kick()}};insp.addEventListener("pointerdown",()=>set(1));["pointerup","pointercancel","pointerleave"].forEach(n=>insp.addEventListener(n,()=>set(.6)))}
+{const set=w=>{if(insp.__view){insp.__view.want=w;FX.kick()}};insp.addEventListener("pointerdown",()=>set(1));["pointerup","pointercancel","pointerleave"].forEach(n=>insp.addEventListener(n,()=>set(.3)))}
 const code=a=>(String(a.title).match(/#(\d{2,6})/)||[])[1]||"";
 function show(a){
  openId=Number(a.id);const L=look(a.id),items=L.all.filter(x=>x.label),s=APEX.seasons(a);let at=0;
  $("inspectTabs").innerHTML=items.length>1?items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><img src="${x.src}" alt="">${E(x.label)}</button>`).join(""):items[0]?`<span>${E(items[0].label)}</span>`:"";
- const put=(i,d)=>{const it=(items[i]||L.items[0]),W=insp.clientWidth,H=insp.clientHeight,deg=turn(it.ang,it.ang!=null&&R.abs(it.ang)<=30?[-14]:[-46,46]),[bw,bh,ox,oy]=box(it,deg),k=R.min(W*.86/bw,H*.86/bh,1.5),im=new Image();im.src=it.src;im.alt=it.label||"";im.style.width=it.w*k+"px";const base=`translate(-50%,-50%) translate(${-ox*k}px,${-oy*k}px)`;im.style.transform=`${base} rotate(${deg}deg)`;
-  spot={src:it.src,ang:it.ang,deg,w:it.w*k,h:it.hh*k,x:W/2-ox*k,y:H*.52-oy*k};if(insp.__view){insp.__view.c=0;insp.__view.done=false}const old=insp.querySelector("img");insp.insertBefore(im,insp.querySelector(".fx-energy"));if(old)still||!d?old.remove():old.animate([{opacity:1},{opacity:0,translate:`${-d*45}% 0`}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)"}).finished.then(()=>old.remove());
+ const put=(i,d)=>{const it=(items[i]||L.items[0]),W=insp.clientWidth,H=insp.clientHeight,CX=W*(W>560?.68:.62),CY=H*(W>560?.56:.62),deg=turn(it.ang,it.ang!=null&&R.abs(it.ang)<=30?[-14]:[-46,46]),[bw,bh,ox,oy]=box(it,deg),k=R.min(W*(W>560?.56:.7)/bw,H*(W>560?.74:.56)/bh,1.6),im=new Image();im.src=it.src;im.alt=it.label||"";im.style.width=it.w*k+"px";im.style.left=CX+"px";im.style.top=CY+"px";const base=`translate(-50%,-50%) translate(${-ox*k}px,${-oy*k}px)`;im.style.transform=`${base} rotate(${deg}deg)`;
+  spot={src:it.src,ang:it.ang,deg,w:it.w*k,h:it.hh*k,x:CX-ox*k,y:CY-oy*k};if(insp.__view){insp.__view.c=0;insp.__view.done=false}const old=insp.querySelector("img:not(.fx-world):not(.insp-leg):not(.gone)");old&&old.classList.add("gone");insp.insertBefore(im,insp.querySelector(".fx-energy"));if(old)still||!d?old.remove():old.animate([{opacity:1},{opacity:0,translate:`${-d*45}% 0`}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)"}).finished.then(()=>old.remove());
   if(!still)im.animate([{translate:`${(d||1)*60}% 0`,opacity:0,rotate:`${(d||1)*24}deg`},{translate:"0 0",opacity:1,rotate:"0deg"}],{duration:720,easing:"cubic-bezier(.16,1,.3,1)"});at=i};
- FX.drop(insp.__view);insp.replaceChildren();spot=null;if(FX.ok){const v=insp.__view=FX.view(insp,{world:L.world,items:()=>spot?[spot]:[],cx:.5,cy:.5,max:760,always:true,modal:true});v.want=.6;v.on=true}
+ FX.drop(insp.__view);insp.replaceChildren();spot=null;{const v=insp.__view=FX.view(insp,{world:L.world,items:()=>spot?[spot]:[],modal:true});v.want=.3;v.on=true}
+ {const g=new Image();g.className="insp-leg";g.alt=legName(L.leg);g.onerror=()=>g.remove();g.src=legSrc(L.leg);insp.append(g);const lay=()=>{const W=insp.clientWidth,H=insp.clientHeight,k=H*1.02/630;g.style.width=1120*k+"px";g.style.height=630*k+"px";g.style.left=W*(W>560?.32:.4)-(FACE[L.leg][0]*.6+224)*k+"px";g.style.top=H*.04+"px"};requestAnimationFrame(lay)}
  requestAnimationFrame(()=>{put(0,0);FX.kick()});
  $("inspectTabs").onclick=e=>{const b=e.target.closest("[data-i]");if(!b||Number(b.dataset.i)===at)return;const i=Number(b.dataset.i);[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put(i,i>at?1:-1)};
  {const l=lines(a),c0=code(a);$("accountModalTitle").innerHTML=(c0?`<small>#${c0}</small>`:"")+E(l[0]||a.title)+(l[1]?`<span>${E(l.slice(1).join(" "))}</span>`:"")}
  $("inspectLeads").innerHTML=APEX.leads(a.id).map(t=>`<li>${t}</li>`).join("");
  $("inspectTrack").innerHTML=APEX.stats(a).map(t=>`<div${t.best?' class="top"':""}><dt>${t.label}</dt><dd>${t.text}</dd><i style="--v:${t.share.toFixed(3)}"></i></div>`).join("");
  $("inspectWorks").innerHTML="<h3>Works on</h3>"+acWorks(a);
- const near=APEX.similar(a,x=>look(x.id).all.map(y=>y.group||y.src),3);$("inspectLike").innerHTML=near.length?`<h3>Similar accounts</h3><div>${near.map(b=>`<button type="button" data-like="${b.id}" style="--h:${look(b.id).h}"><img src="${look(b.id).items[0].src}" alt="" loading="lazy"><span>${E(lines(b).join(" "))}</span><b>${money(b.price)}</b></button>`).join("")}</div>`:"";
+ const near=APEX.similar(a,x=>look(x.id).all.map(y=>y.group||y.src),3);$("inspectLike").innerHTML=near.length?`<h3>Similar accounts</h3><div>${near.map(b=>`<button type="button" data-like="${b.id}" ><i style="${face(look(b.id).leg,150,104,230)}"></i><span>${E(lines(b).join(" "))}</span><b>${money(b.price)}</b></button>`).join("")}</div>`:"";
  document.querySelectorAll("#accountModalDescription .ac-desc-sec").forEach(d=>{const h=d.querySelector("h4");if(h){const t=h.textContent.trim().toUpperCase();if(t==="RANKED")d.remove();else h.textContent={MYTHICS:"Mythics",COLLECTION:"Collection",DELIVERY:"Delivery"}[t]||h.textContent}});
  const n=Object.keys(s).length;$("inspectSeas").innerHTML=n?`<h3>Ranked record</h3>${acSeasonList(a,40)}`:"";
  const heir=L.all.some(x=>x.group&&x.group!=="raptor");$("inspectPacks").hidden=!heir;
@@ -58,6 +59,6 @@ $("inspectPrev").onclick=()=>step(-1);$("inspectNext").onclick=()=>step(1);
 $("inspectLink").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
 function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id)}
 addEventListener("hashchange",fromHash);
-if(FX.ok)document.querySelectorAll(".cat[data-world]").forEach(c=>{const v=FX.view(c,{world:c.dataset.world,cx:.5,cy:.42});c.addEventListener("pointerenter",()=>{v.want=1;FX.kick()});c.addEventListener("pointerleave",()=>{v.want=0})});
+document.querySelectorAll(".cat[data-world]").forEach(c=>FX.view(c,{world:c.dataset.world}));
 window.acReady=l=>{const first=!list.length;list=l;if(!l.length)return;setup();window.acCount(document.querySelectorAll(".acard").length);if(first)fromHash()};
 })();
