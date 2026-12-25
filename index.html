@@ -6,11 +6,11 @@
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="apple-touch-icon" href="./apexcheaplogo.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v90-discord-template">
+<meta name="apexcheap-build" content="v100-stage">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
-<meta name="theme-color" content="#0b0b0e">
+<meta name="theme-color" content="#5a1420">
 <link rel="canonical" href="https://mereksss.github.io/apexcheap/">
 <meta property="og:title" content="Apex Legends Accounts for Sale | APEXCHEAP">
 <meta property="og:description" content="Browse Apex Legends accounts featuring Predator ranks, Mythics, rare skins and account showcases.">
@@ -44,235 +44,83 @@
     ]
 }
 </script>
-<link rel="preload" href="./assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css">
+<link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css?v=101">
+<link rel="stylesheet" href="./assets/store.css?v=101">
 </head>
 <body>
-<a class="sr-only" href="#accounts">Skip to the marketplace</a>
-
+<a class="sr-only" href="#accounts">Skip to accounts</a>
 <header class="ac-header">
   <div class="ac-wrap ac-nav-frame">
-    <a aria-label="APEXCHEAP home" class="ac-brand" href="#top">
-      <span aria-hidden="true" class="ac-brand-mark"><img alt="" src="./apexcheaplogo.png" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>AC</span></span>
-      <span class="ac-brand-name">APEX<span>CHEAP</span></span>
-    </a>
-    <nav aria-label="Primary navigation" class="ac-nav">
-      <a href="#accounts">Marketplace</a>
-      <a href="./custom-build.html">Custom studio</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#order-tracking">Track order</a>
-    </nav>
-    <a class="ac-btn ac-btn-gold" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Join Discord ↗</a>
-    <button aria-controls="acMobileNav" aria-expanded="false" aria-label="Open navigation" class="ac-menu" id="acMenu" type="button"><span></span><span></span></button>
+    <a aria-label="APEXCHEAP home" class="ac-brand" href="#top"><span aria-hidden="true" class="ac-brand-mark"><img alt="" src="./assets/logo-112.webp" width="40" height="40"></span><span class="ac-brand-name">APEXCHEAP</span></a>
+    <nav aria-label="Main" class="ac-nav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a></nav>
+    <a class="go quiet" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a>
+    <button aria-controls="acMobileNav" aria-expanded="false" aria-label="Open menu" class="ac-menu" id="acMenu" type="button"><span></span><span></span></button>
   </div>
-  <nav aria-label="Mobile navigation" class="ac-mobile-nav" hidden id="acMobileNav">
-    <a href="#accounts">Marketplace</a>
-    <a href="./custom-build.html">Custom studio</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#order-tracking">Track order</a>
-    <a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Join Discord ↗</a>
-  </nav>
+  <nav aria-label="Menu" class="ac-mobile-nav" hidden id="acMobileNav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav>
 </header>
 
 <main>
-  <!-- ============ HERO ============ -->
-  <section aria-label="APEXCHEAP" class="ac-hero" id="top">
-    <div class="ac-wrap ac-hero-grid">
-      <div class="ac-hero-copy">
-        <span class="ac-chip"><i></i> Live inventory <b id="acHeroCount" style="color:var(--gold);font-weight:700"></b></span>
-        <h1>Apex Legends <span>Accounts</span></h1>
-        <p class="ac-hero-sub">Predator ranks, mythic heirlooms and rare skins. Every listing comes with its own showcase, a clear price and a tracked order.</p>
-        <div class="ac-hero-cta">
-          <a class="btn btn-red" href="#accounts">Browse accounts</a>
-          <a class="btn ac-btn-gold" href="./custom-build.html">Custom build</a>
-        </div>
-        <div aria-label="Inventory at a glance" class="ac-stats">
-          <div class="ac-stat"><strong id="acStatListings">—</strong><span>Listings</span></div>
-          <div class="ac-stat"><strong id="acStatFrom">—</strong><span>Starting at</span></div>
-          <div class="ac-stat"><strong id="acStatPred">—</strong><span>Predator</span></div>
-          <div class="ac-stat"><strong id="acStatMythics">—</strong><span>Mythics</span></div>
-        </div>
-      </div>
-
-      <a aria-label="Open the newest listing" class="ac-featured" href="#accounts" id="acFeatured">
-        <div class="ac-featured-top"><span class="ac-chip"><i></i> Newest listing</span><span class="ac-featured-note">APEXCHEAP / Shop</span></div>
-        <h2><small id="acFeaturedNum"></small><span id="ac72HeroProductTitle">Find your next main.</span></h2>
-        <div class="ac-featured-line"><b id="ac72HeroProductPrice">VIEW ACCOUNTS</b><span id="acFeaturedMeta"></span></div>
-        <div class="ac-featured-visual ac-no-image"><img alt="Featured Apex Legends account showcase" decoding="async" id="ac72HeroImage" loading="eager" onerror="this.style.display='none';this.closest('.ac-featured-visual').classList.add('ac-no-image')" onload="this.closest('.ac-featured-visual').classList.remove('ac-no-image')"></div>
-        <div class="ac-featured-foot"><small>Crypto · PayPal</small><span class="ac-btn ac-btn-red">View account</span></div>
-      </a>
+<section aria-label="Accounts on show" class="stage" id="stage"><span id="top"></span>
+  <p class="stage-title" id="stageTitle" aria-live="off"></p>
+  <div class="stage-items" id="stageItems" aria-hidden="true"></div>
+  <div class="stage-foot">
+    <div class="stage-line" id="stageLine" hidden>
+      <span class="stage-price" id="stagePrice"></span>
+      <p class="stage-facts" id="stageFacts"></p>
+      <div class="stage-cta"><button class="go" id="stageBuy" type="button">Buy account</button><button class="go quiet" id="stageView" type="button">View details</button></div>
     </div>
-  </section>
+    <div class="rail" id="stageRail" role="group" aria-label="Choose an account"></div>
+  </div>
+</section>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section aria-label="How it works" class="ac-steps">
-    <div class="ac-wrap ac-steps-grid">
-      <div class="ac-step"><b>01</b><h3>Pick a listing</h3><p>Open any account to see its showcase, rank history and full details.</p></div>
-      <div class="ac-step"><b>02</b><h3>Create your order</h3><p>Pay with PayPal or crypto. Every payment is verified before delivery.</p></div>
-      <div class="ac-step"><b>03</b><h3>Delivered to your email</h3><p>Account details are sent privately to your checkout email. Track each step.</p></div>
+<section class="stock" id="accounts">
+  <div class="stock-head">
+    <h1 class="wide" id="stockTitle">Apex Legends accounts</h1>
+    <div class="tools">
+      <div aria-label="Filter accounts" class="filters" role="group">
+        <button aria-pressed="true" class="filter active" data-market-filter="all" type="button">All</button>
+        <button aria-pressed="false" class="filter" data-market-filter="predator" type="button">Predator</button>
+        <button aria-pressed="false" class="filter" data-market-filter="master" type="button">Master</button>
+        <button aria-pressed="false" class="filter" data-market-filter="mythics" type="button">Mythics</button>
+      </div>
+      <input aria-label="Search accounts" autocomplete="off" id="marketSearch" placeholder="Search" type="search">
+      <select aria-label="Sort accounts" id="marketSort"><option value="recent">Newest</option><option value="price-low">Cheapest</option><option value="price-high">Most expensive</option><option value="mythics">Most mythics</option><option value="level-high">Highest level</option><option value="kills-high">Most kills</option></select>
     </div>
-  </section>
+  </div>
+  <div class="inventory" id="liveInventory" aria-live="polite"><p class="stock-none">Loading accounts</p></div>
+</section>
 
-  <!-- ============ MARKETPLACE ============ -->
-  <section class="marketplace" id="accounts">
-    <div class="ac-wrap">
-      <div class="ac-sec-head">
-        <div>
-          <span class="ac-kicker">Marketplace</span>
-          <h2 class="ac-h2">Available <em>accounts</em></h2>
-          <p class="ac-lede">The same showcases you see in the APEXCHEAP Discord shop, with full details and instant checkout.</p>
-        </div>
-        <div aria-live="polite" class="inventory-count">Loading…</div>
-      </div>
+<section aria-labelledby="wallTitle" class="wall" id="wall">
+  <div class="wall-rows" aria-hidden="true"><div class="wall-row"></div><div class="wall-row"></div><div class="wall-row"></div></div>
+  <div class="wall-copy"><h2 class="wide" id="wallTitle">Not here?<br>Build it.</h2><p>Pick the heirlooms, skins and ranks you want. We find the account and send you a price.</p><a class="go" href="./custom-build.html">Start a custom build</a></div>
+</section>
 
-      <div class="ac-controls">
-        <div class="ac-controls-row">
-          <div aria-label="Filter accounts" class="filters" role="group">
-            <button aria-pressed="true" class="filter active" data-market-filter="all" type="button">All</button>
-            <button aria-pressed="false" class="filter" data-market-filter="predator" type="button">Predator</button>
-            <button aria-pressed="false" class="filter" data-market-filter="master" type="button">Master</button>
-            <button aria-pressed="false" class="filter" data-market-filter="mythics" type="button">Mythics</button>
-          </div>
-          <div class="ac-catalog-tools">
-            <label class="ac-search-wrap"><span class="sr-only">Search listings</span><input aria-label="Search accounts" autocomplete="off" id="marketSearch" placeholder="Search accounts" type="search"></label>
-            <select aria-label="Sort accounts" id="marketSort">
-              <option value="recent">Newest first</option>
-              <option value="price-low">Price: low to high</option>
-              <option value="price-high">Price: high to low</option>
-              <option value="mythics">Most mythics</option>
-              <option value="level-high">Highest level</option>
-              <option value="kills-high">Most kills</option>
-            </select>
-            <button aria-controls="ac71AdvancedFilters" aria-expanded="false" class="ac71-advanced-toggle" id="ac71AdvancedToggle" type="button">More filters +</button>
-          </div>
-        </div>
-        <div aria-label="Advanced marketplace filters" class="ac-advanced-filters" data-open="false" id="ac71AdvancedFilters">
-          <div class="ac-advanced-field"><label for="marketPlatform">Platform</label><select id="marketPlatform"><option value="">All platforms</option><option value="pc">PC</option><option value="psn">PlayStation</option><option value="xbox">Xbox</option><option value="switch">Switch</option></select></div>
-          <div class="ac-advanced-field"><label for="marketMinPrice">Min price ($)</label><input id="marketMinPrice" inputmode="numeric" min="0" placeholder="Any" step="1" type="number"></div>
-          <div class="ac-advanced-field"><label for="marketMaxPrice">Max price ($)</label><input id="marketMaxPrice" inputmode="numeric" min="0" placeholder="Any" step="1" type="number"></div>
-          <div class="ac-advanced-field"><label for="marketMinMythics">Min mythics</label><input id="marketMinMythics" inputmode="numeric" min="0" placeholder="Any" step="1" type="number"></div>
-          <div class="ac-advanced-field"><label for="marketMinLevel">Min level</label><input id="marketMinLevel" inputmode="numeric" min="0" placeholder="Any" step="1" type="number"></div>
-          <button class="ac-reset-filters" id="marketResetFilters" type="button">Reset filters</button>
-        </div>
-      </div>
-
-      <div class="inventory" id="liveInventory">
-        <div class="ac-skel" aria-hidden="true"><div></div><div></div><div></div></div>
-        <span class="sr-only">Loading listings…</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CUSTOM STUDIO ============ -->
-  <section aria-labelledby="acStudioTitle" class="ac-studio" id="custom-orders">
-    <div class="ac-wrap">
-      <div class="ac-studio-card">
-        <div>
-          <span class="ac-kicker">Custom studio</span>
-          <h2 id="acStudioTitle">Your collection. <em>Your rules.</em></h2>
-          <p>Can't find the exact account you want? Pick the heirlooms, skins and ranks you're after and request a personal quote.</p>
-          <a class="btn btn-red" href="./custom-build.html">Enter custom studio</a>
-        </div>
-        <div class="ac-studio-list">
-          <div><span><strong>Explore the cosmetics</strong><span>Browse the full archive and preview every item.</span></span></div>
-          <div><span><strong>Build your loadout</strong><span>Select what you want and watch the total update.</span></span></div>
-          <div><span><strong>Request a quote</strong><span>We review it and send a private checkout link.</span></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ REVIEWS ============ -->
-  <section aria-labelledby="ac22ReviewsHeading" class="ac-reviews" id="reviews">
-    <div class="ac-wrap">
-      <div class="ac-sec-head">
-        <div>
-          <span class="ac-kicker">Customer feedback</span>
-          <h2 class="ac-h2" id="ac22ReviewsHeading">From the <em>community</em></h2>
-          <p class="ac-lede">Reviews are tied to completed orders and shown after approval.</p>
-        </div>
-        <button class="btn ac-btn-gold ac22-open-form" type="button">Leave a review</button>
-      </div>
-      <div class="ac-review-grid" id="ac22ReviewGrid" aria-live="polite"><p class="ac-review-empty"><strong>Loading reviews…</strong></p></div>
-      <div class="ac22-review-form-wrap" hidden id="ac22FormWrap">
-        <form class="ac22-review-form" id="ac22ReviewForm">
-          <div class="ac22-form-title">Review your purchase <button aria-label="Close review form" id="ac22FormClose" type="button">×</button></div>
-          <p>Your order must be delivered and paid. Your order number and email are used only to verify your purchase and aren't published.</p>
-          <div class="ac22-form-cols">
-            <label>Order number<input maxlength="50" name="order_number" placeholder="AC-XXXXXXXXXX" required></label>
-            <label>Checkout email<input maxlength="200" name="email" placeholder="Your order email" required type="email"></label>
-            <label>Display name<input maxlength="32" minlength="2" name="display_name" placeholder="Name shown publicly" required></label>
-            <label>Rating<select name="rating" required><option value="5">★★★★★ — 5/5</option><option value="4">★★★★☆ — 4/5</option><option value="3">★★★☆☆ — 3/5</option><option value="2">★★☆☆☆ — 2/5</option><option value="1">★☆☆☆☆ — 1/5</option></select></label>
-          </div>
-          <label>Your experience<textarea maxlength="600" minlength="12" name="body" placeholder="How was your purchase?" required rows="4"></textarea></label>
-          <button class="ac22-submit" type="submit">Submit review</button>
-          <p id="ac22SubmitStatus" role="status"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ORDER TRACKING ============ -->
-<section aria-labelledby="acTrackHeading" class="ac-track-section" id="order-tracking">
-<div class="ac-wrap ac-track-layout">
-<div class="ac-track-intro"><div class="kicker">Customer support</div>
-<h2 id="acTrackHeading">Track your <span>order</span></h2>
-<p>See the latest payment and delivery progress. Enter the order number and the same email address used at checkout. Account credentials are delivered privately by email, never shown here.</p>
-</div>
-<div class="ac-track-card">
-<h3>ORDER LOOKUP</h3>
+<section aria-labelledby="acTrackHeading" class="track" id="order-tracking"><div class="track-in">
+<h2 class="wide" id="acTrackHeading">Track your order</h2>
+<div>
 <form id="acTrackForm">
-<div class="ac-track-field"><label for="acTrackNumber">ORDER NUMBER</label><input autocomplete="off" id="acTrackNumber" maxlength="50" placeholder="AC-XXXXXXXXXX" required=""/></div>
-<div class="ac-track-field"><label for="acTrackEmail">CHECKOUT EMAIL</label><input autocomplete="email" id="acTrackEmail" maxlength="200" placeholder="you@example.com" required="" type="email"/></div>
-<button class="btn btn-red" id="acTrackSubmit" type="submit">CHECK ORDER STATUS →</button>
+<div class="ac-track-field"><label for="acTrackNumber">Order number</label><input autocomplete="off" id="acTrackNumber" maxlength="50" placeholder="AC-XXXXXXXXXX" required=""/></div>
+<div class="ac-track-field"><label for="acTrackEmail">Checkout email</label><input autocomplete="email" id="acTrackEmail" maxlength="200" placeholder="you@example.com" required="" type="email"/></div>
+<button class="btn btn-red" id="acTrackSubmit" type="submit">Check order</button>
 </form>
 <div aria-live="polite" class="ac-track-message" id="acTrackMessage" role="status"></div>
 <div aria-live="polite" class="ac-track-result" id="acTrackResult">
 <div class="ac-track-status" id="acTrackStatus"></div><p id="acTrackDescription"></p>
 <div aria-label="Order progress" class="ac-track-steps" id="acTrackSteps"><span></span><span></span><span></span></div>
 <div class="ac-track-data">
-<div><small>ORDER</small><strong id="acTrackOrder">—</strong></div>
-<div><small>ACCOUNT</small><strong id="acTrackAccount">—</strong></div>
-<div><small>AMOUNT</small><strong id="acTrackAmount">—</strong></div>
-<div><small>PAYMENT METHOD</small><strong id="acTrackMethod">—</strong></div>
-<div><small>CREATED</small><strong id="acTrackCreated">—</strong></div>
-<div><small>LAST UPDATE</small><strong id="acTrackUpdated">—</strong></div>
+<div><small>Order</small><strong id="acTrackOrder">—</strong></div>
+<div><small>Account</small><strong id="acTrackAccount">—</strong></div>
+<div><small>Amount</small><strong id="acTrackAmount">—</strong></div>
+<div><small>Paid with</small><strong id="acTrackMethod">—</strong></div>
+<div><small>Created</small><strong id="acTrackCreated">—</strong></div>
+<div><small>Last update</small><strong id="acTrackUpdated">—</strong></div>
 </div>
 </div>
-<div class="ac-track-saved"><h4>MY RECENT ORDERS (THIS DEVICE)</h4><div class="ac-track-saved-list" id="acTrackSaved"></div></div>
-<p class="ac-track-footnote">Only order numbers are saved on this device, not emails or passwords. Need help? <a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Contact support</a>.</p>
-</div>
-</div>
-</section>
-
-  <!-- ============ COMMUNITY ============ -->
-  <section class="cta">
-    <div class="ac-wrap cta-content">
-      <div>
-        <div class="paper-label">APEXCHEAP</div>
-        <h2>Join the community</h2>
-        <p>Marketplace updates, new listings and support live in the APEXCHEAP Discord.</p>
-      </div>
-      <a class="btn btn-red" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Enter APEXCHEAP ↗</a>
-    </div>
-  </section>
+<div class="ac-track-saved"><h4>Orders from this device</h4><div class="ac-track-saved-list" id="acTrackSaved"></div></div>
+</div></div></section>
 </main>
-
-<footer class="ac-footer">
-  <div class="ac-wrap ac-footer-grid">
-    <div>
-      <strong>APEXCHEAP</strong>
-      <p>Independent marketplace. Not affiliated with Electronic Arts or Respawn Entertainment.</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="#accounts">Marketplace</a>
-      <a href="./custom-build.html">Custom studio</a>
-      <a href="#order-tracking">Track order</a>
-      <a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a>
-    </nav>
-  </div>
-</footer>
+<footer class="foot"><a class="foot-d" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">discord.gg/apexcheap</a><p>APEXCHEAP is an independent shop and is not affiliated with Electronic Arts or Respawn Entertainment.</p></footer>
 
 <!-- ============ ACCOUNT DETAILS ============ -->
 <div aria-hidden="true" class="account-modal" id="accountModal">
@@ -284,14 +132,10 @@
         <div class="account-modal-media" id="accountModalMedia"></div>
         <div class="ac-gallery-nav" hidden id="acGalleryNav"><button aria-label="Previous image" id="acGalleryPrev" type="button">‹</button><span id="acGalleryCount"></span><button aria-label="Next image" id="acGalleryNext" type="button">›</button></div>
         <div class="ac-gallery-thumbs" id="acGalleryThumbs"></div>
-        <ul class="ac-trust">
-          <li><b>Verified payment</b><span>Every payment is checked by APEXCHEAP before delivery.</span></li>
-          <li><b>Private delivery</b><span>Account details are sent only to your checkout email.</span></li>
-          <li><b>Support on Discord</b><span>Questions before or after you order? Ask in discord.gg/apexcheap.</span></li>
-        </ul>
+        
       </div>
       <div class="account-modal-info">
-        <div class="account-modal-kicker">APEXCHEAP / Available account</div>
+        
         <div class="ac8-modal-badge" hidden id="ac8ModalRankBadge"></div>
         <div aria-label="Account features" class="ac7-modal-classification" id="ac7ModalClassification"></div>
         <h2 class="account-modal-title" id="accountModalTitle"></h2>
@@ -303,17 +147,14 @@
           <div class="account-stat"><span>Platform</span><strong id="accountModalPlatform">—</strong></div>
         </div>
         <div class="ac14-modal-extracts">
-          <div class="ac14-section-head">At a glance</div>
           <div class="ac14-summary-grid" id="ac14ModalSummary"></div>
-          <div class="ac14-highlights-wrap"><ul class="ac14-highlights" id="ac14ModalHighlights"></ul></div>
-          <div class="ac15-specifications" hidden id="ac15ModalSpecifications"></div>
-        </div>
+          </div>
         <div class="account-description"><div class="account-description-label">Full account description</div><div id="accountModalDescription"></div></div>
         <div class="account-modal-actions">
-          <a class="btn btn-dark" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch showcase ↗</a>
-          <button class="btn btn-red" id="accountModalBuy" type="button">Buy this account</button>
+          <a class="btn btn-dark" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch showcase</a>
+          <button class="btn btn-red" id="accountModalBuy" type="button">Buy account</button>
         </div>
-        <div class="account-buy-note">Create your order here. Payment is confirmed by APEXCHEAP before delivery.</div>
+        <div class="account-buy-note">PayPal or crypto. We check the payment, then send the login to your email.</div>
         <div class="account-modal-id" id="accountModalId"></div>
       </div>
     </div>
@@ -326,32 +167,29 @@
   <div aria-labelledby="checkoutTitle" aria-modal="true" class="checkout-panel" role="dialog">
     <button aria-label="Close checkout" class="checkout-close" type="button">×</button>
     <div id="checkoutFormView">
-      <div class="checkout-kicker">APEXCHEAP / Checkout</div>
-      <div aria-label="Checkout process" class="ac17-steps"><div class="active"><b>01</b><span>ORDER DETAILS</span></div><div><b>02</b><span>PAYMENT</span></div><div><b>03</b><span>VERIFY &amp; DELIVER</span></div></div>
       <div class="checkout-summary">
         <div>
-          <h2 class="checkout-title" id="checkoutTitle">CHECKOUT</h2>
+          <h2 class="checkout-title" id="checkoutTitle">Checkout</h2>
           <div id="checkoutListingName">APEX ACCOUNT</div>
         </div>
         <div class="checkout-price" id="checkoutPrice">$0</div>
       </div>
-      <div class="ac17-checkout-intro"><strong>Confirm your account and email</strong><p>Your order is created first. Payment instructions appear right after.</p></div>
       <form class="checkout-form" id="checkoutForm">
         <div class="checkout-field">
-          <label class="checkout-label" for="checkoutContact">Email *</label>
+          <label class="checkout-label" for="checkoutContact">Email</label>
           <input autocomplete="email" id="checkoutContact" inputmode="email" maxlength="200" placeholder="you@example.com" required type="email">
         </div>
         <div class="checkout-field">
-          <div class="checkout-label">Payment method *</div>
+          <div class="checkout-label">Pay with</div>
           <div aria-label="Payment method" class="checkout-methods" role="group">
-            <button aria-pressed="false" class="checkout-method" data-method="paypal" type="button"><span class="ac17-method-icon">P</span><span>PAYPAL<small>@apexcheap · PayPal checkout</small></span></button>
-            <button aria-pressed="true" class="checkout-method active" data-method="crypto" type="button"><span class="ac17-method-icon">₿</span><span>CRYPTO<small>Choose asset and network</small></span></button>
+            <button aria-pressed="false" class="checkout-method" data-method="paypal" type="button"><span class="ac17-method-icon">P</span><span>PayPal<small>@apexcheap · PayPal checkout</small></span></button>
+            <button aria-pressed="true" class="checkout-method active" data-method="crypto" type="button"><span class="ac17-method-icon">₿</span><span>Crypto<small>Choose asset and network</small></span></button>
           </div>
           <div class="ac17-method-note" id="ac17MethodNote" role="status">Crypto payments use the asset and network shown after order creation. Verify every detail before sending.</div>
         </div>
         <div class="checkout-crypto show" id="checkoutCryptoFields">
           <div class="checkout-field">
-            <label class="checkout-label" for="checkoutCryptoCurrency">Crypto *</label>
+            <label class="checkout-label" for="checkoutCryptoCurrency">Coin and network</label>
             <select id="checkoutCryptoCurrency">
               <option value="">Select crypto / network</option>
               <option value="BTC">BTC — Bitcoin</option>
@@ -369,15 +207,12 @@
             </select>
           </div>
         </div>
-        <div class="ac17-checkout-assurance"><span>✓ Your email is used for order updates and account delivery.</span><span>✓ Payment status is confirmed before delivery.</span><span>✓ Keep your order number to track progress.</span></div>
         <div aria-live="polite" class="checkout-message" id="checkoutMessage" role="alert"></div>
-        <button class="btn btn-red checkout-submit" id="checkoutSubmit" type="submit">CREATE ORDER →</button>
+        <button class="btn btn-red checkout-submit" id="checkoutSubmit" type="submit">Create order</button>
       </form>
     </div>
     <div class="checkout-success" id="checkoutSuccess">
-      <div class="checkout-kicker">Order created</div>
-      <div aria-label="Order process" class="ac17-steps ac17-success-steps"><div class="complete"><b>01</b><span>ORDER CREATED</span></div><div class="active"><b>02</b><span>PAYMENT</span></div><div><b>03</b><span>VERIFY &amp; DELIVER</span></div></div>
-      <div class="ac17-order-row"><div class="checkout-order-number" id="checkoutOrderNumber"></div><button class="ac17-copy-btn" id="ac17CopyOrder" type="button">COPY ORDER #</button></div>
+      <div class="ac17-order-row"><div class="checkout-order-number" id="checkoutOrderNumber"></div><button class="ac17-copy-btn" id="ac17CopyOrder" type="button">Copy order number</button></div>
       <p id="checkoutSuccessText"></p>
       <div class="ac-info-box">
         <div class="checkout-label">How payment works</div>
@@ -386,7 +221,7 @@
       <div class="ac-info-box" hidden id="cryptoPaymentBox">
         <div class="checkout-label" id="paymentRecipientLabel">PAYMENT DESTINATION</div>
         <div id="cryptoPaymentNetwork"></div>
-        <div class="ac17-address-row"><div id="cryptoPaymentAddress"></div><button class="ac17-copy-btn" hidden id="ac17CopyPayment" type="button">COPY ADDRESS</button></div>
+        <div class="ac17-address-row"><div id="cryptoPaymentAddress"></div><button class="ac17-copy-btn" hidden id="ac17CopyPayment" type="button">Copy address</button></div>
         <div id="paymentOrderNote"></div>
       </div>
       <div class="payment-lobby" id="paymentLobby">
@@ -407,8 +242,7 @@
   </div>
 </div>
 
-<div aria-label="Compare accounts" aria-live="polite" class="ac12-compare-dock" id="ac12CompareDock" role="region"><div class="ac12-dock-head"><strong>COMPARE BAY</strong><span id="ac12CompareNote">Pick 2 or 3 accounts to compare side by side.</span></div><div class="ac12-compare-slots" id="ac12CompareSlots"></div><div class="ac12-dock-actions"><button class="ac12-btn" disabled="" id="ac12CompareOpen" type="button">OPEN COMPARISON</button><button class="ac12-btn is-ghost" id="ac12CompareClear" type="button">CLEAR</button></div></div>
-<div aria-hidden="true" aria-label="Compare selected accounts" aria-modal="true" class="ac12-compare-modal" id="ac12CompareModal" role="dialog"><div class="ac12-compare-sheet"><div class="ac12-compare-head"><div><h2>ACCOUNT COMPARISON</h2><p>Compare pricing, level, mythics, rank and platform in one view.</p></div><button aria-label="Close comparison" class="ac12-compare-close" id="ac12CompareClose" type="button">Close ✕</button></div><div class="ac12-compare-body" id="ac12CompareContent"></div></div></div>
+<script src="./assets/art.js?v=101"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -449,23 +283,6 @@ function acListingVideo(a){
  try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return ""}catch(e){}
  const m=String(a.image_url||"").match(/^(https?:\/\/[^?#]*\/listings\/\d+)\.webp$/i);
  return m?m[1]+".mp4":"";
-}
-function acCardHtml(a){
- const t=acSplitTitle(a.title),media=ac19ImageList(a),image=media[0]||"",fallbackGallery=media[1]||"";
- const pred=marketIsPredator(a),master=acHasMaster(a),myth=Number(a.mythics||0);
- const tags=[pred?'<span class="ac-card-tag is-red">Predator</span>':"",master?'<span class="ac-card-tag is-master">Master</span>':"",myth>0?`<span class="ac-card-tag is-gold">${myth} Mythic${myth===1?"":"s"}</span>`:""].filter(Boolean).join("");
- const rarity=ac8Rank(a)||(myth>0?"mythic":"standard");
- const price=`<span class="live-price">${formatPrice(a.price)}</span>`+(a.level?`<i></i><small>Level ${marketEscape(a.level)}</small>`:"")+`<i></i><small>${myth} Mythic${myth===1?"":"s"}</small>`;
- return `<article class="live-account-card" data-rarity="${rarity}" data-account-id="${Number(a.id)}" tabindex="0" aria-label="View ${marketEscape(a.title)}">`+
-  `<div class="ac-card-head"><span class="ac-card-num">${marketEscape(t.num||"APEXCHEAP")}</span><div class="ac-card-tags">${tags}</div></div>`+
-  `<h3 class="live-title">${marketEscape(t.name)}</h3>`+
-  `<div class="live-card-priceline">${price}</div>`+
-  (a.ranks?`<p class="live-rank">${marketEscape(a.ranks)}</p>`:"")+
-  `<div class="live-media" data-fallback-gallery="${marketEscape(fallbackGallery)}">${image?`<img src="${marketEscape(image)}" alt="${marketEscape(a.title)}" width="1120" height="630" loading="lazy" decoding="async" onerror="ac19PictureError(this)">`:'<div class="live-media-placeholder">APEXCHEAP</div>'}</div>`+
-  (a.platform?`<div class="live-platform">${marketEscape(a.platform)}</div>`:"")+
-  `<div class="live-pay">Pay with crypto or PayPal</div>`+
-  `<div class="live-actions"><button type="button" class="btn btn-red live-buy" data-buy-id="${Number(a.id)}">Buy now</button><button type="button" class="ac11-compare-toggle" data-compare-id="${Number(a.id)}" aria-pressed="false" aria-label="Add ${marketEscape(a.title)} to comparison"><span class="ac11-compare-mark">+</span><span class="ac11-compare-text">Compare</span></button></div>`+
-  `</article>`;
 }
 function acBuyFromCard(id){
  document.getElementById("accountModalId").textContent=`LISTING ID / ${Number(id)}`;
@@ -544,7 +361,7 @@ function openAccountDetails(id){
  else{media.replaceChildren();const n=document.createElement("div");n.className="account-modal-no-image";n.textContent="APEXCHEAP";media.appendChild(n)}
  if(a.showcase_url){showcase.href=a.showcase_url;showcase.hidden=false}else{showcase.removeAttribute("href");showcase.hidden=true}
  if(typeof window.ac15PopulateModal==="function")window.ac15PopulateModal(a);
- modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");document.querySelector(".account-modal-close").focus();
+ if(window.acHue)modal.style.setProperty("--h",window.acHue(id));modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");document.querySelector(".account-modal-close").focus();
 }
 document.getElementById("acGalleryPrev").addEventListener("click",()=>acGalleryShow(acGalleryIndex-1));
 document.getElementById("acGalleryNext").addEventListener("click",()=>acGalleryShow(acGalleryIndex+1));
@@ -586,35 +403,21 @@ function marketRenderCatalog(){
  if(marketSort==="level-high")accounts.sort((a,b)=>Number(b.level||0)-Number(a.level||0));
  if(marketSort==="kills-high")accounts.sort((a,b)=>{const kills=x=>{const d=String(x.details||x.description||"");const m=d.match(/(?:career\s*)?kills?\s*[:#-]?\s*([\d,.]+)\s*([kKmM]?)/i);if(!m)return -1;const v=Number(m[1].replace(/,/g,""));return v*(m[2].toLowerCase()==="k"?1000:m[2].toLowerCase()==="m"?1000000:1)};return kills(b)-kills(a)});
  if(marketSort==="recent")accounts.sort((a,b)=>Number(b.id||0)-Number(a.id||0));
- const inventory=document.getElementById("liveInventory"),count=document.querySelector(".inventory-count");
- count.textContent=`SHOWING ${String(accounts.length).padStart(2,"0")} / ${String(marketplaceAccounts.length).padStart(2,"0")}`;
- if(!accounts.length){inventory.classList.remove("has-listings");inventory.innerHTML=`<div class="ac-no-results"><h3>${marketplaceAccounts.length?"NO MATCHING ACCOUNTS":"NO ACCOUNTS AVAILABLE"}</h3><p>${marketplaceAccounts.length?"Try another category or search term.":"New listings will appear here when available."}</p></div>`;return}
+ const inventory=document.getElementById("liveInventory");
+ if(!accounts.length){inventory.classList.remove("has-listings");inventory.innerHTML=`<div class="stock-none"><h3>${marketplaceAccounts.length?"No account matches":"Nothing in stock right now"}</h3><p>${marketplaceAccounts.length?"Try another filter or search.":"New accounts are posted on Discord first."}</p></div>`;return}
  inventory.classList.add("has-listings");
  inventory.innerHTML=`<div class="live-account-grid">${accounts.map(acCardHtml).join("")}</div>`;
  inventory.querySelectorAll(".live-account-card").forEach(card=>{card.addEventListener("click",e=>{if(e.target.closest(".ac11-compare-toggle,.live-buy,.ac12-slot-remove,.ac12-compare-action,.ac12-compare-open"))return;openAccountDetails(card.dataset.accountId)});card.addEventListener("keydown",e=>{if(e.target!==card)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openAccountDetails(card.dataset.accountId)}})});
  inventory.querySelectorAll(".live-buy").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();acBuyFromCard(btn.dataset.buyId)}));
- if(typeof ac11SyncCompareButtons==="function")ac11SyncCompareButtons();
+ if(window.acAfterRender)window.acAfterRender();
 }
-function renderLiveAccounts(accounts){marketplaceAccounts=accounts;marketRenderCatalog();if(window.acAfterLoad)window.acAfterLoad(accounts)}
-document.querySelectorAll("[data-market-filter]").forEach(button=>button.addEventListener("click",()=>{marketFilter=button.dataset.marketFilter;document.querySelectorAll("[data-market-filter]").forEach(b=>{const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});marketRenderCatalog()}));
+function renderLiveAccounts(accounts){marketplaceAccounts=accounts;if(window.acBeforeLoad)window.acBeforeLoad(accounts);marketRenderCatalog();if(window.acAfterLoad)window.acAfterLoad(accounts)}
+document.querySelectorAll("[data-market-filter]").forEach(button=>button.addEventListener("click",()=>{marketFilter=button.dataset.marketFilter;document.querySelectorAll("[data-market-filter]").forEach(b=>{const active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});marketAnimate()}));
+function marketAnimate(){if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(marketRenderCatalog);else marketRenderCatalog()}
 let ac21CatalogRenderTimer=null;
 function ac21QueueCatalogRender(){clearTimeout(ac21CatalogRenderTimer);ac21CatalogRenderTimer=setTimeout(marketRenderCatalog,180)}
 document.getElementById("marketSearch").addEventListener("input",e=>{marketQuery=e.target.value.trim().toLowerCase();ac21QueueCatalogRender()});
-document.getElementById("marketSort").addEventListener("change",e=>{marketSort=e.target.value;marketRenderCatalog()});
-[["marketPlatform","platform"],["marketMinPrice","minPrice"],["marketMaxPrice","maxPrice"],["marketMinMythics","minMythics"],["marketMinLevel","minLevel"]].forEach(([id,key])=>{
- const el=document.getElementById(id);
- el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{marketAdvanced[key]=el.value!==""&&el.type==="number"?String(Math.max(0,Number(el.value))):el.value;if(el.type==="number")ac21QueueCatalogRender();else marketRenderCatalog()});
-});
-document.getElementById("marketResetFilters").addEventListener("click",()=>{
- clearTimeout(ac21CatalogRenderTimer);marketFilter="all";marketQuery="";marketSort="recent";
- document.getElementById("marketSearch").value="";
- document.getElementById("marketSort").value="recent";
- Object.keys(marketAdvanced).forEach(key=>marketAdvanced[key]="");
- ["marketPlatform","marketMinPrice","marketMaxPrice","marketMinMythics","marketMinLevel"].forEach(id=>document.getElementById(id).value="");
- document.querySelectorAll("[data-market-filter]").forEach(b=>{const active=b.dataset.marketFilter==="all";b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
- marketRenderCatalog();
-});
-
+document.getElementById("marketSort").addEventListener("change",e=>{marketSort=e.target.value;marketAnimate()});
 function openCheckout(){
  if(checkoutOrderPollTimer){clearInterval(checkoutOrderPollTimer);checkoutOrderPollTimer=null;}
  checkoutCurrentOrderNumber="";
@@ -635,7 +438,7 @@ function openCheckout(){
  const hint=document.getElementById("ac17MethodNote");if(hint)hint.textContent="PayPal: @apexcheap. Complete payment through the secure PayPal approval link after creating your order.";
  closeAccountDetails();
  const modal=document.getElementById("checkoutModal");
- modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
+ if(window.acHue)modal.style.setProperty("--h",window.acHue(id)); modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
  document.body.classList.add("modal-open");
  setTimeout(()=>document.getElementById("checkoutContact").focus(),0);
 }
@@ -770,13 +573,13 @@ async function submitCheckout(event){
    message.textContent=error.message||"Could not create order.";
    message.className="checkout-message error";
  }finally{
-   submit.disabled=false; submit.textContent="CREATE ORDER →";
+   submit.disabled=false; submit.textContent="Create order";
  }
 }
 
 
 
-async function loadLiveMarketplace(){const inventory=document.getElementById("liveInventory");try{const r=await fetch(APEXCHEAP_API+"/api/accounts",{cache:"no-store"});if(!r.ok)throw new Error("Marketplace API unavailable");const d=await r.json();renderLiveAccounts(d.accounts||[])}catch(e){console.error(e);const c=document.querySelector(".inventory-count");if(c)c.textContent="OFFLINE";inventory.innerHTML=`<div class="market-error"><h3>MARKETPLACE TEMPORARILY UNAVAILABLE</h3><p>Please try again shortly or visit the APEXCHEAP Discord.</p></div>`}}
+async function loadLiveMarketplace(){const inventory=document.getElementById("liveInventory");try{const r=await fetch(APEXCHEAP_API+"/api/accounts",{cache:"no-store"});if(!r.ok)throw new Error("Marketplace API unavailable");const d=await r.json();renderLiveAccounts(d.accounts||[])}catch(e){console.error(e);const c=document.querySelector(".inventory-count");if(c)c.textContent="OFFLINE";inventory.innerHTML=`<div class="market-error"><h3>The shop could not load</h3><p>Refresh the page, or see the accounts on Discord.</p></div>`}}
 document.querySelector(".account-modal-close").addEventListener("click",closeAccountDetails);
 document.querySelector(".account-modal-backdrop").addEventListener("click",closeAccountDetails);
 document.getElementById("accountModalBuy").addEventListener("click",openCheckout);
@@ -790,7 +593,7 @@ document.getElementById("paymentSentButton").addEventListener("click",()=>{
 document.querySelectorAll(".checkout-method").forEach(button=>button.addEventListener("click",()=>setCheckoutMethod(button.dataset.method)));
 document.getElementById("checkoutForm").addEventListener("submit",submitCheckout);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAccountDetails();closeCheckout()}});
-loadLiveMarketplace();
+addEventListener("DOMContentLoaded",loadLiveMarketplace);
 
 async function apexcheapCheckOrderStatus(orderNumber){
   if(!orderNumber) return null;
@@ -986,7 +789,7 @@ apexcheapHandlePayPalReturn();
   const summ=document.getElementById('ac14ModalSummary');
   const highlights=document.getElementById('ac14ModalHighlights');
   const specs=document.getElementById('ac15ModalSpecifications');
-  const preview=[['kills','KILLS'],['legendary','LEGENDARY SKINS'],['heirlooms','HEIRLOOMS'],['predatorPlacement','PREDATOR PLACEMENT'],['predatorSeasons','PREDATOR SEASONS'],['masterSeasons','MASTER SEASONS'],['battlepass','BATTLE PASS'],['badges','BADGES']].filter(([key])=>data[key]);
+  const preview=[['kills','Kills'],['legendary','Legendary skins'],['heirlooms','Heirlooms'],['predatorPlacement','Predator placement'],['predatorSeasons','Predator seasons'],['masterSeasons','Master seasons'],['battlepass','Battle pass'],['badges','Badges']].filter(([key])=>data[key]);
   if(summ){summ.innerHTML=preview.length?preview.slice(0,6).map(([key,label])=>`<div class="ac14-summary-item"><span>${label}</span><strong>${esc(data[key])}${key==='predatorPlacement'?'':' '}</strong></div>`).join(''):'<div class="ac14-summary-item"><span>OVERVIEW</span><strong>VIEW DETAILS BELOW</strong></div>';}
   if(highlights){const arr=data.highlights.slice(0,7);highlights.innerHTML=arr.length?arr.map(v=>`<li>${esc(v)}</li>`).join(''):'<li>See the complete account description below for the available details.</li>';}
   if(specs){
@@ -1002,80 +805,9 @@ apexcheapHandlePayPalReturn();
 </script>
 <script>
 (()=>{
- 'use strict';
- const selected=new Set(),dock=document.getElementById('ac12CompareDock'),slots=document.getElementById('ac12CompareSlots'),modal=document.getElementById('ac12CompareModal'),content=document.getElementById('ac12CompareContent'),note=document.getElementById('ac12CompareNote');
- const esc=v=>window.ac15Escape(v),num=v=>window.ac15StatNumber(v),info=a=>window.ac15ExtractStats(a);
- const getItems=()=>[...selected].map(id=>marketplaceAccounts.find(a=>Number(a.id)===id)).filter(Boolean);
- const money=v=>'$'+Number(v||0).toLocaleString('en-US');
- const safeMedia=u=>u?marketMediaUrl(String(u)):'';
- function sync(){
-  const items=getItems();
-  document.querySelectorAll('.ac11-compare-toggle').forEach(btn=>{
-   const on=selected.has(Number(btn.dataset.compareId));btn.setAttribute('aria-pressed',String(on));
-   const mark=btn.querySelector('.ac11-compare-mark'),label=btn.querySelector('.ac11-compare-text');
-   if(mark)mark.textContent=on?'✓':'+';
-   if(label)label.textContent=on?'ADDED':'COMPARE';
-  });
-  slots.innerHTML=Array.from({length:3},(_,i)=>{
-   const a=items[i];return a?`<div class="ac12-compare-slot filled"><button class="ac12-slot-remove" type="button" data-remove-compare="${Number(a.id)}" aria-label="Remove account">×</button><strong>${esc(a.title)}</strong><span>${money(a.price)} · ${esc(a.ranks||('LEVEL '+(a.level??'—')))}</span></div>`:'<div class="ac12-compare-slot"><strong>AVAILABLE SLOT</strong><span>Select an account</span></div>';
-  }).join('');
-  dock.classList.toggle('ac12-show',items.length>0);
-  document.getElementById('ac12CompareOpen').disabled=items.length<2;
-  note.textContent=items.length<2?'SELECT 2–3 ACCOUNTS':items.length===3?'3 ACCOUNTS READY':'2 ACCOUNTS READY';
- }
- window.ac11SyncCompareButtons=sync;
- function close(focus=true){modal.classList.remove('ac12-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(focus)document.getElementById('ac12CompareOpen').focus();}
- function show(){if(getItems().length<2)return;draw();modal.classList.add('ac12-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('ac12CompareClose').focus()}
- const val=(a,key)=>info(a)[key];
- function renderMatrix(accounts){
-  const sections=window.ac15StatSections;
-  const computed=new Map(accounts.map(a=>[a,info(a)]));
-  const head=accounts.map(a=>`<th><span>ACCOUNT #${esc(a.id)}</span><strong>${esc(a.title)}</strong><small>${money(a.price)}</small></th>`).join('');
-  let shown=0;
-  const body=sections.map(section=>{
-   const rows=section.items.filter(([key])=>accounts.some(a=>computed.get(a)[key]!==''&&computed.get(a)[key]!==undefined&&computed.get(a)[key]!==null)).map(([key,label,comparison])=>{
-    const numerics=accounts.map(a=>num(computed.get(a)[key])).filter(n=>n!==null),unique=new Set(numerics);
-    const winner=(comparison&&numerics.length>=2&&unique.size>1)?(comparison==='lower'?Math.min(...numerics):Math.max(...numerics)):null;
-    shown++;
-    return `<tr><th class="ac12-rowlabel">${esc(label)}</th>${accounts.map(a=>{const value=computed.get(a)[key];const active=winner!==null&&num(value)===winner;const show=key==='price'?money(a.price):(value!==''&&value!=null?esc(value):'—');return `<td class="${active?'ac12-win':''}">${show}${active?'<small>BEST IN THIS COMPARISON</small>':''}</td>`}).join('')}</tr>`;
-   });
-   return rows.length?`<tr class="ac15-matrix-group"><th colspan="${accounts.length+1}">${esc(section.title)}</th></tr>${rows.join('')}`:'';
-  }).join('');
-  const extra='<p class="ac15-matrix-footnote">— means that information is not listed. Highlights mark stronger directly comparable numbers only.</p>';
-  return `<div class="ac15-compare-section-heading"><strong>STAT-BY-STAT BREAKDOWN</strong><span>${shown} DATA POINTS</span></div><div class="ac12-matrix"><table><thead><tr><th class="ac12-rowlabel">CATEGORY / STAT</th>${head}</tr></thead><tbody>${body}</tbody></table></div>${extra}`;
- }
- function renderCards(accounts){
-  return `<div class="ac15-compare-section-heading"><strong>ACCOUNT OVERVIEW</strong><span>SELECTED ACCOUNTS</span></div><div class="ac12-compare-grid" style="--compare-count:${accounts.length}">${accounts.map(a=>{
-   const d=info(a),image=safeMedia(a.image_url||(Array.isArray(a.gallery)&&a.gallery[0])||''),price=money(a.price);
-   const badges=[];if(/predator/i.test(String(a.ranks||'')))badges.push('PREDATOR HISTORY');else if(/masters?/i.test(String(a.ranks||'')))badges.push('MASTER HISTORY');if(num(a.mythics)>0)badges.push(`${a.mythics} MYTHICS`);
-   const top=[['LEVEL',a.level],['RANK',a.ranks],['MYTHICS',a.mythics],['PLATFORM',a.platform]];
-   const text=d.highlights.slice(0,7);
-   return `<article class="ac12-compare-card"><div class="ac12-compare-media">${image?`<img src="${esc(image)}" alt="${esc(a.title)}" loading="lazy">`:'<div class="live-media-placeholder">APEXCHEAP</div>'}</div><div class="ac12-compare-card-body"><div class="ac12-compare-kicker">LISTING #${esc(a.id)}</div><div class="ac12-compare-topline"><h3 class="ac12-compare-title">${esc(a.title)}</h3><strong class="ac12-compare-price">${price}</strong></div><div class="ac12-compare-flags">${badges.map(b=>`<span class="ac12-compare-flag">${esc(b)}</span>`).join('')}</div><div class="ac15-overview-quick">${top.map(([label,value])=>`<div><span>${label}</span><strong>${value===''||value==null?'—':esc(value)}</strong></div>`).join('')}</div>${text.length?`<section class="ac15-detail-notes"><h4>NOTABLE DETAILS</h4><ul>${text.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}<div class="ac12-compare-actions"><button type="button" class="ac12-compare-action ac12-compare-open" data-ac12-view="${Number(a.id)}">VIEW ACCOUNT ↗</button><button type="button" class="ac12-compare-action is-ghost" data-ac12-remove="${Number(a.id)}">REMOVE</button></div></div></article>`;
-  }).join('')}</div>`;
- }
- function draw(){const accounts=getItems();if(accounts.length<2){content.textContent='Select at least two accounts to compare.';return;}content.innerHTML=renderCards(accounts)+renderMatrix(accounts);}
- document.addEventListener('click',e=>{
-  const toggle=e.target.closest('.ac11-compare-toggle');
-  if(toggle){e.preventDefault();e.stopPropagation();const id=Number(toggle.dataset.compareId);if(selected.has(id))selected.delete(id);else if(selected.size<3)selected.add(id);sync();return;}
-  const remove=e.target.closest('[data-remove-compare],[data-ac12-remove]');
-  if(remove){e.preventDefault();e.stopPropagation();selected.delete(Number(remove.dataset.removeCompare||remove.dataset.ac12Remove));sync();if(modal.classList.contains('ac12-open'))getItems().length<2?close():draw();return;}
-  const view=e.target.closest('[data-ac12-view]');
-  if(view){e.preventDefault();const id=view.dataset.ac12View;close(false);openAccountDetails(id);return;}
- });
- document.getElementById('ac12CompareClear').addEventListener('click',()=>{selected.clear();sync();});
- document.getElementById('ac12CompareOpen').addEventListener('click',show);
- document.getElementById('ac12CompareClose').addEventListener('click',()=>close());
- modal.addEventListener('click',e=>{if(e.target===modal)close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('ac12-open'))close()});
- // Advanced filters are controlled by ac71AdvancedToggle. No competing injected toggle.
- sync();
-})();
-</script>
-<script>
-(()=>{
  const copy=async(value,button)=>{
    if(!value)return;
-   try{await navigator.clipboard.writeText(value);button.textContent='COPIED ✓';}
+   try{await navigator.clipboard.writeText(value);button.textContent='Copied';}
    catch(_){button.textContent='SELECT & COPY';const target=button.id==='ac17CopyOrder'?document.getElementById('checkoutOrderNumber'):document.getElementById('cryptoPaymentAddress');if(target){const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}}
  };
  document.getElementById('ac17CopyOrder')?.addEventListener('click',e=>copy(document.getElementById('checkoutOrderNumber')?.textContent.trim(),e.currentTarget));
@@ -1174,85 +906,6 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script>
-(()=>{
- "use strict";
- const api="https://apexcheap-backend-production.up.railway.app";
- const grid=document.getElementById("ac22ReviewGrid"),wrap=document.getElementById("ac22FormWrap"),form=document.getElementById("ac22ReviewForm"),status=document.getElementById("ac22SubmitStatus");
- if(!grid)return;
- const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);return e};
- const stars=n=>{n=Math.max(1,Math.min(5,Number(n)||1));return "★".repeat(n)+"☆".repeat(5-n)};
- const initials=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
- function empty(title,text){grid.replaceChildren();const p=make("p","ac-review-empty");p.append(make("strong","",title),make("span","",text));grid.appendChild(p)}
- function render(list){
-  grid.replaceChildren();
-  for(const r of list){
-   const card=make("article","ac-review-card");
-   const st=make("div","ac-review-stars",stars(r.rating));st.setAttribute("aria-label",`${Number(r.rating)} out of 5 stars`);
-   const q=make("blockquote","",r.body);
-   const foot=make("div","ac-review-foot");
-   const who=make("div");who.append(make("strong","",r.display_name),make("small","",r.account_title||"Verified purchase"));
-   foot.append(make("span","ac-review-avatar",initials(r.display_name)),who);
-   card.append(st,q,foot);grid.appendChild(card);
-  }
- }
- async function load(){
-  try{
-   const res=await Promise.race([fetch(api+"/api/reviews",{cache:"no-store"}),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),8000))]);
-   if(!res.ok)throw new Error("Unable to load reviews");
-   const data=await res.json();
-   const list=Array.isArray(data.reviews)?data.reviews.filter(r=>r&&typeof r.body==="string"&&typeof r.display_name==="string"&&Number(r.rating)>=1&&Number(r.rating)<=5):[];
-   if(list.length)render(list);else empty("No reviews yet","Reviews appear here after a verified buyer submits one and it is approved.");
-  }catch(e){console.warn("Reviews unavailable:",e&&e.message);empty("Reviews unavailable","Please check back shortly.")}
- }
- document.querySelector(".ac22-open-form")?.addEventListener("click",()=>{wrap.hidden=false;wrap.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"})});
- document.getElementById("ac22FormClose")?.addEventListener("click",()=>{wrap.hidden=true});
- form?.addEventListener("submit",async e=>{
-  e.preventDefault();const btn=form.querySelector("button[type=submit]");btn.disabled=true;status.textContent="Submitting…";
-  try{
-   const data=Object.fromEntries(new FormData(form).entries());data.rating=Number(data.rating);
-   const res=await fetch(api+"/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-   const result=await res.json().catch(()=>({}));
-   if(!res.ok)throw new Error(typeof result.detail==="string"?result.detail:"Unable to submit review");
-   status.textContent=result.message||"Review submitted for approval.";form.reset();
-  }catch(err){status.textContent=err.message}finally{btn.disabled=false}
- });
- load();
-})();
-</script>
-<script>
-(()=>{
- "use strict";
- const $=id=>document.getElementById(id);
- // mobile navigation
- const menu=$("acMenu"),mobile=$("acMobileNav");
- menu?.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");mobile.hidden=!open});
- mobile?.addEventListener("click",e=>{if(e.target.closest("a")){menu.setAttribute("aria-expanded","false");mobile.hidden=true}});
- // advanced filters
- const tg=$("ac71AdvancedToggle"),pn=$("ac71AdvancedFilters");
- tg?.addEventListener("click",()=>{const o=pn.dataset.open!=="true";pn.dataset.open=String(o);tg.setAttribute("aria-expanded",String(o));tg.textContent=o?"Fewer filters −":"More filters +"});
- // hero + stats from the live inventory
- const money=n=>"$"+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:0});
- window.acAfterLoad=function(accounts){
-  const list=Array.isArray(accounts)?accounts:[];
-  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
-  set("acStatListings",String(list.length));
-  set("acStatFrom",list.length?money(Math.min(...list.map(a=>Number(a.price||0)))):"—");
-  set("acStatPred",String(list.filter(a=>marketIsPredator(a)).length));
-  set("acStatMythics",String(list.reduce((n,a)=>n+Number(a.mythics||0),0)));
-  set("acHeroCount",list.length?`· ${list.length} available`:"");
-  const newest=[...list].sort((a,b)=>Number(b.id||0)-Number(a.id||0))[0];
-  const card=$("acFeatured");
-  if(!newest||!card)return;
-  const t=acSplitTitle(newest.title),media=ac19ImageList(newest);
-  set("acFeaturedNum",t.num);set("ac72HeroProductTitle",t.name);set("ac72HeroProductPrice",money(newest.price));
-  set("acFeaturedMeta",[newest.level?`Level ${newest.level}`:"",`${Number(newest.mythics||0)} mythics`].filter(Boolean).join(" · "));
-  const img=$("ac72HeroImage");if(img&&media[0])img.src=media[0];
-  card.dataset.accountId=String(newest.id);
- };
- $("acFeatured")?.addEventListener("click",e=>{const id=e.currentTarget.dataset.accountId;if(id){e.preventDefault();openAccountDetails(id)}});
-})();
-</script>
+<script src="./assets/store.js?v=101"></script>
 </body>
 </html>
