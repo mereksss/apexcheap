@@ -79,7 +79,7 @@ window.acFace=face;
 window.acCardHtml=function(a){
  const id=Number(a.id),L=look(id),l=lines(a),e=marketEscape,lead=APEX.leads(id)[0],kinds=Object.values(APEX.seasons(a)).map(s=>s.kind),gold=L.gold,trim=(kinds.includes("predator")?"predator":kinds.length?"master":"")+(gold?" gold":""),code=(String(a.title).match(/#(\d{2,6})/)||[])[1];
  return `<article class="acard bn live-account-card ${trim}" data-account-id="${id}" tabindex="0" style="view-transition-name:b${id}" aria-label="View ${e(a.title)}, ${money(a.price)}">`+
- `<div class="bn-frame"><div class="bn-pic">${gold?'<div class="bn-fan" aria-hidden="true"></div>':""}<img class="bn-leg" src="${legSrc(L.leg,!gold)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="bn-shade"></div><div class="band-art" aria-hidden="true"></div></div>${lead?`<span class="lead">${lead}</span>`:""}${acSeasonList(a,gold?6:3)}</div>`+
+ `<div class="bn-frame"><div class="bn-pic">${gold?'<div class="bn-fan" aria-hidden="true"></div>':""}<img class="bn-leg" src="${legSrc(L.leg,!gold)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="bn-shade"></div><div class="band-art" aria-hidden="true"></div></div>${lead?`<span class="lead">${lead}</span>`:""}${APEX.video(a)?'<span class="bn-vid">Video</span>':""}${acSeasonList(a,gold?6:3)}</div>`+
  `<div class="bn-in"><h2>${e(l[0]||"Apex account")}${l[1]?`<small${/master/i.test(l[1])&&!/pred/i.test(l[1])?' class="ms"':""}>${e(l.slice(1).join(" "))}</small>`:""}</h2>${acTracks(a,gold?5:3)}`+
  `<div class="acard-buy"><span class="acard-price">${money(a.price)}</span><button type="button" class="go live-buy" data-buy-id="${id}">${gold?"Buy account":"Buy"}</button></div></div></article>`;
 };
@@ -109,25 +109,29 @@ window.acAfterRender=function(){
 const stage=$("stage"),holder=$("stageItems"),maps=$("stageWorld"),energy=$("stageEnergy"),panel=$("stageLine"),rail=$("stageRail"),hint=$("stageHint");
 let list=[],cur=-1,groups=new Map(),raf=0,last=0,seen=true,auto=0,tx=0,ty=0,mx=0,my=0,drag=null,out=0,charge=still?.45:0,press=0,near=false;
 const slim=()=>mq("(max-width:760px),(max-aspect-ratio:1/1)");
-/* how each Legend arrives: ability, then its two colours */
-const V=[.22,.5,1],PW={wraith:[0,V,[.78,.92,1]],ash:[0,[.05,.8,.82],[.75,1,.96],1],alter:[0,[.85,.2,.8],[1,.8,1]],loba:[0,[1,.55,.2],[1,.9,.7]],mirage:[0,[1,.6,.15],[1,.9,.6]],seer:[0,[.35,.45,1],[.9,.95,1]],gibraltar:[0,[.25,.6,1],[.85,.95,1]],fuse:[0,[1,.3,.05],[1,.8,.4]],
-bangalore:[1,[.36,.34,.31],[.74,.71,.66]],caustic:[1,[.16,.34,.08],[.6,.82,.28]],catalyst:[1,[.1,.09,.17],[.42,.4,.62]],
-horizon:[2,[.38,.42,1],[.85,.8,1]],conduit:[2,[.9,.8,.1],[1,1,.7]],octane:[3,[.3,.9,.2],[.9,1,.6]],axle:[3,[.7,.3,1],[.95,.8,1]],"mad-maggie":[3,[1,.35,.1],[1,.8,.5]],
-revenant:[4,[1,.08,.06],[1,.6,.35]],rampart:[4,[1,.4,.1],[1,.8,.45]],bloodhound:[5,[1,.25,.08],[1,.75,.5]],crypto:[5,[.15,.9,.5],[.8,1,.9]],newcastle:[5,[.2,.5,1],[.85,.95,1]],wattson:[5,[.3,.7,1],[1,.95,.7]],ballistic:[5,[.3,.7,1],[.9,.97,1]],vantage:[5,[.2,.8,.8],[.85,1,1]],
-pathfinder:[6,[.42,.46,.5],[.9,.93,.96]],sparrow:[6,[.6,.25,.2],[1,.8,.6]],valkyrie:[7,[1,.45,.12],[1,.88,.65]],lifeline:[7,[.2,.7,1],[.85,.97,1]]};
+/* every Legend comes in with the ability on their Q: how they move, its two colours, which light to draw, its name in the game */
+const PW={wraith:[8,[.22,.5,1],[.78,.92,1],8,"Into the Void"],ash:[9,[.05,.78,.85],[.8,1,.98],9,"Arc Snare"],alter:[0,[.85,.2,.8],[1,.8,1],0,"Void Passage"],loba:[9,[1,.58,.12],[1,.9,.62],17,"Burglar's Best Friend"],mirage:[5,[1,.6,.15],[1,.9,.6],5,"Psyche Out"],seer:[9,[.35,.45,1],[.9,.95,1],15,"Focus of Attention"],gibraltar:[9,[.25,.6,1],[.85,.95,1],12,"Dome of Protection"],fuse:[9,[1,.4,.08],[1,.85,.45],19,"Knuckle Cluster"],
+bangalore:[1,[.36,.34,.31],[.74,.71,.66],1,"Smoke Launcher"],caustic:[1,[.16,.34,.08],[.6,.82,.28],1,"Nox Gas Trap"],catalyst:[9,[.06,.06,.1],[.7,.74,.95],18,"Piercing Spikes"],
+horizon:[2,[.38,.42,1],[.85,.8,1],2,"Gravity Lift"],conduit:[9,[.95,.8,.1],[1,1,.75],16,"Radiant Transfer"],octane:[10,[.3,.9,.2],[.9,1,.6],10,"Stim"],axle:[3,[.7,.3,1],[.95,.8,1],3,"Nitro Gate"],"mad-maggie":[9,[1,.35,.1],[1,.8,.5],19,"Riot Drill"],
+revenant:[4,[1,.08,.06],[1,.6,.35],4,"Shadow Pounce"],rampart:[9,[1,.42,.08],[1,.86,.5],14,"Amped Cover"],bloodhound:[5,[1,.25,.08],[1,.75,.5],5,"Eye of the Allfather"],crypto:[5,[.15,.9,.5],[.8,1,.9],5,"Surveillance Drone"],newcastle:[9,[.2,.5,1],[.85,.95,1],12,"Mobile Shield"],wattson:[9,[.25,.65,1],[1,.95,.7],13,"Perimeter Security"],ballistic:[9,[1,.25,.12],[1,.8,.55],19,"Whistler"],vantage:[7,[.2,.8,.8],[.85,1,1],7,"Echo Relocation"],
+pathfinder:[6,[.42,.46,.5],[.9,.93,.96],6,"Grappling Hook"],sparrow:[5,[1,.6,.2],[1,.88,.65],5,"Tracker Dart"],valkyrie:[7,[1,.45,.12],[1,.88,.65],11,"Missile Swarm"],lifeline:[9,[.2,.7,1],[.85,.97,1],16,"D.O.C. Heal Drone"]};
 const eo=x=>1-R.pow(1-x,3),eb=x=>1+2.2*R.pow(x-1,3)+1.2*R.pow(x-1,2),io=x=>x<.5?4*x*x*x:1-R.pow(-2*x+2,3)/2,cl=x=>R.max(0,R.min(1,x));
 /* where the Legend is at moment q of its arrival, and what the light has to do */
 function arrive(e,q,W,H){
  const m=(PW[e.leg]||PW.wraith),o={dx:0,dy:0,rz:0,sc:1,op:1,clip:"none"},k=e.h/630,bx=FACE[e.leg][0]*.75+560*.25,by=350;let rx=0,ry=0;
- if(m[0]===0){const a=eo(cl(q/.5)),b=io(cl((q-.42)/.58)),tear=m[3];rx=e.h*(tear?.05+.2*R.pow(a,3):.29*a)*(1+b*4.6);ry=e.h*.47*a*(1+b*1.9);o.sc=.93+.07*eo(q);o.clip=q>=1?"none":`ellipse(${rx.toFixed(1)}px ${ry.toFixed(1)}px at ${(bx*k).toFixed(1)}px ${(by*k).toFixed(1)}px)`}
+ if(m[0]===0){const a=eo(cl(q/.5)),b=io(cl((q-.42)/.58));rx=e.h*.29*a*(1+b*4.6);ry=e.h*.47*a*(1+b*1.9);o.sc=.93+.07*eo(q);o.clip=q>=1?"none":`ellipse(${rx.toFixed(1)}px ${ry.toFixed(1)}px at ${(bx*k).toFixed(1)}px ${(by*k).toFixed(1)}px)`}
  else if(m[0]===1){o.op=cl((q-.16)/.3);rx=e.h*.6;ry=e.h*.62}
  else if(m[0]===2){o.dy=e.h*.62*(1-eb(q));o.op=cl(q*5);rx=e.h*.36}
  else if(m[0]===3){const a=eb(cl(q/.85));o.dy=e.h*.85*(1-a);o.rz=-13*(1-a);o.op=cl(q*7);ry=e.h*.44}
  else if(m[0]===4){const a=io(cl(q/.92));o.clip=q>=1?"none":`inset(${((1-a)*100).toFixed(1)}% -10% 0 -10%)`;ry=e.h*(a-.5)+(by-315)*k}
  else if(m[0]===5){const a=io(cl(q/.95));o.clip=q>=1?"none":`inset(-10% ${((1-(.16+a*.68))*100).toFixed(1)}% 0 0)`;rx=(.16+a*.68)*e.w-bx*k}
  else if(m[0]===6){const a=eb(cl(q/.9));o.dx=W*.42*(1-a);o.dy=-H*.5*(1-a);o.rz=20*(1-a);rx=W*.34-o.dx*.4;ry=H*1.1}
- else{const a=eo(q);o.dy=-H*.95*(1-a);o.op=cl(q*6);rx=e.h*.13;ry=e.h*.12}
- o.gate={mode:m[0],k:m[1],l:m[2],rx:rx/H,ry:ry/H,x:(e.x-e.w/2+(m[0]===6?bx+44:bx)*k+o.dx)/H,y:1-(e.y-e.h/2+(m[0]===6?95:by)*k+(m[0]===3?0:o.dy))/H,q};
+ else if(m[0]===7){const a=eo(cl(q/.8));o.dy=-H*.95*(1-a);o.op=cl(q*6);rx=e.h*.13;ry=e.h*.12}
+ else if(m[0]===8){const a=eo(cl(q/.75));o.dx=W*.2*(1-a);o.op=cl((q-.04)/.5)}
+ else if(m[0]===10){const a=eo(cl(q/.5));o.dx=-W*.42*(1-a);o.rz=-5*(1-a);o.op=cl(q*7)}
+ else{const a=eo(cl(q/.6));o.dy=e.h*.07*(1-a);o.sc=.96+.04*a;o.op=cl(q/.26)}
+ const own=m[3]>7;if(own){rx=e.h*.3;ry=e.h*.47}
+ o.gate={mode:m[3],k:m[1],l:m[2],rx:rx/H,ry:ry/H,x:(e.x-e.w/2+(m[3]===6?bx+44:bx)*k+(own?0:o.dx))/H,y:1-(e.y-e.h/2+(m[3]===6?95:by)*k+(m[3]===3||own?0:o.dy))/H,q};
  return o;
 }
 /* each account is a Legend and the item in front on its own map; big collections also fan out behind the Legend */
@@ -145,7 +149,7 @@ function size(g){
   if(!s){const k=.8;b.x=W*.83+(b.x-W*(isGun(b.it)?.77:.82))*k;b.y=H*.66+(b.y-H*.56)*k;b.w*=k;b.h*=k}}
  g.els.forEach(e=>{e.im.style.width=e.w+"px";e.im.style.height=e.h+"px"});
 }
-const G2=FX.ok?FX.engine(energy):null;if(G2){G2.warm("item");G2.warm("air");G2.warm("gate");if(still)G2.onload=()=>paint(6e3)}
+const G2=FX.ok?FX.engine(energy):null;if(G2){G2.warm("item");G2.warm("air");G2.warm("gate");G2.warm("gate2");if(still)G2.onload=()=>paint(6e3)}
 if(!G2||still)hint.hidden=true;if(!mq("(hover:hover)"))hint.textContent="Press and hold the item";
 /* the map changes with a slanted wipe; both pictures stay sharp the whole time */
 const mapEls=new Map();
@@ -175,7 +179,7 @@ function tick(now){
  raf=0;const dt=R.min(.034,(now-last)/1000||.016);last=now;
  {const want=press?1:near?.55:.16+.06*R.sin(now/1500);charge+=(want-charge)*R.min(1,dt*(press?1.6:2.2));if(press&&charge>.94)hint.classList.add("done")}
  groups.forEach((g,i)=>{if(drag&&!press&&i===cur)return;const n=R.max(1,R.round(dt/.012));for(let q=0;q<n;q++){const h=dt/n;g.v+=((g.t-g.p)*74-g.v*14.5)*h;g.p+=g.v*h}});
- {const g=groups.get(cur);if(g){if(g.q<1&&g.els[0].im.complete)g.q=R.min(1,g.q+dt/1.35);if(g.q>.45)g.o+=(1-g.o)*R.min(1,dt*3.4);g.s=R.max(0,g.s-dt*2.4*(g.s+.12));g.fan.forEach(f=>{const w=f.it===g.els[1].it?0:1;f.v+=(w-f.v)*R.min(1,dt*6)})}}
+ {const g=groups.get(cur);if(g){if(g.q<1&&g.els[0].im.complete)g.q=R.min(1,g.q+dt/((PW[g.els[0].leg]||[])[3]>7?2.1:1.35));if(g.q>.45)g.o+=(1-g.o)*R.min(1,dt*3.4);g.s=R.max(0,g.s-dt*2.4*(g.s+.12));g.fan.forEach(f=>{const w=f.it===g.els[1].it?0:1;f.v+=(w-f.v)*R.min(1,dt*6)})}}
  tx+=(mx-tx)*R.min(1,dt*6);ty+=(my-ty)*R.min(1,dt*6);maps.style.transform=`translate3d(${(-tx*12).toFixed(2)}px,${(-ty*7).toFixed(2)}px,0) scale(1.035)`;paint(now);if(seen&&!document.hidden)raf=requestAnimationFrame(tick);
 }
 function wake(){if(!raf&&!still){last=performance.now();raf=requestAnimationFrame(tick)}}
@@ -218,7 +222,9 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake()});
 
 /* called before the rows are drawn, then once after */
 window.acBeforeLoad=l=>{APEX.load(l);assign(l)};
-window.AC={ART,fit,isGun,look,money,lines,turn,box,still,FACE,legSrc,legName,face,go:id=>go(list.findIndex(a=>a.id===id))};
+/* Q on the opening screen: the Legend uses it again */
+addEventListener("keydown",e=>{if(e.code!=="KeyQ"||e.repeat||e.ctrlKey||e.metaKey||e.altKey||still||cur<0||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||document.body.classList.contains("modal-open"))return;const g=groups.get(cur);if(g&&g.q>=1)g.q=0});
+window.AC={PW,arrive,ART,fit,isGun,look,money,lines,turn,box,still,FACE,legSrc,legName,face,go:id=>go(list.findIndex(a=>a.id===id))};
 window.acAfterLoad=function(accounts){
  list=[...accounts].sort((a,b)=>b.id-a.id).slice(0,12);hold();groups.forEach(g=>[...g.els,...g.fan].forEach(e=>e.im.remove()));groups.clear();cur=-1;
  rail.replaceChildren(...list.map((a,i)=>{const b=document.createElement("button"),L=look(a.id),w=slim()?80:112,h=slim()?74:92;b.type="button";b.setAttribute("aria-label",a.title);b.innerHTML=`<i style="${face(L.leg,w,h)}"></i><b>${money(a.price)}</b>`;b.onclick=()=>{hold();go(i,i>cur?1:-1)};return b}));

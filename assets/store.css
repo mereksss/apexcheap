@@ -702,3 +702,36 @@ body::before{background:linear-gradient(oklch(.13 .014 258/.72),oklch(.13 .014 2
  .sp .sp-buy{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:14px;margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:oklch(.13 .012 258/.94)}
  .sp .account-modal-price{margin:0!important;font-size:46px!important}.sp .account-modal-actions{flex:1;flex-wrap:nowrap}.sp .account-modal-actions .go{min-height:54px;max-width:none;padding:0 14px;font-size:17px;flex:1 1 auto!important}.sp .account-buy-note{display:none}
 }
+/* =============== v10: Q abilities, inspect, videos =============== */
+.sp-light{z-index:-2!important}.sp-light .fx-energy{position:absolute;inset:0;width:100%;height:100%}
+.sp-legs img{will-change:transform,opacity}
+.sp-it{position:absolute;will-change:transform;filter:drop-shadow(0 3px 5px oklch(.08 .01 258/.75)) drop-shadow(0 26px 26px oklch(.07 .01 258/.65))}
+.sp-it img{position:absolute;inset:0;width:100%;height:100%;filter:none!important}
+.sp-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sp-acts button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 13px;border:0;cursor:pointer;color:#fff;background:oklch(.2 .016 258/.84);font:700 16px/1 var(--font);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:background-color .2s}
+.sp-acts button:hover{background:oklch(.36 .02 258/.92)}.sp-acts button:active{background:var(--red)}
+.sp-acts kbd{display:grid;place-items:center;min-width:25px;height:25px;font:800 14px/1 var(--font);color:#15181e;background:#fff;border-radius:3px}
+.sp-acts i{width:27px;height:27px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.sp-acts svg,.sp-vid svg{width:16px;height:16px;fill:currentColor}
+.sp-strip button[aria-pressed=true] i{animation-duration:6.6s}
+@media(hover:none){.sp-acts kbd{display:none}}
+@media(max-height:760px) and (min-width:761px){.sp-acts{margin-top:9px}.sp-acts button{min-height:38px;font-size:15px}}
+/* the account's video */
+.sp-vid{position:relative;display:block;width:100%;aspect-ratio:16/9;max-height:460px;margin:0 0 30px;padding:0;border:0;overflow:hidden;cursor:pointer;background:oklch(.2 .016 258);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.sp-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease)}.sp-vid:hover img{scale:1.03}
+.sp-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,oklch(.1 .012 258/.86))}
+.sp-vid span{position:absolute;z-index:1;left:22px;bottom:20px;display:flex;align-items:center;gap:13px;color:#fff;font:900 30px/1 var(--font);font-stretch:70%}
+.sp-vid svg{box-sizing:content-box;width:22px;height:22px;padding:15px 20px;background:var(--red);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.bn-vid{position:absolute;z-index:4;top:10px;right:34px;padding:6px 12px 6px 11px;font:800 14px/1 var(--font);color:#fff;background:oklch(.16 .016 258/.88);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}.acard.gold .bn-vid{top:34px;right:14px;font-size:16px;padding:8px 14px}
+.tv{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;background:oklch(.08 .01 258/.94)}
+.tv-in{width:min(1280px,100%,calc((100vh - 130px)*16/9))}
+.tv-top{display:flex;align-items:center;gap:16px;margin-bottom:12px;color:#fff}.tv-top p{flex:1;margin:0;font:900 clamp(20px,2.2vw,32px)/1.05 var(--f-body);font-stretch:70%}
+.tv-top a{color:#fff;font:650 15.5px/1.2 var(--f-body);text-underline-offset:3px;white-space:nowrap}
+.tv-top button{flex:none;width:50px;height:46px;border:0;color:#fff;font:700 22px/1 var(--f-body);cursor:pointer;background:oklch(1 0 0/.16);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.tv-top button:hover{background:var(--red)}
+#tvBox{position:relative;aspect-ratio:16/9;background:#000}#tvBox :is(iframe,video){position:absolute;inset:0;width:100%;height:100%;border:0}
+.tv :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:760px){.sp-acts button{min-height:44px;font-size:15px;padding:0 13px 0 11px}.sp-vid span{font-size:23px;left:14px;bottom:14px}.sp-vid{margin-bottom:22px}.tv{padding:12px}.tv-top a{font-size:14px}.bn-vid{right:22px}}
+.sp .sm{display:none}.sp .account-modal-actions .go{white-space:nowrap}
+@media(max-width:760px),(max-aspect-ratio:9/10){.sp-gap{height:min(76vw,43vh,500px)}.sp .lg{display:none}.sp .sm{display:inline}.sp-acts{flex-wrap:nowrap}.sp-acts button{white-space:nowrap}.sp #accountModalShowcase{flex:0 0 auto!important;padding:0 18px}.sp-acts{margin-top:10px;gap:5px}.sp-bar{margin-top:10px!important}}
+@media(max-width:379px){.sp .account-modal-price{font-size:38px!important}.sp-acts button{font-size:14px;padding:0 10px 0 9px;gap:7px}}
+@media(max-width:760px){.sp-acts button:first-child{min-width:0;flex:0 1 auto}.sp-acts button:not(:first-child),.sp-acts i{flex:none}.sp-acts button:first-child span{overflow:hidden;text-overflow:ellipsis}}

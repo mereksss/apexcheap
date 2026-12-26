@@ -58,5 +58,7 @@ const NOT={"0025":["raptor"]};
 const KIND={R:"reactive skin",L:"legendary skin",M18:"mythic weapon, full 18 of 18 set",P3:"prestige skin, level 3"};
 function skins(a){const c=code(a);return((window.AC_SKINS||{})[c]||[]).map(k=>({src:`./assets/skins/${c}-${k[0]}.webp`,label:k[1],on:k[2],sort:k[3][0],kind:KIND[k[3]]||"skin",w:k[4],hh:k[5],ang:k[6],s:k[7],id:"skin",group:"",shot:true}))}
 const code=a=>(String(a.title).match(/#(\d{2,6})/)||[])[1]||"";
-return{skins,shown:a=>SHOWN[code(a)]?SHOWN[code(a)].split("|").join("\n"):"",named:a=>NAMED[code(a)]||[],not:a=>NOT[code(a)]||[],stats,trackers,works,similar,section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
+/* the listing's own video: its video field, a link in its text, or the list made by ADD_VIDEO.bat */
+const video=a=>{const V=window.MOVES&&MOVES.video;if(!V)return null;return V(a.showcase_url)||V((String(a.details||"").match(/https?:\/\/\S*youtu\S+/i)||[])[0])||V((window.AC_VIDEOS||{})[code(a)])};
+return{video,skins,shown:a=>SHOWN[code(a)]?SHOWN[code(a)].split("|").join("\n"):"",named:a=>NAMED[code(a)]||[],not:a=>NOT[code(a)]||[],stats,trackers,works,similar,section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
 })();
