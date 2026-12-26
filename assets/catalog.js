@@ -622,5 +622,7 @@ window.AC_CAT={guide:true,names:["", "Wild Frontier", "Battle Charge", "Meltdown
 {"id":"kills20-sparrow","n":"20 kill badge","g":"feat","a":"b:x-badge-20-kills.webp","p":9,"l":"sparrow"},
 {"id":"damage4k-sparrow","n":"4K damage badge","g":"feat","a":"b:x-badge-4k-damage.webp","p":9,"l":"sparrow"},
 {"id":"kills20-axle","n":"20 kill badge","g":"feat","a":"b:x-badge-20-kills.webp","p":9,"l":"axle"},
-{"id":"damage4k-axle","n":"4K damage badge","g":"feat","a":"b:x-badge-4k-damage.webp","p":9,"l":"axle"}
+{"id":"damage4k-axle","n":"4K damage badge","g":"feat","a":"b:x-badge-4k-damage.webp","p":9,"l":"axle"},
+{"id":"apex-coins","n":"Apex Coins","g":"coin","a":"b:c-apex-coins.webp","p":5},
+{"id":"exotic-shards","n":"Exotic Shards","g":"coin","a":"b:c-exotic-shards.webp","p":5}
 ]};

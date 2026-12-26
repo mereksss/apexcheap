@@ -5,15 +5,15 @@ const API="https://apexcheap-backend-production.up.railway.app",HOME="https://me
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),usd=n=>"$"+Math.round(n).toLocaleString("en-US");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=()=>innerWidth<=1020;
 ALL.forEach((x,i)=>{x.i=i;BY.set(x.id,x)});
-const ROMAN=["I","II","III","IV","V"],FIN=["Cobalt","Electrum","Gladius","Molten","Rhodium","Nitride"],PART=["Base","Theme","Power source","Activation emote","Death box"],KATAR="artifact-katar",SHARDS="heirloom-shards-150",MAXP=10;
+const ROMAN=["I","II","III","IV","V"],FIN=["Cobalt","Electrum","Gladius","Molten","Rhodium","Nitride"],PART=["Base","Theme","Power source","Activation emote","Death box"],KATAR="artifact-katar",SHARDS="heirloom-shards-150";
 const kid=(f,l)=>ALL.find(x=>x.fin===f&&x.lv===l).id,cap=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
 const LEGENDS=[...new Set(ALL.map(x=>x.l).filter(Boolean))].sort();
 const FAMS=new Map();ALL.forEach(x=>{if((x.g==="uni"||x.g==="gun")&&!x.base)FAMS.set(x.id,ALL.filter(y=>y.base===x.id))});
-const TABS=[["heirloom","Heirlooms"],["uni","Universal"],["katar","Katar"],["prestige","Prestige"],["gun","Mythic guns"],["rank","Ranks"],["react","Reactive"],["rare","Rare skins"],["pass","Battle passes"],["badge","Badges"],["prime","Prime skins"]];
-const SAY={heirloom:"A Legend's own melee weapon.",uni:"Melee weapons that every Legend can use. A recolour needs the original, so we add it for you.",katar:"Each finish unlocks from left to right, as in the game. Tap how far you want it. Nitride is free once the other five finishes have that part.",prestige:"Shown at the third and last level.",gun:"A recolour needs the original, so we add it for you.",rank:"One rank for each season.",react:"Skins that change as you get kills.",rare:"Event and store skins that players look for most.",pass:"A finished pass brings its reactive skins and its level 110 badge, so you don't pay for those twice.",badge:"Hard to get badges. With numbered badges you own the highest one you reached.",prime:"Skins from old Prime Gaming drops."};
+const TABS=[["heirloom","Heirlooms"],["coin","Coins and shards"],["uni","Universal"],["katar","Katar"],["prestige","Prestige"],["gun","Mythic guns"],["rank","Ranks"],["react","Reactive"],["rare","Rare skins"],["pass","Battle passes"],["badge","Badges"],["prime","Prime skins"]];
+const SAY={coin:"Apex Coins and Exotic Shards cost half of what the game store asks.",heirloom:"A Legend's own melee weapon.",uni:"Melee weapons that every Legend can use. A recolour needs the original, so we add it for you.",katar:"Each finish unlocks from left to right, as in the game. Tap how far you want it. Nitride is free once the other five finishes have that part.",prestige:"Shown at the third and last level.",gun:"A recolour needs the original, so we add it for you.",rank:"One rank for each season.",react:"Skins that change as you get kills.",rare:"Event and store skins that players look for most.",pass:"A finished pass brings its reactive skins and its level 110 badge, so you don't pay for those twice.",badge:"Hard to get badges. With numbered badges you own the highest one you reached.",prime:"Skins from old Prime Gaming drops."};
 /* which tab an item lives in */
 const grp=x=>({arena:"rank",feat:"badge"})[x.g]||x.g;
-const src=a=>({a:"./assets/art/",b:"./assets/build/",g:"./assets/build/",s:"./studio-art/"})[a[0]]+a.slice(2);
+const src=a=>({a:"./assets/art/",b:"./assets/build/",g:"./assets/build/",s:"./studio-art/"})[a[0]]+a.slice(2)+"?v=230";
 const pic=(x,lazy=1)=>x.a[0]==="g"?`<i class="ic" style="--m:url('${new URL(src(x.a),location.href).href}')"></i>`:`<img src="${esc(src(x.a))}" alt="" ${lazy?'loading="lazy"':""} decoding="async" draggable="false">`;
 /* full name of an item when it stands alone */
 function name(x){
@@ -28,23 +28,32 @@ let picked=new Set(),before=null,last=null,tab="heirloom",mine=null;
 const katarLv=f=>{if(!picked.has(KATAR))return 0;if(f==="Nitride")return Math.min(...FIN.slice(0,5).map(katarLv));let l=f==="Cobalt"?1:0;while(l<5&&picked.has(kid(f,l+1)))l++;return l};
 const has=x=>x.fin?katarLv(x.fin)>=x.lv:picked.has(x.id);
 const offered=x=>!(prices.ready&&live(x)&&live(x).available===false);
-/* shards come in packs of 150: an id list holds the id once for every pack, the build itself keeps the number in picked.n */
-const packs=()=>picked.has(SHARDS)?picked.n||1:0,all=()=>[...picked,...Array(Math.max(0,packs()-1)).fill(SHARDS)];
-function setPacks(n){n=Math.max(0,Math.min(MAXP,Math.round(n)||0));if(n===packs())return draw();change(()=>{if(!n){picked.delete(SHARDS);if(last===SHARDS)last=null}else{picked.add(SHARDS);picked.n=n;last=SHARDS}})}
+/* things you buy an amount of. The build keeps the number of steps in picked.q; an id list holds it as "id*12".
+   One step of Mythic Shards is 150. One step of coins costs as much as the smallest pack, and bigger packs of the game store give more for the same steps: [steps, amount, store price] */
+const QT={[SHARDS]:{max:()=>50,amt:n=>150*n,word:"Mythic Shards",curve:1.4},
+ "apex-coins":{max:x=>cap5(x),packs:[[10,11500,99.99],[6,6700,59.99],[4,4350,39.99],[2,2150,19.99],[1,1000,9.99]],word:"Apex Coins",curve:2.3},
+ "exotic-shards":{max:x=>cap5(x),packs:[[8,110,79.99],[4,50,39.99],[1,10,9.99]],word:"Exotic Shards",curve:2.3}};
+const cap5=id=>Math.min(1000,Math.floor(5000/(raw(BY.get(id)).v||5))),num=n=>Math.round(n).toLocaleString("en-US");
+const split=(id,n)=>QT[id].packs.map(([u,a,p])=>{const k=Math.floor(n/u);n-=k*u;return[k,a,p]}),amt=(id,n)=>QT[id].packs?split(id,n).reduce((t,[k,a])=>t+k*a,0):QT[id].amt(n),store=(id,n)=>split(id,n).reduce((t,[k,,p])=>t+k*p,0);
+const qn=id=>picked.has(id)?(picked.q&&picked.q[id])||1:0,packs=()=>qn(SHARDS),all=()=>[...picked].map(i=>QT[i]&&qn(i)>1?`${i}*${qn(i)}`:i);
+const copyOf=p=>Object.assign(new Set(p),{q:{...p.q}});
+function setQ(id,n){n=Math.max(0,Math.min(QT[id].max(id),Math.round(n)||0));if(n===qn(id))return draw();change(()=>{if(!n){picked.delete(id);if(last===id)last=null}else{picked.add(id);picked.q={...picked.q,[id]:n};last=id}})}
+/* the fewest steps that give at least this amount */
+function stepsFor(id,a){const m=QT[id].max(id);if(a<=0)return 0;let lo=1,hi=m;while(lo<hi){const k=lo+hi>>1;amt(id,k)>=a?hi=k:lo=k+1}return lo}
 /* puts any list of ids into a state that can exist in the game */
 function settle(ids){
- const out=new Set(),lv={};let sh=0;
- for(let id of ids){
+ const out=new Set(),lv={},q={};
+ for(let id of ids){let many=1;{const m=String(id).match(/^(.+)\*(\d+)$/);if(m){id=m[1];many=+m[2]}}
   if(CAT.alias[id])id=CAT.alias[id];if(String(id).startsWith("set:")){lv[id.slice(4)]=5;continue}
-  const x=BY.get(id);if(!x||!offered(x))continue;if(id===SHARDS)sh++;
+  const x=BY.get(id);if(!x||!offered(x))continue;if(QT[id])q[id]=(q[id]||0)+many;
   if(x.fin){lv[x.fin]=Math.max(lv[x.fin]||0,x.lv);continue}
   if(x.g==="rank"||x.g==="arena"||x.fam)for(const o of[...out]){const y=BY.get(o);if(x.fam?y.fam===x.fam:y.g===x.g&&y.s===x.s)out.delete(o)}
   if(x.base&&!out.has(x.base))out.add(x.base);out.add(id);
  }
  if(lv.Nitride)for(const f of FIN.slice(0,5))lv[f]=Math.max(lv[f]||0,lv.Nitride);
  for(const f of FIN.slice(0,5))if(lv[f]){out.add(KATAR);for(let l=1;l<=lv[f];l++)out.add(kid(f,l))}
- if(sh)out.n=Math.min(MAXP,sh);return out}
-function change(fn,note){before=Object.assign(new Set(picked),{n:picked.n});fn();save();draw();if(note)toast(note)}
+ out.q={};for(const i in q)if(out.has(i))out.q[i]=Math.max(1,Math.min(QT[i].max(i),q[i]));return out}
+function change(fn,note){before=copyOf(picked);fn();save();draw();if(note)toast(note)}
 function toggle(id,from){
  const x=BY.get(id);if(!x)return;if(!offered(x)&&!picked.has(id)){toast(`${name(x)} is not available right now.`,false);return}
  if(x.fin)return katar(x,from);
@@ -76,7 +85,7 @@ function finish(f,l){let v=0,ask=0,guide=0;for(let i=f==="Cobalt"?2:1;i<=l;i++){
  const s=prices.map.get("katar-"+f.toLowerCase()),set=s&&Number(s.price)>0?Number(s.price):CAT.guide?CAT.sets[f]:0;if(set&&(ask||v>set)&&f!=="Cobalt"&&l>0){v=Math.min(v&&!ask?v:set,set);ask=0}return{v,ask,guide}}
 /* the build as priced lines */
 function lines(){const out=[];
- for(const x of ALL){if(x.fin||!picked.has(x.id))continue;const c=cost(x),q=x.id===SHARDS?packs():1;out.push({x,g:grp(x),n:q>1||x.id===SHARDS?`${150*q} ${x.n}`:name(x),s:x.id===SHARDS?`${c.v?usd(c.v)+" for each 150":"150 shards make one mythic"}`:sub(x),...c,v:c.v===null?null:c.v*q,q});
+ for(const x of ALL){if(x.fin||!picked.has(x.id))continue;const c=cost(x),Q=QT[x.id],q=Q?qn(x.id):1;out.push({x,g:grp(x),n:Q?`${num(amt(x.id,q))} ${x.n}`:name(x),s:x.id===SHARDS?`${c.v?usd(c.v)+" for each 150":"150 shards make one mythic"}`:Q?`$${store(x.id,q).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})} in the game store`:sub(x),...c,v:c.v===null?null:c.v*q,q:x.id===SHARDS?q:1});
   if(x.id===KATAR)for(const f of FIN){const l=katarLv(f);if(l<(f==="Cobalt"?2:1))continue;const p=f==="Nitride"?{v:0,ask:0,guide:0}:finish(f,l),y=BY.get(kid(f,l));out.push({x:y,g:"katar",n:l===5?`${f} full set`:`${f}, up to ${PART[l-1].toLowerCase()}`,s:"Katar finish",v:p.ask?null:p.v,k:f==="Nitride"?"free":p.ask?"ask":p.guide?"guide":"live",why:"Comes with the other five",fin:f})}}
  return out}
 function sum(L=lines()){let t=prices.base,ask=0,soft=!prices.ready;for(const l of L){if(l.v===null)ask++;else t+=l.v;if(l.k==="guide")soft=true}return{t,ask,soft:soft||ask>0,n:L.length}}
@@ -92,9 +101,9 @@ async function getPrices(n=0){
 const nums=()=>[...picked].map(i=>BY.get(i)).filter(x=>x&&!(x.base&&x.fin==="Nitride")).map(x=>x.i).sort((a,b)=>a-b);
 function code(set=nums()){if(!set.length)return"";if(set.length<42)return"a"+set.map(i=>i.toString(36).padStart(2,"0")).join("");
  const b=new Uint8Array(Math.ceil((set[set.length-1]+1)/8));set.forEach(i=>b[i>>3]|=1<<(i&7));return"b"+btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function decode(c){const m=c.match(/^(.*)~(\d+)$/);if(m)return[...decode(m[1]),...Array(Math.min(MAXP,+m[2])-1).fill(SHARDS)];try{if(c[0]==="a")return(c.slice(1).match(/../g)||[]).map(p=>ALL[parseInt(p,36)]).filter(Boolean).map(x=>x.id);
+function decode(c){const m=c.match(/^(.*)~([\d.]+)$/);if(m){const n=m[2].split("."),K=Object.keys(QT);return decode(m[1]).map(i=>K.includes(i)&&+n[K.indexOf(i)]>1?`${i}*${+n[K.indexOf(i)]}`:i)}try{if(c[0]==="a")return(c.slice(1).match(/../g)||[]).map(p=>ALL[parseInt(p,36)]).filter(Boolean).map(x=>x.id);
  if(c[0]==="b"){const s=atob(c.slice(1).replace(/-/g,"+").replace(/_/g,"/")),o=[];for(let i=0;i<s.length*8&&i<ALL.length;i++)if(s.charCodeAt(i>>3)>>(i&7)&1)o.push(ALL[i].id);return o}}catch(e){}return[]}
-const link=()=>HOME+"custom-build.html"+(picked.size?"?b="+code()+(packs()>1?"~"+packs():""):"");
+const link=()=>HOME+"custom-build.html"+(picked.size?"?b="+code()+(Object.keys(QT).some(i=>qn(i)>1)?"~"+Object.keys(QT).map(qn).join("."):""):"");
 function save(){if(mine)return;try{localStorage.setItem(KEY,JSON.stringify(all()))}catch(e){}}
 function restore(){const q=new URLSearchParams(location.search);let ids=null;
  try{ids=JSON.parse(localStorage.getItem(KEY)||"null");if(!ids){const o=JSON.parse(localStorage.getItem("ac_studio_v85_draft")||"null");ids=o&&o.items}}catch(e){}
@@ -108,9 +117,15 @@ function restore(){const q=new URLSearchParams(location.search);let ids=null;
 /* ---------- the shelf ---------- */
 const leg=x=>x.g==="prestige"?" pres":(x.g==="prime"||x.g==="rare")&&x.l?" leg":["rank","arena","badge","feat","pass"].includes(x.g)?" coin":"";
 function card(x){const on=has(x),off=!offered(x),c=cost(x);return`<button type="button" class="it${on?" on":""}${off?" off":""}" data-id="${x.id}" aria-pressed="${on}"><span class="it-art${leg(x)}">${pic(x)}</span><span class="it-body"><b>${esc(["rank","arena","pass","feat"].includes(x.g)?name(x):x.fin?`${x.fin} Katar ${x.n.toLowerCase()}`:x.n)}</b><span>${esc(sub(x))}</span><i>${off?"Not available":tag(c)}</i></span></button>`}
-const step=()=>{const n=packs();return`<div class="step" role="group" aria-label="Packs of 150 shards"><button type="button" data-pack="-1" aria-label="One pack less"${n?"":" disabled"}>&minus;</button><input type="text" inputmode="numeric" maxlength="2" value="${n}" data-packs aria-label="How many packs of 150 shards"><button type="button" data-pack="1" aria-label="One pack more"${n<MAXP?"":" disabled"}>+</button></div>`};
-const shardCard=()=>{const x=BY.get(SHARDS),c=raw(x),n=packs();return`<div class="fam-box packs${n?" on":""}">${card(x)}<div class="packs-n">${step()}<p><b>${n?`${150*n} shards`:"How many?"}</b>${n>1&&c.v?usd(c.v*n):"1 is 150 shards"}</p></div></div>`};
-const any=x=>x.id===SHARDS?shardCard():card(x);
+const step=id=>{const n=qn(id),Q=QT[id],p=!Q.packs;return`<div class="step${p?"":" long"}" role="group" aria-label="${Q.word}"><button type="button" data-pack="-1" data-for="${id}" aria-label="Less"${n?"":" disabled"}>&minus;</button><input type="text" inputmode="numeric" maxlength="${p?2:9}" value="${p?n:num(amt(id,n))}" data-packs="${id}" aria-label="${p?"How many times 150 shards":"How many "+Q.word}"><button type="button" data-pack="1" data-for="${id}" aria-label="More"${n<Q.max(id)?"":" disabled"}>+</button></div>`};
+const shardCard=()=>{const x=BY.get(SHARDS),c=raw(x),n=packs();return`<div class="fam-box packs${n?" on":""}">${card(x)}<div class="packs-n">${step(SHARDS)}<p><b>${n?`${num(150*n)} shards`:"How many?"}</b>${n>1&&c.v?usd(c.v*n):"1 is 150 shards"}</p></div></div>`};
+/* an amount on a slider. Small amounts get more room on it than big ones */
+const RANGE=1000,toBar=(id,n)=>Math.round(RANGE*Math.pow(n/QT[id].max(id),1/QT[id].curve)),fromBar=(id,v)=>{const m=QT[id].max(id),n=Math.round(m*Math.pow(v/RANGE,QT[id].curve));return v>0?Math.max(1,n):0};
+function cash(id){const x=BY.get(id),Q=QT[id],n=qn(id),c=raw(x),v=c.v||0,off=!offered(x),m=Q.max(id);
+ return`<section class="cash${n?" on":""}${off?" offd":""}" data-cash-id="${id}"><div class="cash-art">${pic(x)}</div><div class="cash-in"><h3>${n?`${num(amt(id,n))} `:""}${Q.word}</h3><p class="cash-p"><b>${off?"Not available":usd(v*Math.max(1,n))}</b>${off?"":n?(Q.packs?`<s>${usd(store(id,n))}</s> in the game store`:`${n} ${n>1?"mythics":"mythic"} of your choice`):Q.packs?`for ${num(amt(id,1))}, half of the game store price`:"for 150, enough for one mythic"}</p>
+ <input type="range" min="0" max="${RANGE}" step="1" value="${toBar(id,n)}" style="--f:${(toBar(id,n)/RANGE*100).toFixed(1)}%" data-cash="${id}" aria-label="${Q.word}" aria-valuetext="${num(amt(id,n))}"${off?" disabled":""}>
+ <div class="cash-row">${step(id)}${Q.packs?`<div class="adds">${[...Q.packs].reverse().map(([u,a])=>`<button type="button" class="chip" data-add="${u}" data-for="${id}"${n+u>m?" disabled":""}>+${num(a)}</button>`).join("")}</div>`:`<p class="fine">1 is 150 shards. Up to ${num(amt(id,m))}.</p>`}</div>${Q.packs?`<p class="fine">Up to ${num(amt(id,m))} for ${usd(m*v)}.</p>`:""}</div></section>`}
+const any=x=>x.id===SHARDS?shardCard():QT[x.id]?cash(x.id):card(x);
 const chip=(x,t,img)=>`<button type="button" class="chip${has(x)?" on":""}" data-id="${x.id}" aria-pressed="${has(x)}">${img||""}${esc(t)}</button>`;
 function family(x){const v=FAMS.get(x.id)||[],on=has(x);if(!v.length)return`<div class="fam-box">${card(x)}</div>`;const p=cost(v[0]);
  return`<div class="fam-box">${card(x)}<div class="dyes"><p>Recolours${p.v?`, ${usd(p.v)} each`:", price on request"}</p>${v.map(y=>chip(y,y.n)).join("")}</div></div>`}
@@ -130,6 +145,7 @@ function katars(){const K=BY.get(KATAR);
   const note=f==="Nitride"?(l?"Free with the other five":"Not started"):f==="Cobalt"?(l?`${tag(raw(K))}${l>1?p.ask?" + on request":" + "+usd(p.v):""}`:`From ${tag(raw(K)).toLowerCase()}`):l?p.ask?"On request":usd(p.v):"Not added";
   return`<p class="k-n">${f}<small>${note}</small></p>${PART.map((q,i)=>{const x=BY.get(kid(f,i+1));return`<button type="button" class="k-p${l>i?" on":""}" data-id="${x.id}" aria-pressed="${l>i}" aria-label="${f} ${q}">${pic(x)}</button>`}).join("")}`}).join("")}</div>`}
 const VIEW={
+ coin:()=>h("Coins and shards",SAY.coin)+Object.keys(QT).map(cash).join(""),
  heirloom:()=>h("Heirlooms",SAY.heirloom)+`<div class="grid wide">${ALL.filter(x=>x.g==="heirloom").sort((a,b)=>(b.id===SHARDS)-(a.id===SHARDS)).map(any).join("")}</div>`,
  uni:()=>h("Universal melee",SAY.uni)+`<div class="grid fam">${ALL.filter(x=>x.g==="uni"&&!x.base).map(family).join("")}</div>`,
  katar:katars,prestige:()=>h("Prestige skins",SAY.prestige)+`<div class="grid wide">${ALL.filter(x=>x.g==="prestige").map(card).join("")}</div>`,
@@ -140,7 +156,7 @@ const VIEW={
  pass:()=>h("Battle passes",SAY.pass)+range("pass",1,31)+passes(),badge:badges,
  prime:()=>h("Prime Gaming skins",SAY.prime)+`<div class="grid">${ALL.filter(x=>x.g==="prime").map(card).join("")}</div>`};
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();
-ALL.forEach(x=>x.q=norm([x.n,name(x),x.l||"",x.w||"",x.s?`s${x.s} season ${x.s} ${NAMES[x.s]}`:"",x.fin?`katar ${x.fin} artifact`:"",x.base?BY.get(x.base).n:"",{heirloom:"heirloom mythic",uni:"universal heirloom mythic melee",katar:"universal heirloom mythic",prestige:"prestige mythic skin",gun:"mythic weapon gun",rank:"ranked badge "+(x.t==="predator"?"pred":""),arena:"arenas ranked badge",react:"reactive skin",pass:"battle pass",badge:"badge",feat:"badge 20 bomb 4k 20 kills 4000 damage",rare:"rare legendary skin event store",prime:"prime gaming twitch skin"}[x.g],({"raptor-claw":"karambit","universal-raptor":"karambit",[SHARDS]:"heirloom shards 150"})[x.id]||""].join(" ")));
+ALL.forEach(x=>x.q=norm([x.n,name(x),x.l||"",x.w||"",x.s?`s${x.s} season ${x.s} ${NAMES[x.s]}`:"",x.fin?`katar ${x.fin} artifact`:"",x.base?BY.get(x.base).n:"",{heirloom:"heirloom mythic",uni:"universal heirloom mythic melee",katar:"universal heirloom mythic",prestige:"prestige mythic skin",gun:"mythic weapon gun",rank:"ranked badge "+(x.t==="predator"?"pred":""),arena:"arenas ranked badge",react:"reactive skin",pass:"battle pass",badge:"badge",feat:"badge 20 bomb 4k 20 kills 4000 damage",rare:"rare legendary skin event store",prime:"prime gaming twitch skin"}[x.g],({"raptor-claw":"karambit","universal-raptor":"karambit",[SHARDS]:"heirloom shards 150","apex-coins":"ac currency money coins","exotic-shards":"currency exotic katar"})[x.id]||""].join(" ")));
 function results(q,l){const w=norm(q).split(" ").filter(Boolean),R=ALL.filter(x=>(!l||x.l===l)&&w.every(t=>/^s?\d+$/.test(t)?(" "+x.q+" ").includes(" "+t+" "):x.q.includes(t)));
  if(!R.length)return`<p class="none">Nothing here is called "${esc(q||cap(l))}". Send it as a note with your request and we will look for it.</p>`;
  let o="";for(const[g,t]of TABS){const X=R.filter(x=>grp(x)===g).slice(0,80);if(X.length)o+=h(t)+`<div class="grid">${X.map(any).join("")}</div>`}return o}
@@ -148,21 +164,23 @@ function results(q,l){const w=norm(q).split(" ").filter(Boolean),R=ALL.filter(x=
 function morph(a,b){for(const n of b.getAttributeNames())if(a.getAttribute(n)!==b.getAttribute(n))a.setAttribute(n,b.getAttribute(n));for(const n of a.getAttributeNames())if(!b.hasAttribute(n))a.removeAttribute(n);
  const A=[...a.childNodes],B=[...b.childNodes];B.forEach((y,i)=>{const x=A[i];if(!x)a.appendChild(y);else if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName)a.replaceChild(y,x);else if(x.nodeType===3){if(x.data!==y.data)x.data=y.data}else morph(x,y)});A.slice(B.length).forEach(x=>x.remove())}
 let shelfKey="";
-function shelf(){const q=$("search").value.trim(),l=$("legend").value,k=tab+"|"+q+"|"+l,html=q||l?results(q,l):VIEW[tab](),el=$("shelf");if(k!==shelfKey){el.innerHTML=html;shelfKey=k;return}const t=el.cloneNode(false);t.innerHTML=html;morph(el,t);const i=el.querySelector("[data-packs]");if(i&&i!==document.activeElement)i.value=packs()}
+function shelf(){const q=$("search").value.trim(),l=$("legend").value,k=tab+"|"+q+"|"+l,html=q||l?results(q,l):VIEW[tab](),el=$("shelf");if(k!==shelfKey){el.innerHTML=html;shelfKey=k;return}const t=el.cloneNode(false);t.innerHTML=html;morph(el,t);sync()}
+function sync(){document.querySelectorAll("[data-packs]").forEach(i=>{const id=i.dataset.packs;if(i!==document.activeElement)i.value=QT[id].packs?num(amt(id,qn(id))):qn(id)});document.querySelectorAll("[data-cash]").forEach(i=>{if(i!==dragging)i.value=toBar(i.dataset.cash,qn(i.dataset.cash))})}
+let dragging=null;
 function tabs(){const n={};picked.forEach(i=>{const x=BY.get(i);if(!(x.fin==="Cobalt"&&x.lv===1)){const g=grp(x);n[g]=(n[g]||0)+1}});const s=!$("search").value.trim()&&!$("legend").value;
  const t=$("tabs").cloneNode(false);t.innerHTML=TABS.map(([g,t])=>`<button type="button" role="tab" aria-selected="${s&&g===tab}" data-tab="${g}">${t}${n[g]?`<em>${n[g]}</em>`:""}</button>`).join("");morph($("tabs"),t)}
 
 /* pay straight away once the server takes orders and every item has a price; until then the build is sent as a request */
-let payOn=false,packsOn=false;
-const canPay=s=>payOn&&(packsOn||packs()<2)&&prices.ready&&!s.ask,GO=()=>payOn?"Order and pay":"Send request";
-async function getPay(n=0){try{const r=await fetch(API+"/api/custom-orders/pay",{cache:"no-store"});const d=r.ok?await r.json():{};if(d.ready){payOn=true;packsOn=!!d.packs;words2();if(!busy&&mode==="send"&&$("sheet").open){keep();send()}draw()}}catch(e){if(n<2)setTimeout(()=>getPay(n+1),4000)}}
+let payOn=false,stepsOn=false;
+const canPay=s=>payOn&&(stepsOn||!Object.keys(QT).some(i=>i===SHARDS?packs()>10:qn(i)))&&prices.ready&&!s.ask,GO=()=>payOn?"Order and pay":"Send request";
+async function getPay(n=0){try{const r=await fetch(API+"/api/custom-orders/pay",{cache:"no-store"});const d=r.ok?await r.json():{};if(d.ready){payOn=true;stepsOn=!!d.steps;words2();if(!busy&&mode==="send"&&$("sheet").open){keep();send()}draw()}}catch(e){if(n<2)setTimeout(()=>getPay(n+1),4000)}}
 function words2(){for(const b of["openSend","dockSend"])$(b).textContent=GO();if(payOn)$("lead").textContent="Pick what it should have and see the price as you go. Then order it and pay."}
 /* ---------- the bench ---------- */
 const MYTH=["heirloom","uni","katar","prestige","gun"];
 function headline(L){
  const m=L.filter(l=>MYTH.includes(l.g)&&!l.fin&&!l.x.base).map(l=>l.x),R=L.filter(l=>l.g==="rank"&&l.x.g==="rank").map(l=>l.x),best=["predator","master","diamond"].find(t=>R.some(x=>x.t===t));
  const top=best?R.filter(x=>x.t===best).sort((a,b)=>b.s-a.s):[],legs=[...new Set(m.filter(x=>x.l).map(x=>cap(x.l)))],free=m.filter(x=>!x.l);
- let a="";if(m.length>4)a=`${m.length} mythics`;else if(m.length===1)a=m[0].id===SHARDS?`${150*packs()} ${m[0].n}`:m[0].l?`${legs[0]} ${m[0].n}`:m[0].n;else if(m.length)a=legs.length+free.length<=2?[...legs,...free.map(x=>x.n)].join(" + "):`${m.length} mythics`;
+ let a="";if(m.length>4)a=`${m.length} mythics`;else if(m.length===1)a=m[0].id===SHARDS?`${num(150*packs())} ${m[0].n}`:m[0].l?`${legs[0]} ${m[0].n}`:m[0].n;else if(m.length)a=legs.length+free.length<=2?[...legs,...free.map(x=>x.n)].join(" + "):`${m.length} mythics`;
  const p=L.filter(l=>l.g==="pass").length,r=L.filter(l=>l.g==="react").length;if(!a)a=r?`${r} reactive skin${r>1?"s":""}`:p?`${p} battle pass${p>1?"es":""}`:top.length?"Ranked account":L[0]?L[0].n:"";
  return{a,b:top.length?`${top.length>1?top.length+" season":"S"+top[0].s} ${top[0].n}`:"",t:best}}
 let legNow="",drawn=0,begun=false;
@@ -192,8 +210,8 @@ function scene(L){
  const R=L.filter(l=>l.g==="rank").map(l=>l.x).sort((a,b)=>["predator","master","diamond"].indexOf(a.t)-["predator","master","diamond"].indexOf(b.t)||b.s-a.s);
  $("benchRanks").innerHTML=R.slice(0,4).map(x=>`<li>${pic(x,0)}S${x.s}${x.g==="arena"?" Arenas":""}</li>`).join("")+(R.length>4?`<li>+${R.length-4}</li>`:"")}
 function till(L){
- const s=sum(L),n=g=>L.filter(l=>g.includes(l.g)&&!l.fin).length,T=[["Mythics",L.filter(l=>MYTH.includes(l.g)&&!l.fin&&!l.x.base).reduce((v,l)=>v+(l.q||1),0)],["Ranked seasons",n(["rank"])],["Reactive skins",n(["react"])],["Battle passes",n(["pass"])],["Rare skins",n(["rare"])],["Badges",n(["badge"])],["Prime skins",n(["prime"])]].filter(t=>t[1]);
- $("tally").innerHTML=T.map(([t,v])=>`<div><dt>${v===1?t.replace(/(ss)es$|s$/,"$1"):t}</dt><dd>${v}</dd></div>`).join("");
+ const s=sum(L),n=g=>L.filter(l=>g.includes(l.g)&&!l.fin).length,T=[["Mythics",L.filter(l=>MYTH.includes(l.g)&&!l.fin&&!l.x.base).reduce((v,l)=>v+(l.q||1),0)],["Ranked seasons",n(["rank"])],["Reactive skins",n(["react"])],["Battle passes",n(["pass"])],["Apex Coins",amt("apex-coins",qn("apex-coins"))],["Exotic Shards",amt("exotic-shards",qn("exotic-shards"))],["Rare skins",n(["rare"])],["Badges",n(["badge"])],["Prime skins",n(["prime"])]].filter(t=>t[1]);
+ $("tally").innerHTML=T.map(([t,v])=>`<div><dt>${v===1?t.replace(/(ss)es$|s$/,"$1"):t}</dt><dd>${num(v)}</dd></div>`).join("");
  const p=`${s.soft?"<small>about</small>":""}${usd(s.t)}`;roll(L.length?s.t:0,s.soft,L.length);
  $("priceNote").textContent=!L.length?"":[s.ask?`plus ${s.ask} item${s.ask>1?"s":""} we price for you.`:"",prices.failed&&!prices.ready?"Live prices didn't load, so this is a rough figure.":canPay(s)?"":"You see the final price before you pay."].filter(Boolean).join(" ");
  $("dockCount").textContent=L.length?`${L.length} item${L.length>1?"s":""}${s.ask?`, ${s.ask} priced by us`:""}`:"Nothing added yet";
@@ -212,9 +230,9 @@ function owns(a,x,t,seas){
  if(x.g==="feat"){const k=x.id[0]==="k"?/20\s*-?\s*(?:kills?|bombs?)/i:/4[,.]?000 damage|4k (?:damage|badge)/i;return String(a.details||"").split(/\n\s*\n/).some(p=>k.test(p)&&norm(p).includes(x.l.replace("-"," ")))}
  if(x.g==="arena"||x.fin)return false;const w=norm(x.n);if(w.length<5)return false;if(t.includes(w))return true;
  return x.g==="heirloom"&&!["wraith-hope-dawn","bloodhound-winter","pathfinder-belva","octane-prototype","bangalore-emerald-edge","revenant-death-grip","crypto-durumi"].includes(x.id)&&new RegExp(`\\b(${x.l.replace("-"," ")}|${x.l.slice(0,4)})\\b[^.]{0,40}heirloom|heirloom sets? [^.]{0,60}\\b${x.l.replace("-"," ")}\\b`).test(t)&&!APEX.shown(a)}
-function stock(L){const box=$("stock"),want=L.filter(l=>l.k!=="free"&&!["badge","prime"].includes(l.g)).map(l=>l.x);if(!want.length||!accounts.length){box.hidden=true;return}
+function stock(L){const box=$("stock"),want=L.filter(l=>l.k!=="free"&&!["badge","prime","coin"].includes(l.g)).map(l=>l.x);const tot=L.filter(l=>l.k!=="free").length;if(!want.length||!accounts.length){box.hidden=true;return}
  const S=accounts.map(a=>{const t=words(a),se=APEX.seasons(a),hit=want.filter(x=>owns(a,x,t,se));return{a,hit}}).filter(s=>s.hit.length&&s.hit.length>=Math.ceil(want.length*.5)).sort((p,q)=>q.hit.length-p.hit.length||Number(p.a.price)-Number(q.a.price)).slice(0,2);
- box.hidden=!S.length;if(S.length)box.innerHTML=`<h2>Ready to buy now</h2>`+S.map(({a,hit})=>{const c=(String(a.title).match(/#(\d{2,6})/)||[])[1];return`<a href="./index.html${c?"#"+c:"#accounts"}"><b>${c?"#"+c:esc(a.title)} ${hit.length===want.length?"has everything you picked":`has ${hit.length} of your ${want.length} picks`}</b><i>${usd(Number(a.price))}</i><span>${esc(hit.slice(0,4).map(name).join(", "))}${hit.length>4?" and more":""}</span></a>`}).join("")}
+ box.hidden=!S.length;if(S.length)box.innerHTML=`<h2>Ready to buy now</h2>`+S.map(({a,hit})=>{const c=(String(a.title).match(/#(\d{2,6})/)||[])[1];return`<a href="./index.html${c?"#"+c:"#accounts"}"><b>${c?"#"+c:esc(a.title)} ${hit.length===tot?"has everything you picked":`has ${hit.length} of your ${tot} picks`}</b><i>${usd(Number(a.price))}</i><span>${esc(hit.slice(0,4).map(name).join(", "))}${hit.length>4?" and more":""}</span></a>`}).join("")}
 async function getStock(){try{const r=await fetch(API+"/api/accounts",{cache:"no-store"});if(!r.ok)return;const d=await r.json();accounts=(Array.isArray(d)?d:d.accounts||[]).filter(a=>a&&!/sold|hidden/i.test(a.status||""));stock(lines())}catch(e){}}
 
 function draw(keep){const L=lines(),y=scrollY,act=document.activeElement,id=act&&act.dataset&&act.dataset.id;tabs();shelf();scene(L);till(L);stock(L);if(id){const n=[...document.querySelectorAll(`#shelf [data-id="${CSS.escape(id)}"]`)][0];if(n)n.focus({preventScroll:true})}if(scrollY!==y)scrollTo(0,y);if($("sheet").open&&mode==="list")list()}
@@ -232,10 +250,10 @@ function toast(t,undo=true){const T=$("toast");T.firstElementChild.textContent=t
 let mode="list",busy=false;
 const form={name:"",email:"",discord:"",region:"",level:"",budget:"",notes:"",plats:[],pay:"paypal",coin:"BTC"};
 try{Object.assign(form,JSON.parse(sessionStorage.getItem("ac_build_form")||"{}"))}catch(e){}
-const GN={heirloom:"Heirlooms",uni:"Universal melee",katar:"Katar",prestige:"Prestige skins",gun:"Mythic guns",rank:"Ranked seasons",react:"Reactive skins",pass:"Battle passes",badge:"Badges",rare:"Rare skins",prime:"Prime skins"};
+const GN={heirloom:"Heirlooms",uni:"Universal melee",katar:"Katar",prestige:"Prestige skins",gun:"Mythic guns",rank:"Ranked seasons",react:"Reactive skins",pass:"Battle passes",coin:"Coins and shards",badge:"Badges",rare:"Rare skins",prime:"Prime skins"};
 const head=t=>`<div class="sheet-top"><h2 id="sheetTitle">${t}</h2><button class="x" type="button" data-close="1" aria-label="Close">Close</button></div>`;
 function list(){mode="list";const L=lines(),s=sum(L);if(!L.length){$("sheetIn").innerHTML=head("Your list")+`<p class="fine">Nothing added yet. Close this and tap an item to add it.</p>`;return}
- $("sheetIn").innerHTML=head("Your list")+TABS.map(([g])=>{const G=L.filter(l=>l.g===g);return G.length?`<h3>${GN[g]}</h3>`+G.map(l=>`<div class="row">${pic(l.x)}<b>${esc(l.n)}<span>${esc(l.k==="free"&&l.why?l.why:l.s)}</span>${l.x.id===SHARDS?step():""}</b><i class="${l.k==="free"?"free":""}">${tag(l)}</i>${l.fin==="Nitride"?"<span></span>":`<button type="button" data-drop="${l.fin?"fin:"+l.fin:l.x.id}" aria-label="Remove ${esc(l.n)}"></button>`}</div>`).join(""):""}).join("")
+ $("sheetIn").innerHTML=head("Your list")+TABS.map(([g])=>{const G=L.filter(l=>l.g===g);return G.length?`<h3>${GN[g]}</h3>`+G.map(l=>`<div class="row">${pic(l.x)}<b>${esc(l.n)}<span>${esc(l.k==="free"&&l.why?l.why:l.s)}</span>${QT[l.x.id]?step(l.x.id):""}</b><i class="${l.k==="free"?"free":""}">${tag(l)}</i>${l.fin==="Nitride"?"<span></span>":`<button type="button" data-drop="${l.fin?"fin:"+l.fin:l.x.id}" aria-label="Remove ${esc(l.n)}"></button>`}</div>`).join(""):""}).join("")
  +`<h3>Account</h3><div class="row base"><b>Base account</b><i>${usd(prices.base)}</i></div><div class="total"><span>${s.soft?"About":"Total"}</span><b>${usd(s.t)}</b></div><p class="fine">${s.ask?`${s.ask} item${s.ask>1?"s are":" is"} not in this figure yet. We price ${s.ask>1?"them":"it"} for you. `:""}${canPay(s)?"":"You get the final price by email and pay only if you accept it."}</p><div class="acts"><button class="go" type="button" data-send="1">${GO()}</button><button class="go quiet" type="button" data-copy="link">Copy link</button></div><button class="text" type="button" data-clear="1">Remove everything</button>`}
 const PL=["PC","PlayStation","Xbox","Switch"],AREA=["Europe","North America","South America","Asia","Oceania","Middle East","Africa"];
 const COINS=[["BTC","Bitcoin"],["ETH","Ethereum"],["LTC","Litecoin"],["SOL","Solana"],["USDT_TRON","USDT on Tron"],["USDT_ETH","USDT on Ethereum"],["USDT_BSC","USDT on BSC"],["USDT_POLYGON","USDT on Polygon"],["USDT_SOL","USDT on Solana"],["USDC_ETH","USDC on Ethereum"],["USDC_BSC","USDC on BSC"],["USDC_SOL","USDC on Solana"]];
@@ -272,7 +290,7 @@ function request(){const L=lines(),s=sum(L),url=link(),G=g=>L.filter(l=>l.g===g)
  const head=[`CUSTOM BUILD: ${L.length} item${L.length>1?"s":""}, ${s.soft?"about ":""}${usd(s.t)}${s.ask?` + ${s.ask} to price`:""} (base ${usd(prices.base)})`,`Full build: ${url}`],tail=[form.level&&`Account level: ${form.level}`,form.notes&&`Notes: ${form.notes.replace(/\s+/g," ").trim()}`].filter(Boolean);
  const R=G("rank"),P=G("pass"),rk=["rank","arena"].flatMap(g=>["predator","master","diamond"].map(t=>{const a=R.filter(l=>l.x.g===g&&l.x.t===t).map(l=>l.x.s).sort((a,b)=>a-b);return a.length?`${g==="arena"?"Arenas ":""}${cap(t)} ${squeeze(a)}`:""})).filter(Boolean).join(", ");
  const full=P.filter(l=>!l.x.sp).map(l=>l.x.s),sp=P.filter(l=>l.x.sp).map(l=>`S${l.x.s}.${l.x.sp}`),ps=[squeeze(full),sp.join(" ")].filter(Boolean).join(" ");
- const make=(price,cut)=>[...head,...["heirloom","uni","katar","prestige","gun","react","rare","badge","prime"].map(g=>{const X=G(g);if(!X.length)return"";const n=X.slice(0,cut).map(l=>(g==="heirloom"&&l.x.l||g==="prestige"||g==="rare"&&l.x.l?cap(l.x.l)+" ":"")+l.n+(price&&l.k!=="free"?` ${l.v===null?"?":l.k==="guide"?"~"+usd(l.v):usd(l.v)}`:""));return`${GN[g].toUpperCase()}: ${n.join(", ")}${X.length>cut?` +${X.length-cut} more, see the link`:""}`}).filter(Boolean),rk&&`RANKED: ${rk}`,ps&&`PASSES: ${ps}`,...tail].filter(Boolean).join("\n");
+ const make=(price,cut)=>[...head,...["heirloom","coin","uni","katar","prestige","gun","react","rare","badge","prime"].map(g=>{const X=G(g);if(!X.length)return"";const n=X.slice(0,cut).map(l=>(g==="heirloom"&&l.x.l||g==="prestige"||g==="rare"&&l.x.l?cap(l.x.l)+" ":"")+l.n+(price&&l.k!=="free"?` ${l.v===null?"?":l.k==="guide"?"~"+usd(l.v):usd(l.v)}`:""));return`${GN[g].toUpperCase()}: ${n.join(", ")}${X.length>cut?` +${X.length-cut} more, see the link`:""}`}).filter(Boolean),rk&&`RANKED: ${rk}`,ps&&`PASSES: ${ps}`,...tail].filter(Boolean).join("\n");
  let t=make(true,999);if(t.length>LIMIT)t=make(false,999);for(let c=40;t.length>LIMIT&&c>=0;c-=c>10?5:1)t=make(false,c);return t.slice(0,LIMIT)}
 function keep(){const f=$("form");if(!f)return;for(const k of["name","email","discord","region","level","budget","notes","coin"])if(f.elements[k])form[k]=f.elements[k].value.trim();try{sessionStorage.setItem("ac_build_form",JSON.stringify(form))}catch(e){}}
 async function submit(e){e.preventDefault();if(busy)return;keep();const f=$("form"),err=$("err"),bad=(el,t)=>{f.querySelectorAll("[aria-invalid]").forEach(n=>n.removeAttribute("aria-invalid"));err.textContent=t;if(el){el.setAttribute("aria-invalid","true");el.focus()}};
@@ -300,7 +318,7 @@ const open=f=>{f();const s=$("sheet");if(!s.open)s.showModal();s.scrollTop=0};
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
  if(d.id){const a=(b.querySelector(".it-art,img")||b).getBoundingClientRect();toggle(d.id,{box:a,isConnected:true})}
- else if(d.pack)setPacks(packs()+Number(d.pack));
+ else if(d.pack)setQ(d.for,qn(d.for)+Number(d.pack));else if(d.add)setQ(d.for,qn(d.for)+Number(d.add));
  else if(d.tab){const was=tab;tab=d.tab;$("search").value="";$("legend").value="";tabs();shelf();b.isConnected||[...$("tabs").children].find(n=>n.dataset.tab===tab).focus({preventScroll:true});$("tabs").querySelector("[aria-selected=true]").scrollIntoView({block:"nearest",inline:"center"});const y=$("rack").getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)}
  else if(d.fill){const w=want[d.fill],lo=Math.min(w[1],w[2]),hi=Math.max(w[1],w[2]),add=ALL.filter(x=>x.g===d.fill&&x.s>=lo&&x.s<=hi&&(d.fill==="pass"||x.t===w[0]&&!ALL.some(y=>y.g==="rank"&&y.s===x.s&&picked.has(y.id)))&&offered(x)).map(x=>x.id);
   change(()=>{picked=settle([...all(),...add]);last=last||add[0]},d.fill==="rank"?!add.length?"Those seasons already have a rank. Tap another one to change it.":`${cap(w[0])} set for ${add.length} season${add.length>1?"s":""}.${w[0]==="master"&&lo<4?" Master began in S4.":""}`:lo===hi?`S${lo} pass added.`:`Passes S${lo} to S${hi} added.`)}
@@ -317,12 +335,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b
  else if(b.parentNode===$("toast")&&before){picked=before;before=null;save();draw();$("toast").hidden=true}});
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});$("sheet").addEventListener("close",keep);
 document.addEventListener("submit",e=>{if(e.target.id==="form")submit(e);else if(e.target.id==="proof")proof(e)});
-document.addEventListener("change",e=>{if("packs"in e.target.dataset){setPacks(Number(e.target.value.replace(/\D/g,"")));document.querySelectorAll("[data-packs]").forEach(i=>i.value=packs());return}const r=e.target.closest("[data-range]");if(r){const w=want[r.dataset.range],i=+e.target.dataset.r;w[i]=i?+e.target.value:e.target.value}});
+document.addEventListener("change",e=>{if("packs"in e.target.dataset){const id=e.target.dataset.packs,v=Number(e.target.value.replace(/\D/g,""));setQ(id,QT[id].packs?stepsFor(id,v):v);const n=qn(id);document.querySelectorAll(`[data-packs="${id}"]`).forEach(i=>i.value=QT[id].packs?num(amt(id,n)):n);return}if("cash"in e.target.dataset){dragging=null;sync();return}const r=e.target.closest("[data-range]");if(r){const w=want[r.dataset.range],i=+e.target.dataset.r;w[i]=i?+e.target.value:e.target.value}});
+document.addEventListener("input",e=>{const id=e.target.dataset&&e.target.dataset.cash;if(!id)return;dragging=e.target;const b=before,n=fromBar(id,+e.target.value);if(n!==qn(id)){setQ(id,n);if(b&&dragUndo)before=dragUndo;else dragUndo=before}e.target.style.setProperty("--f",(e.target.value/RANGE*100).toFixed(1)+"%")});
+let dragUndo=null;addEventListener("pointerup",()=>{dragUndo=null});
 let st=0;$("search").addEventListener("input",()=>{clearTimeout(st);st=setTimeout(()=>{tabs();shelf()},120)});$("legend").addEventListener("change",()=>{tabs();shelf()});
 $("tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const B=[...$("tabs").children],i=B.indexOf(document.activeElement);if(i<0)return;e.preventDefault();B[(i+d+B.length)%B.length].click()});
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&!i.closest(".scene-leg"))i.style.visibility="hidden"},true);
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>scene(lines()),150)});
 for(const l of LEGENDS)$("legend").add(new Option(cap(l),l));
 restore();draw();dueBar();getPrices();getPay();getStock();
-window.BUILD={get picked(){return all()},set(ids){picked=settle(ids);last=ids[ids.length-1];draw()},setPacks,lines,sum,code,decode,settle,request,link,katarLv,ALL};
+window.BUILD={get picked(){return all()},set(ids){picked=settle(ids);last=ids[ids.length-1];draw()},setQ,qn,amt,store,lines,sum,code,decode,settle,request,link,katarLv,ALL};
 })();
