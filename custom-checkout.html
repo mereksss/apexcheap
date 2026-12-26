@@ -1,55 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0b0e">
-<title>Complete your custom build order | APEXCHEAP</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="icon" href="./apexcheaplogo.png">
-<link rel="stylesheet" href="./assets/site.css">
-<link rel="stylesheet" href="./assets/checkout.css"><link rel="stylesheet" href="./assets/pages.css?v=170">
+<meta name="theme-color" content="#0c0f16">
+<title>Pay for your custom build | APEXCHEAP</title>
+<link rel="icon" href="./assets/logo-112.webp">
+<link rel="stylesheet" href="./assets/build.css?v=200">
+<link rel="stylesheet" href="./assets/pay.css?v=200">
 </head>
 <body>
-<header class="ac-header"><div class="ac-wrap ac-nav-frame"><a aria-label="APEXCHEAP home" class="ac-brand" href="./index.html"><span aria-hidden="true" class="ac-brand-mark"><img alt="" src="./assets/logo-cut.webp"></span><span class="ac-brand-name">APEX<span>CHEAP</span></span></a><nav aria-label="Primary navigation" class="ac-nav"><a href="./index.html#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="./index.html#order-tracking">Track order</a></nav><a class="ac-btn ac-btn-gold" href="./index.html#custom-orders">Back to the shop</a></div></header>
-<main class="co">
-<h1>Your custom build</h1>
-<p class="intro">Your request was reviewed by APEXCHEAP. Confirm your quoted amount before creating an order. Payment instructions will be shown after you create it.</p>
-<div id="loadMsg" class="notice" role="status">Checking your private quote link…</div>
-<section id="checkoutPanel" class="card hidden" aria-labelledby="checkoutHeading">
-<p id="checkoutHeading" class="kicker">Your approved quote</p>
-<div class="facts"><div class="fact"><span>Quote reference</span><strong id="quoteRef">—</strong></div><div class="fact"><span>Platforms</span><strong id="quotePlatform">—</strong></div><div class="fact price"><span>Total amount · USD</span><strong id="quotePrice">—</strong></div></div>
-<div id="createdNote" class="notice hidden">An order has already been created from this quote. Enter the same checkout email and submit to retrieve the original payment instructions without creating a second order.</div>
-<form id="orderForm">
-<label for="customerEmail">Checkout email (same one you used in your request)</label><input id="customerEmail" type="email" required autocomplete="email" maxlength="200" placeholder="you@example.com">
-<label for="payMethod">Payment method</label><select id="payMethod"><option value="paypal">PayPal — manual payment instructions</option><option value="crypto">Cryptocurrency — manual transfer instructions</option></select>
-<div id="cryptoWrap" class="hidden"><label for="cryptoOption">Currency and network</label><select id="cryptoOption"><option value="BTC">Bitcoin · BTC</option><option value="ETH">Ethereum · ETH</option><option value="LTC">Litecoin · LTC</option><option value="SOL">Solana · SOL</option><option value="USDT_TRON">USDT · Tron</option><option value="USDT_ETH">USDT · Ethereum</option><option value="USDT_BSC">USDT · BSC</option><option value="USDT_POLYGON">USDT · Polygon</option><option value="USDT_SOL">USDT · Solana</option><option value="USDC_ETH">USDC · Ethereum</option><option value="USDC_BSC">USDC · BSC</option><option value="USDC_SOL">USDC · Solana</option></select></div>
-<button class="primary" id="createBtn" type="submit">Create order</button>
-<p class="caption">Creating an order does not charge you. Cryptocurrency transfers and PayPal payments require separate confirmation by APEXCHEAP. Never send payment to details received from a third party.</p>
-<div id="orderMessage" class="status" role="status" aria-live="polite"></div>
-</form>
-<div id="paymentResult" class="hidden">
-<p class="kicker">Order created · Payment pending</p><div id="orderAmount" class="amount"></div><div id="paymentLines" class="payment-lines"></div>
-<div class="notice">Use your order number as the payment note where supported. Submitting a transaction reference is not proof of confirmed payment. APEXCHEAP verifies payment before fulfilling your build.</div>
-<form id="proofForm"><h2>Already sent payment?</h2><p class="caption">Add your PayPal receipt ID or crypto transaction hash so our team can review it.</p><label for="paymentProof">Payment reference / transaction ID</label><input id="paymentProof" minlength="3" maxlength="300" required placeholder="Receipt reference or transaction hash"><button type="submit" class="primary" id="proofBtn">Send payment reference</button><div id="proofMessage" class="status" role="status"></div></form>
-<a class="link" href="./index.html#order-tracking">Track your order</a>
-</div>
-</section>
-<p class="help">Need help with a quote? <a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Contact APEXCHEAP support</a></p>
+<header class="top">
+  <a class="brand" href="./index.html" aria-label="APEXCHEAP home"><img src="./assets/logo-cut.webp" alt="" width="58" height="44"><span>APEXCHEAP</span></a>
+  <nav aria-label="Main"><a href="./index.html#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="./index.html#order-tracking">Track order</a></nav>
+  <a class="go quiet" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Discord</a>
+  <a class="go quiet sm" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Discord</a>
+</header>
+<main class="pay">
+  <img class="pay-map" src="./assets/maps/kings-canyon-night.webp" alt="" onerror="this.remove()">
+  <section class="pay-price">
+    <h1 class="title" id="head">Your custom build</h1>
+    <p class="lead" id="state" role="status">Opening your quote.</p>
+    <div id="quote" hidden><p class="price" id="quotePrice"></p><dl class="facts"><div><dt>Quote</dt><dd id="quoteRef"></dd></div><div><dt>Platform</dt><dd id="quotePlatform"></dd></div><div id="untilBox" hidden><dt>Price holds until</dt><dd id="until"></dd></div></dl></div>
+  </section>
+  <section class="pay-box" id="box" hidden>
+    <form class="f" id="orderForm" novalidate>
+      <h2 id="formHead">How you want to pay</h2>
+      <p class="fine" id="again" hidden>You already made an order from this quote. Enter the same email to see the payment details again. It won't make a second order.</p>
+      <label><span>Email <small>the one from your request</small></span><input id="customerEmail" type="email" autocomplete="email" inputmode="email" maxlength="200"></label>
+      <fieldset id="how"><legend>Payment method</legend><div class="plats"><button type="button" class="chip on" data-pay="paypal" aria-pressed="true">PayPal</button><button type="button" class="chip" data-pay="crypto" aria-pressed="false">Crypto</button></div></fieldset>
+      <label id="cryptoWrap" hidden>Coin and network<select id="cryptoOption"><option value="BTC">Bitcoin</option><option value="ETH">Ethereum</option><option value="LTC">Litecoin</option><option value="SOL">Solana</option><option value="USDT_TRON">USDT on Tron</option><option value="USDT_ETH">USDT on Ethereum</option><option value="USDT_BSC">USDT on BSC</option><option value="USDT_POLYGON">USDT on Polygon</option><option value="USDT_SOL">USDT on Solana</option><option value="USDC_ETH">USDC on Ethereum</option><option value="USDC_BSC">USDC on BSC</option><option value="USDC_SOL">USDC on Solana</option></select></label>
+      <p class="err" id="orderErr" role="alert"></p>
+      <button class="go" id="createBtn" type="submit">Show payment details</button>
+      <p class="fine">This makes your order. It does not charge you.</p>
+    </form>
+    <div id="result" hidden tabindex="-1">
+      <h2>Send your payment</h2>
+      <div id="payLines"></div>
+      <p class="fine" id="payNote"></p>
+      <form class="f" id="proofForm" novalidate>
+        <label><span>After you paid <small id="proofHint"></small></span><input id="paymentProof" maxlength="300"></label>
+        <p class="err" id="proofErr" role="alert"></p>
+        <button class="go" id="proofBtn" type="submit">I have paid</button>
+      </form>
+      <p class="fine" id="proofOk" role="status" hidden></p>
+      <a class="text" href="./index.html#order-tracking">Track this order</a>
+    </div>
+  </section>
 </main>
-<footer class="ac-footer"><div class="ac-wrap ac-footer-grid"><div><strong>APEXCHEAP</strong><p>Independent marketplace. Not affiliated with Electronic Arts or Respawn Entertainment.</p></div><nav aria-label="Footer"><a href="./index.html#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="./index.html#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav></div></footer>
 <script>
-(()=>{'use strict';
-const API='https://apexcheap-backend-production.up.railway.app';
-const params=new URLSearchParams(location.hash.slice(1)), token=params.get('token')||'';
-const id=x=>document.getElementById(x);let currentOrder=null;
-const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const showErr=(msg)=>{id('loadMsg').className='error';id('loadMsg').textContent=msg};
-function addLine(parent,label,value,copy){const el=document.createElement('div');el.className='payment-line';const a=document.createElement('span');a.textContent=label;const v=document.createElement('strong');v.textContent=String(value||'—');el.append(a,v);if(copy){const b=document.createElement('button');b.type='button';b.textContent='Copy';b.addEventListener('click',()=>{navigator.clipboard?.writeText(String(value)).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Select and copy above'});});el.append(b)}parent.append(el)}
-async function request(path,options){const r=await fetch(API+path,{cache:'no-store',...options});let d;try{d=await r.json()}catch{d={}}if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Request failed. Check your connection and try again.');return d}
-async function load(){if(!/^[0-9a-f]{64}$/i.test(token)){showErr('This checkout link is missing or invalid. Please use the link from your quote email.');return}try{const d=await request('/api/custom-checkout/lookup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});id('loadMsg').hidden=true;id('checkoutPanel').classList.remove('hidden');id('quoteRef').textContent=d.reference;id('quotePlatform').textContent=d.platform||'Custom build';id('quotePrice').textContent=money(d.quote_usd);if(d.status==='order_created')id('createdNote').classList.remove('hidden')}catch(e){showErr(e.message)}}
-id('payMethod').addEventListener('change',()=>id('cryptoWrap').classList.toggle('hidden',id('payMethod').value!=='crypto'));
-id('orderForm').addEventListener('submit',async e=>{e.preventDefault();const b=id('createBtn');b.disabled=true;id('orderMessage').textContent='Preparing your order…';try{const payload={token,email:id('customerEmail').value,payment_method:id('payMethod').value,crypto_currency:id('payMethod').value==='crypto'?id('cryptoOption').value:null};const d=await request('/api/custom-checkout/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});currentOrder=d.order.order_number;id('orderMessage').textContent=d.existing?'Previous order recovered successfully.':'Order created successfully. Follow the payment instructions below.';id('orderAmount').textContent=money(d.order.amount);const group=id('paymentLines');group.replaceChildren();addLine(group,'Order number',currentOrder,true);addLine(group,'Payment method',d.payment.type.toUpperCase(),false);if(d.payment.type==='paypal'){addLine(group,'PayPal recipient',d.payment.recipient,true);addLine(group,'Reference note',d.payment.note,true)}else{addLine(group,'Crypto currency / network',d.payment.currency+' / '+d.payment.network,false);addLine(group,'Receiving address',d.payment.address,true);addLine(group,'Reference',currentOrder,true)}id('paymentResult').classList.remove('hidden');id('paymentResult').scrollIntoView({behavior:'smooth',block:'start'});}catch(err){id('orderMessage').textContent=err.message}finally{b.disabled=false}});
-id('proofForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentOrder)return;const b=id('proofBtn');b.disabled=true;id('proofMessage').textContent='Sending your reference…';try{const d=await request('/api/orders/payment-proof',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_number:currentOrder,payment_reference:id('paymentProof').value.trim()})});id('proofMessage').textContent=d.message||'Reference submitted for manual verification.'}catch(err){id('proofMessage').textContent=err.message}finally{b.disabled=false}});
-load();
-})();
+(()=>{"use strict";
+const API="https://apexcheap-backend-production.up.railway.app",$=x=>document.getElementById(x),token=new URLSearchParams(location.hash.slice(1)).get("token")||"";
+const usd=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});let order="",method="paypal";
+async function call(path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);let r;try{r=await fetch(API+path,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal})}catch(e){throw Error("We couldn't reach the shop. Check your connection and try again.")}finally{clearTimeout(t)}
+ let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(typeof d.detail==="string"?d.detail:"That didn't work. Try again in a minute.");return d}
+function line(label,value,can){if(value===undefined||value===null||value==="")return;const d=document.createElement("div");d.className="pl";const a=document.createElement("span"),b=document.createElement("b");a.textContent=label;b.textContent=String(value);d.append(a,b);
+ if(can){const c=document.createElement("button");c.type="button";c.className="chip";c.textContent="Copy";c.setAttribute("aria-label","Copy "+label.toLowerCase());c.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(String(value))}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents(b);s.removeAllRanges();s.addRange(r);ok=false}c.textContent=ok?"Copied":"Selected";setTimeout(()=>c.textContent="Copy",1600)};d.append(c)}$("payLines").append(d)}
+async function open(){if(!/^[0-9a-f]{64}$/i.test(token)){$("state").textContent="This link is not complete. Open it again from the email we sent you, or ask us on Discord.";return}
+ try{const d=await call("/api/custom-checkout/lookup",{token});$("state").textContent=d.status==="order_created"?"You accepted this price.":"This is your final price. Nothing is charged until you send the payment yourself.";
+  $("quotePrice").textContent=usd(d.quote_usd);$("quoteRef").textContent=d.reference;$("quotePlatform").textContent=d.platform||"Any";const t=d.expires_at&&new Date(/z|[+-]\d\d:?\d\d$/i.test(d.expires_at)?d.expires_at:d.expires_at.replace(" ","T")+"Z");if(t&&!isNaN(t)&&d.status!=="order_created"){$("until").textContent=t.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});$("untilBox").hidden=false}
+  if(d.status==="order_created"){$("again").hidden=false;$("how").hidden=true;$("formHead").textContent="See your payment details"}
+  try{const f=JSON.parse(sessionStorage.getItem("ac_build_form")||"{}");if(f.email)$("customerEmail").value=f.email}catch(e){}
+  $("quote").hidden=false;$("box").hidden=false
+ }catch(e){$("state").textContent=e.message}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pay]");if(!b)return;method=b.dataset.pay;document.querySelectorAll("[data-pay]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});$("cryptoWrap").hidden=method!=="crypto"});
+$("orderForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("createBtn"),m=$("customerEmail"),err=$("orderErr");m.removeAttribute("aria-invalid");err.textContent="";if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())){err.textContent="Enter the email you used in your request.";m.setAttribute("aria-invalid","true");m.focus();return}
+ b.disabled=true;b.textContent="One moment";try{const d=await call("/api/custom-checkout/order",{token,email:m.value.trim(),payment_method:method,crypto_currency:method==="crypto"?$("cryptoOption").value:null}),p=d.payment||{},pp=p.type==="paypal";order=d.order.order_number;$("payLines").replaceChildren();
+  line("Amount",usd(d.order.amount)+(pp?"":" in "+(p.currency||"crypto")));if(pp){line("Send to this PayPal",p.recipient,true);line("Write this in the note",p.note||order,true)}else{line("Coin and network",[p.currency,p.network].filter(Boolean).join(" on "));line("Send to this address",p.address,true)}line("Your order number",order,true);
+  $("payNote").textContent=pp?"Keep your order number, you need it to track the order.":"Use exactly this network. Coins sent on another network are lost.";$("proofHint").textContent=pp?"PayPal transaction ID":"transaction hash";$("untilBox").hidden=true;$("state").textContent="You accepted this price.";$("orderForm").hidden=true;$("result").hidden=false;$("result").focus({preventScroll:true});$("box").scrollIntoView({block:"nearest"})
+ }catch(x){err.textContent=x.message}finally{b.disabled=false;b.textContent="Show payment details"}});
+$("proofForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("proofBtn"),i=$("paymentProof"),err=$("proofErr");err.textContent="";i.removeAttribute("aria-invalid");if(i.value.trim().length<3){err.textContent="Paste the transaction ID so we can find your payment.";i.setAttribute("aria-invalid","true");i.focus();return}
+ b.disabled=true;b.textContent="Sending";try{const d=await call("/api/orders/payment-proof",{order_number:order,payment_reference:i.value.trim()});$("proofForm").hidden=true;$("proofOk").hidden=false;$("proofOk").textContent=(d.message||"We got it.")+" We check the payment and then deliver your account."}catch(x){err.textContent=x.message}finally{b.disabled=false;b.textContent="I have paid"}});
+open()})();
 </script>
-</body></html>
+</body>
+</html>

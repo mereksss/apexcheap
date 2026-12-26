@@ -1,0 +1,268 @@
+/* Custom build: what can be picked, how picks depend on each other, what it costs, and sending the request. */
+(()=>{
+"use strict";
+const API="https://apexcheap-backend-production.up.railway.app",HOME="https://mereksss.github.io/apexcheap/",CAT=window.AC_CAT,ALL=CAT.items,BY=new Map(),NAMES=CAT.names,LIMIT=1800,KEY="ac_build_v2";
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=()=>innerWidth<=1020;
+ALL.forEach((x,i)=>{x.i=i;BY.set(x.id,x)});
+const ROMAN=["I","II","III","IV","V"],FIN=["Cobalt","Electrum","Gladius","Molten","Rhodium","Nitride"],PART=["Base","Theme","Power source","Activation emote","Death box"],KATAR="artifact-katar";
+const kid=(f,l)=>ALL.find(x=>x.fin===f&&x.lv===l).id,cap=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
+const LEGENDS=[...new Set(ALL.map(x=>x.l).filter(Boolean))].sort();
+const FAMS=new Map();ALL.forEach(x=>{if((x.g==="uni"||x.g==="gun")&&!x.base)FAMS.set(x.id,ALL.filter(y=>y.base===x.id))});
+const TABS=[["heirloom","Heirlooms"],["uni","Universal"],["katar","Katar"],["prestige","Prestige"],["gun","Mythic guns"],["rank","Ranks"],["react","Reactive"],["pass","Battle passes"],["badge","Badges"],["prime","Prime skins"]];
+const SAY={heirloom:"A Legend's own melee weapon.",uni:"Melee weapons that every Legend can use. A recolour needs the original, so we add it for you.",katar:"Each finish unlocks from left to right, as in the game. Tap how far you want it. Nitride is free once the other five finishes have that part.",prestige:"Shown at the third and last level.",gun:"A recolour needs the original, so we add it for you.",rank:"One rank for each season.",react:"Skins that change as you get kills.",pass:"A finished pass brings its reactive skins and its level 110 badge, so you don't pay for those twice.",badge:"Hard to get badges. With numbered badges you own the highest one you reached.",prime:"Skins from old Prime Gaming drops."};
+const src=a=>({a:"./assets/art/",b:"./assets/build/",g:"./assets/build/",s:"./studio-art/"})[a[0]]+a.slice(2);
+const pic=(x,lazy=1)=>x.a[0]==="g"?`<i class="ic" style="--m:url('${new URL(src(x.a),location.href).href}')"></i>`:`<img src="${esc(src(x.a))}" alt="" ${lazy?'loading="lazy"':""} decoding="async" draggable="false">`;
+/* full name of an item when it stands alone */
+function name(x){
+ if(x.g==="rank")return`S${x.s} ${x.n}`;if(x.g==="arena")return`S${x.s} Arenas ${x.n}`;if(x.g==="pass")return`S${x.s} ${x.sp?"split "+x.sp:"full"} pass`;
+ if(x.fin)return`${x.fin} ${x.n.toLowerCase()}`;return x.n}
+function sub(x){
+ if(x.g==="rank"||x.g==="arena"||x.g==="pass")return NAMES[x.s];if(x.id==="heirloom-shards-150")return"Choose a mythic yourself";if(x.id===KATAR)return"Any Legend";if(x.fin)return"Katar";
+ if(x.base)return`Recolour of ${BY.get(x.base).n}`;if(x.g==="uni")return"Any Legend";if(x.l)return cap(x.l);if(x.g==="react")return`S${x.s} ${x.w}`;if(x.w)return x.w;return""}
+
+/* ---------- what is picked ---------- */
+let picked=new Set(),before=null,last=null,tab="heirloom",mine=null;
+const katarLv=f=>{if(!picked.has(KATAR))return 0;if(f==="Nitride")return Math.min(...FIN.slice(0,5).map(katarLv));let l=f==="Cobalt"?1:0;while(l<5&&picked.has(kid(f,l+1)))l++;return l};
+const has=x=>x.fin?katarLv(x.fin)>=x.lv:picked.has(x.id);
+const offered=x=>!(prices.ready&&live(x)&&live(x).available===false);
+/* puts any list of ids into a state that can exist in the game */
+function settle(ids){
+ const out=new Set(),lv={};
+ for(let id of ids){
+  if(CAT.alias[id])id=CAT.alias[id];if(String(id).startsWith("set:")){lv[id.slice(4)]=5;continue}
+  const x=BY.get(id);if(!x||!offered(x))continue;
+  if(x.fin){lv[x.fin]=Math.max(lv[x.fin]||0,x.lv);continue}
+  if(x.g==="rank"||x.g==="arena"||x.fam)for(const o of[...out]){const y=BY.get(o);if(x.fam?y.fam===x.fam:y.g===x.g&&y.s===x.s)out.delete(o)}
+  if(x.base&&!out.has(x.base))out.add(x.base);out.add(id);
+ }
+ if(lv.Nitride)for(const f of FIN.slice(0,5))lv[f]=Math.max(lv[f]||0,lv.Nitride);
+ for(const f of FIN.slice(0,5))if(lv[f]){out.add(KATAR);for(let l=1;l<=lv[f];l++)out.add(kid(f,l))}
+ return out}
+function change(fn,note){before=new Set(picked);fn();save();draw();if(note)toast(note)}
+function toggle(id,from){
+ const x=BY.get(id);if(!x)return;if(!offered(x)&&!picked.has(id)){toast(`${name(x)} is not available right now.`,false);return}
+ if(x.fin)return katar(x,from);
+ if(picked.has(id)){const kids=ALL.filter(y=>y.base===id&&picked.has(y.id)&&!(y.fin==="Cobalt"&&y.lv===1));
+  change(()=>{picked.delete(id);ALL.forEach(y=>{if(y.base===id)picked.delete(y.id)});if(last===id)last=null},kids.length?`Removed ${x.n} and ${kids.length===1?name(kids[0]):kids.length+" items that need it"}.`:small()?`Removed ${name(x)}.`:"");return}
+ const addsBase=x.base&&!picked.has(x.base);
+ let note="";if(addsBase)note=`Added ${BY.get(x.base).n} too, because ${x.n} is a recolour of it.`;
+ if(x.fam){const o=[...picked].map(i=>BY.get(i)).find(y=>y.fam===x.fam);if(o)note=`Changed ${o.n} to ${x.n}.`}
+ if(x.g==="pass"){const free=ALL.filter(y=>y.bp===x.s&&picked.has(y.id)).length;if(free)note=`${free===1?"One item":free+" items"} in your build came with this pass, so you no longer pay for ${free===1?"it":"them"}.`}
+ change(()=>{picked=settle([...picked,id]);last=id},note);fly(x,from)}
+function katar(x,from){const now=katarLv(x.fin);
+ if(x.fin==="Nitride"){if(now>=x.lv){toast("Nitride comes from the other five finishes. Take one of those off to remove it.",false);return}
+  change(()=>{const add=[];FIN.slice(0,5).forEach(f=>{for(let l=1;l<=x.lv;l++)add.push(kid(f,l))});picked=settle([...picked,...add]);last=x.id},`Added all five finishes up to ${x.n.toLowerCase()}. Nitride comes free with them.`);fly(x,from);return}
+ if(now>=x.lv){if(x.fin==="Cobalt"&&x.lv===1){toggle(KATAR);return}change(()=>{for(let l=x.lv;l<=5;l++)picked.delete(kid(x.fin,l))});return}
+ const first=!picked.has(KATAR);change(()=>{picked=settle([...picked,x.id]);last=x.id},first&&x.fin!=="Cobalt"?"Added the Cobalt Katar too. Every finish is built on it.":"");fly(x,from)}
+
+/* ---------- prices ---------- */
+const prices={ready:false,failed:false,base:50,map:new Map()};
+function live(x){for(const id of[x.id,...(x.al||[])])if(prices.map.has(id))return prices.map.get(id);return null}
+/* {v: dollars or null, k: "live" | "guide" | "ask" | "free", why} */
+function raw(x){const y=live(x);let v=y&&Number(y.price)>0?Number(y.price):null,k="live";if(v===null){if(CAT.guide&&x.p>0){v=x.p;k="guide"}else return{v:null,k:"ask"}}if(x.g==="heirloom")v=Math.max(70,v);return{v,k}}
+const passIn=s=>picked.has(`battlepass-s${s}`);
+function cost(x){
+ if(x.fin==="Nitride")return{v:0,k:"free",why:"Comes with the other five"};if(x.fin==="Cobalt"&&x.lv===1)return{v:0,k:"free",why:"Comes with the Katar"};
+ if(x.bp&&passIn(x.bp)&&(picked.has(x.id)||1))return{v:0,k:"free",why:`Comes with the S${x.bp} pass`};
+ return raw(x)}
+/* a finish is never dearer than its full set */
+function finish(f,l){let v=0,ask=0,guide=0;for(let i=f==="Cobalt"?2:1;i<=l;i++){const c=raw(BY.get(kid(f,i)));if(c.v===null)ask++;else{v+=c.v;if(c.k==="guide")guide++}}
+ const s=prices.map.get("katar-"+f.toLowerCase()),set=s&&Number(s.price)>0?Number(s.price):CAT.guide?CAT.sets[f]:0;if(set&&(ask||v>set)&&f!=="Cobalt"&&l>0){v=Math.min(v&&!ask?v:set,set);ask=0}return{v,ask,guide}}
+/* the build as priced lines */
+function lines(){const out=[];
+ for(const x of ALL){if(x.fin||!picked.has(x.id))continue;const c=cost(x);out.push({x,g:x.g==="arena"?"rank":x.g,n:name(x),s:sub(x),...c});
+  if(x.id===KATAR)for(const f of FIN){const l=katarLv(f);if(l<(f==="Cobalt"?2:1))continue;const p=f==="Nitride"?{v:0,ask:0,guide:0}:finish(f,l),y=BY.get(kid(f,l));out.push({x:y,g:"katar",n:l===5?`${f} full set`:`${f}, up to ${PART[l-1].toLowerCase()}`,s:"Katar finish",v:p.ask?null:p.v,k:f==="Nitride"?"free":p.ask?"ask":p.guide?"guide":"live",why:"Comes with the other five",fin:f})}}
+ return out}
+function sum(L=lines()){let t=prices.base,ask=0,soft=!prices.ready;for(const l of L){if(l.v===null)ask++;else t+=l.v;if(l.k==="guide")soft=true}return{t,ask,soft:soft||ask>0,n:L.length}}
+const tag=c=>c.k==="free"?"Included":c.v===null?"On request":usd(c.v);
+async function getPrices(n=0){
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);let r;try{r=await fetch(API+"/api/builder/pricing",{cache:"no-store",signal:c.signal})}finally{clearTimeout(t)}
+  if(!r.ok)throw 0;const d=await r.json();if(!Array.isArray(d.items)||!(Number(d.base_price)>=0))throw 0;
+  prices.map=new Map(d.items.filter(i=>i&&i.id&&Number(i.price)>=0).map(i=>[i.id,i]));prices.base=Number(d.base_price);prices.ready=true;prices.failed=false;
+  const had=picked.size;picked=settle([...picked]);if(picked.size<had){save();toast("Some items in your build are no longer available, so we took them out.",false)}draw(true)
+ }catch(e){prices.failed=true;if(n<4)setTimeout(()=>getPrices(n+1),[1500,4000,9000,20000][n]);draw()}}
+
+/* ---------- saving and sharing ---------- */
+const nums=()=>[...picked].map(i=>BY.get(i)).filter(x=>x&&!(x.base&&x.fin==="Nitride")).map(x=>x.i).sort((a,b)=>a-b);
+function code(set=nums()){if(!set.length)return"";if(set.length<42)return"a"+set.map(i=>i.toString(36).padStart(2,"0")).join("");
+ const b=new Uint8Array(Math.ceil((set[set.length-1]+1)/8));set.forEach(i=>b[i>>3]|=1<<(i&7));return"b"+btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decode(c){try{if(c[0]==="a")return(c.slice(1).match(/../g)||[]).map(p=>ALL[parseInt(p,36)]).filter(Boolean).map(x=>x.id);
+ if(c[0]==="b"){const s=atob(c.slice(1).replace(/-/g,"+").replace(/_/g,"/")),o=[];for(let i=0;i<s.length*8&&i<ALL.length;i++)if(s.charCodeAt(i>>3)>>(i&7)&1)o.push(ALL[i].id);return o}}catch(e){}return[]}
+const link=()=>HOME+"custom-build.html"+(picked.size?"?b="+code():"");
+function save(){if(mine)return;try{localStorage.setItem(KEY,JSON.stringify([...picked]))}catch(e){}}
+function restore(){const q=new URLSearchParams(location.search);let ids=null;
+ try{ids=JSON.parse(localStorage.getItem(KEY)||"null");if(!ids){const o=JSON.parse(localStorage.getItem("ac_studio_v85_draft")||"null");ids=o&&o.items}}catch(e){}
+ ids=Array.isArray(ids)?ids:[];const shared=q.get("b")?decode(q.get("b")):[];
+ if(shared.length){picked=settle(shared);const own=settle(ids);if(own.size&&[...own].sort().join()!==[...picked].sort().join())mine=own;else save()}
+ else{picked=settle(ids);const add=(q.get("add")||"").split(",").filter(Boolean);if(add.length){picked=settle([...picked,...add]);save()}}
+ if(q.get("b")||q.get("add"))history.replaceState(null,"",location.pathname);
+ const L=[...picked];last=L.reverse().find(i=>["heirloom","prestige","uni"].includes(BY.get(i).g))||L[0]||null;
+ if(mine){$("shared").hidden=false;$("shared").innerHTML=`<span>This is a build someone shared.</span><button type="button" data-keep="1">Use this one</button><button type="button" data-back="1">Back to mine</button>`}}
+
+/* ---------- the shelf ---------- */
+const leg=x=>x.g==="prestige"?" pres":x.g==="prime"&&x.l?" leg":["rank","arena","badge","pass"].includes(x.g)?" coin":"";
+function card(x){const on=has(x),off=!offered(x),c=cost(x);return`<button type="button" class="it${on?" on":""}${off?" off":""}" data-id="${x.id}" aria-pressed="${on}"><span class="it-art${leg(x)}">${pic(x)}</span><span class="it-body"><b>${esc(x.g==="rank"||x.g==="arena"||x.g==="pass"?name(x):x.fin?`${x.fin} Katar ${x.n.toLowerCase()}`:x.n)}</b><span>${esc(sub(x))}</span><i>${off?"Not available":tag(c)}</i></span></button>`}
+const chip=(x,t,img)=>`<button type="button" class="chip${has(x)?" on":""}" data-id="${x.id}" aria-pressed="${has(x)}">${img||""}${esc(t)}</button>`;
+function family(x){const v=FAMS.get(x.id)||[],on=has(x);if(!v.length)return`<div class="fam-box">${card(x)}</div>`;const p=cost(v[0]);
+ return`<div class="fam-box">${card(x)}<div class="dyes"><p>Recolours${p.v?`, ${usd(p.v)} each`:", price on request"}</p>${v.map(y=>chip(y,y.n)).join("")}</div></div>`}
+const h=(t,s)=>`<h2>${t}</h2>${s?`<p class="say">${s}</p>`:""}`;
+const seasonOpt=(a,b,v)=>{let o="";for(let s=a;s<=b;s++)o+=`<option value="${s}"${s===v?" selected":""}>S${s}</option>`;return o};
+let want={rank:["master",4,13],pass:["",13,21]};
+function range(kind,lo,hi){const w=want[kind];return`<div class="range" data-range="${kind}">${kind==="rank"?`<select aria-label="Rank" data-r="0"><option value="predator"${w[0]==="predator"?" selected":""}>Predator</option><option value="master"${w[0]==="master"?" selected":""}>Master</option><option value="diamond"${w[0]==="diamond"?" selected":""}>Diamond</option></select>`:""}<label>from <select data-r="1">${seasonOpt(lo,hi,w[1])}</select></label><label>to <select data-r="2">${seasonOpt(lo,hi,w[2])}</select></label><button class="go quiet" type="button" data-fill="${kind}">Add these seasons</button></div>`}
+function ranks(g,lo,hi){let o='<div class="seasons">';for(let s=hi;s>=lo;s--){const T=ALL.filter(x=>x.g===g&&x.s===s),on=T.find(has);
+  o+=`<div class="sea${on?" on":""}"><p><b>S${s}</b>${on?`${on.n}, ${tag(cost(on)).toLowerCase()}`:NAMES[s]}</p>${["predator","master","diamond"].map(t=>{const x=T.find(y=>y.t===t);return x?`<button type="button" class="${has(x)?"on":""}" data-id="${x.id}" aria-pressed="${has(x)}" aria-label="Season ${s} ${x.n}" title="${x.n}">${pic(x)}</button>`:"<span></span>"}).join("")}</div>`}return o+"</div>"}
+function passes(){let o='<div class="seasons pp">';for(let s=31;s>=1;s--){const P=ALL.filter(x=>x.g==="pass"&&x.s===s),on=P.some(has),c=cost(P[0]);
+  o+=`<div class="sea p2${on?" on":""}">${pic(P[0])}<p><b>S${s}</b>${NAMES[s]}<i>${tag(c)}${P[1]&&c.v?" each":""}</i></p><div class="btns">${P.map(x=>chip(x,x.sp?`Split ${x.sp}`:has(x)?"Added":"Add")).join("")}</div></div>`}return o+"</div>"}
+function badges(){const B=ALL.filter(x=>x.g==="badge"),fam=[...new Set(B.map(x=>x.fam).filter(Boolean))],lv=B.filter(x=>x.bp);
+ return h("Badges",SAY.badge)+`<div class="grid fam">${fam.map(f=>{const T=B.filter(x=>x.fam===f),on=T.find(has)||T[T.length-1];return`<div class="fam-box">${card(on)}<div class="dyes"><p>Which one</p>${T.map(x=>chip(x,x.t)).join("")}</div></div>`}).join("")}</div><div class="grid">${B.filter(x=>!x.fam&&!x.bp).map(card).join("")}</div>`+h("Level 110 badges","Each one comes free with the finished pass of its season.")+`<div class="grid">${lv.map(card).join("")}</div>`}
+function katars(){const K=BY.get(KATAR);
+ return h("Katar",SAY.katar)+`<div class="katar"><span class="k-c"></span>${PART.map(p=>`<span class="k-h">${p}</span>`).join("")}${FIN.map(f=>{const l=katarLv(f),p=f==="Nitride"?null:finish(f,l);
+  const note=f==="Nitride"?(l?"Free with the other five":"Not started"):f==="Cobalt"?(l?`${tag(raw(K))}${l>1?p.ask?" + on request":" + "+usd(p.v):""}`:`From ${tag(raw(K)).toLowerCase()}`):l?p.ask?"On request":usd(p.v):"Not added";
+  return`<p class="k-n">${f}<small>${note}</small></p>${PART.map((q,i)=>{const x=BY.get(kid(f,i+1));return`<button type="button" class="k-p${l>i?" on":""}" data-id="${x.id}" aria-pressed="${l>i}" aria-label="${f} ${q}">${pic(x)}</button>`}).join("")}`}).join("")}</div>`}
+const VIEW={
+ heirloom:()=>h("Heirlooms",SAY.heirloom)+`<div class="grid wide">${ALL.filter(x=>x.g==="heirloom").sort((a,b)=>(a.id==="heirloom-shards-150")-(b.id==="heirloom-shards-150")).map(card).join("")}</div>`,
+ uni:()=>h("Universal melee",SAY.uni)+`<div class="grid fam">${ALL.filter(x=>x.g==="uni"&&!x.base).map(family).join("")}</div>`,
+ katar:katars,prestige:()=>h("Prestige skins",SAY.prestige)+`<div class="grid wide">${ALL.filter(x=>x.g==="prestige").map(card).join("")}</div>`,
+ gun:()=>h("Mythic guns",SAY.gun)+`<div class="grid fam">${ALL.filter(x=>x.g==="gun"&&!x.base).map(family).join("")}</div>`,
+ rank:()=>h("Ranked seasons",SAY.rank)+range("rank",2,31)+ranks("rank",2,31)+`<p class="say">Season 31 is still running. Its rank rewards arrive when it ends.</p>`+h("Ranked Arenas","Arenas had its own ranks from season 10 to 15.")+ranks("arena",10,15),
+ react:()=>h("Reactive skins",SAY.react)+`<div class="grid">${ALL.filter(x=>x.g==="react").sort((a,b)=>b.s-a.s).map(card).join("")}</div>`,
+ pass:()=>h("Battle passes",SAY.pass)+range("pass",1,31)+passes(),badge:badges,
+ prime:()=>h("Prime Gaming skins",SAY.prime)+`<div class="grid">${ALL.filter(x=>x.g==="prime").map(card).join("")}</div>`};
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();
+ALL.forEach(x=>x.q=norm([x.n,name(x),x.l||"",x.w||"",x.s?`s${x.s} season ${x.s} ${NAMES[x.s]}`:"",x.fin?`katar ${x.fin} artifact`:"",x.base?BY.get(x.base).n:"",{heirloom:"heirloom mythic",uni:"universal heirloom mythic melee",katar:"universal heirloom mythic",prestige:"prestige mythic skin",gun:"mythic weapon gun",rank:"ranked badge "+(x.t==="predator"?"pred":""),arena:"arenas ranked badge",react:"reactive skin",pass:"battle pass",badge:"badge",prime:"prime gaming twitch skin"}[x.g],({"raptor-claw":"karambit","universal-raptor":"karambit"})[x.id]||""].join(" ")));
+function results(q,l){const w=norm(q).split(" ").filter(Boolean),R=ALL.filter(x=>(!l||x.l===l)&&w.every(t=>/^s?\d+$/.test(t)?(" "+x.q+" ").includes(" "+t+" "):x.q.includes(t)));
+ if(!R.length)return`<p class="none">Nothing here is called "${esc(q||cap(l))}". Send it as a note with your request and we will look for it.</p>`;
+ let o="";for(const[g,t]of TABS){const X=R.filter(x=>x.g===g||g==="rank"&&x.g==="arena").slice(0,80);if(X.length)o+=h(t)+`<div class="grid">${X.map(card).join("")}</div>`}return o}
+/* changes only what is different, so pictures stay put and colours can fade */
+function morph(a,b){for(const n of b.getAttributeNames())if(a.getAttribute(n)!==b.getAttribute(n))a.setAttribute(n,b.getAttribute(n));for(const n of a.getAttributeNames())if(!b.hasAttribute(n))a.removeAttribute(n);
+ const A=[...a.childNodes],B=[...b.childNodes];B.forEach((y,i)=>{const x=A[i];if(!x)a.appendChild(y);else if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName)a.replaceChild(y,x);else if(x.nodeType===3){if(x.data!==y.data)x.data=y.data}else morph(x,y)});A.slice(B.length).forEach(x=>x.remove())}
+let shelfKey="";
+function shelf(){const q=$("search").value.trim(),l=$("legend").value,k=tab+"|"+q+"|"+l,html=q||l?results(q,l):VIEW[tab](),el=$("shelf");if(k!==shelfKey){el.innerHTML=html;shelfKey=k;return}const t=el.cloneNode(false);t.innerHTML=html;morph(el,t)}
+function tabs(){const n={};picked.forEach(i=>{const x=BY.get(i);if(!(x.fin==="Cobalt"&&x.lv===1)){const g=x.g==="arena"?"rank":x.g;n[g]=(n[g]||0)+1}});const s=!$("search").value.trim()&&!$("legend").value;
+ const t=$("tabs").cloneNode(false);t.innerHTML=TABS.map(([g,t])=>`<button type="button" role="tab" aria-selected="${s&&g===tab}" data-tab="${g}">${t}${n[g]?`<em>${n[g]}</em>`:""}</button>`).join("");morph($("tabs"),t)}
+
+/* ---------- the bench ---------- */
+const MYTH=["heirloom","uni","katar","prestige","gun"];
+function headline(L){
+ const m=L.filter(l=>MYTH.includes(l.g)&&!l.fin&&!l.x.base).map(l=>l.x),R=L.filter(l=>l.g==="rank"&&l.x.g==="rank").map(l=>l.x),best=["predator","master","diamond"].find(t=>R.some(x=>x.t===t));
+ const top=best?R.filter(x=>x.t===best).sort((a,b)=>b.s-a.s):[],legs=[...new Set(m.filter(x=>x.l).map(x=>cap(x.l)))],free=m.filter(x=>!x.l);
+ let a="";if(m.length>4)a=`${m.length} mythics`;else if(m.length===1)a=m[0].l?`${legs[0]} ${m[0].n}`:m[0].n;else if(m.length)a=legs.length+free.length<=2?[...legs,...free.map(x=>x.n)].join(" + "):`${m.length} mythics`;
+ const p=L.filter(l=>l.g==="pass").length,r=L.filter(l=>l.g==="react").length;if(!a)a=r?`${r} reactive skin${r>1?"s":""}`:p?`${p} battle pass${p>1?"es":""}`:top.length?"Ranked account":L[0]?L[0].n:"";
+ return{a,b:top.length?`${top.length>1?top.length+" season":"S"+top[0].s} ${top[0].n}`:"",t:best}}
+let legNow="";
+function scene(L){
+ const S=$("scene"),empty=!L.length,H=headline(L);S.dataset.empty=empty?1:"";S.dataset.rank=H.t||"";S.dataset.gold=L.some(l=>MYTH.includes(l.g))?1:"";
+ $("title").innerHTML=empty?"Build your account":`${esc(H.a)}${H.b?`<b class="${H.t[0]==="p"?"":H.t[0]}">${esc(H.b)}</b>`:""}`;$("lead").hidden=!empty;
+ const lx=last&&picked.has(last)?BY.get(last):null,own=lx&&lx.l?lx:L.map(l=>l.x).filter(x=>x.l&&(x.g==="heirloom"||x.g==="prestige")).pop(),pres=own&&picked.has(own.l+"-prestige")?BY.get(own.l+"-prestige"):null;
+ const want=pres?src(pres.a):`./assets/legends/${own?own.l:"wraith"}.webp`;
+ if(want!==legNow){legNow=want;const box=$("sceneLeg"),im=new Image;im.alt="";im.className=pres?"pres":"";im.onload=()=>{if(legNow!==want)return;box.appendChild(im);im.getBoundingClientRect();[...box.children].forEach(o=>{if(o!==im){o.classList.remove("on");setTimeout(()=>o.remove(),420)}});im.classList.add("on")};im.src=want}
+ /* the newest picks fan out in front of the Legend */
+ const fins=L.some(l=>l.fin),show=L.filter(l=>!["rank","badge","pass"].includes(l.g)&&!(pres&&l.x.id===pres.id)&&!(fins&&l.x.id===KATAR)).map(l=>l.x).filter((x,i,A)=>x.fin||A.findIndex(y=>y.a===x.a)===i);if(lx){const i=show.findIndex(x=>x.id===lx.id||x.a===lx.a||x.fin&&x.fin===lx.fin);if(i>-1)show.unshift(show.splice(i,1)[0])}
+ const fan=show.slice(0,small()?3:5),box=$("sceneItems"),W=S.clientWidth,Hh=S.clientHeight,k=Math.min(W,Hh*.95),pos=[[.5,.5,.47,0],[.15,.2,.25,-8],[.85,.2,.25,8],[.14,.47,.23,6],[.86,.47,.23,-6]],have=new Map([...box.children].map(n=>[n.dataset.k,n]));
+ fan.forEach((x,i)=>{const P=pos[i],w=k*P[2],key=x.fin||x.id;let n=have.get(key);have.delete(key);const nu=!n;if(nu){n=document.createElement("div");n.dataset.k=key}if(nu||n.dataset.a!==x.a){n.dataset.a=x.a;n.innerHTML=pic(x,0)}
+  const shift=fan.length===1?.5:P[0],yy=P[1]-(small()&&!i?.07:0),put=s=>{n.style.setProperty("--w",w*s+"px");n.style.setProperty("--x",W*shift-w*s/2+"px");n.style.setProperty("--y",Hh*yy-w*s/2+"px");n.style.setProperty("--r",P[3]+"deg")};
+  if(nu){n.className="gone";put(.6);box.appendChild(n);n.getBoundingClientRect()}n.className=i?"":"front";n.style.zIndex=9-i;put(1)});
+ have.forEach(n=>{n.className="gone";setTimeout(()=>n.className==="gone"&&n.remove(),320)});
+ const R=L.filter(l=>l.g==="rank").map(l=>l.x).sort((a,b)=>["predator","master","diamond"].indexOf(a.t)-["predator","master","diamond"].indexOf(b.t)||b.s-a.s);
+ $("benchRanks").innerHTML=R.slice(0,4).map(x=>`<li>${pic(x,0)}S${x.s}${x.g==="arena"?" Arenas":""}</li>`).join("")+(R.length>4?`<li>+${R.length-4}</li>`:"")}
+function till(L){
+ const s=sum(L),n=g=>L.filter(l=>g.includes(l.g)&&!l.fin).length,T=[["Mythics",L.filter(l=>MYTH.includes(l.g)&&!l.fin&&!l.x.base).length],["Ranked seasons",n(["rank"])],["Reactive skins",n(["react"])],["Battle passes",n(["pass"])],["Badges",n(["badge"])],["Prime skins",n(["prime"])]].filter(t=>t[1]);
+ $("tally").innerHTML=T.map(([t,v])=>`<div><dt>${v===1?t.replace(/(ss)es$|s$/,"$1"):t}</dt><dd>${v}</dd></div>`).join("");
+ const p=`${s.soft?"<small>about</small>":""}${usd(s.t)}`;$("price").innerHTML=L.length?p:"";$("dockPrice").innerHTML=L.length?p:"Your build";
+ $("priceNote").textContent=!L.length?"":[s.ask?`plus ${s.ask} item${s.ask>1?"s":""} we price for you.`:"",prices.failed&&!prices.ready?"Live prices didn't load, so this is a rough figure.":"You see the final price before you pay."].filter(Boolean).join(" ");
+ $("dockCount").textContent=L.length?`${L.length} item${L.length>1?"s":""}${s.ask?`, ${s.ask} priced by us`:""}`:"Nothing added yet";
+ for(const b of["openSend","dockSend"])$(b).disabled=!L.length;$("openList").textContent=L.length?`Your list (${L.length})`:"Your list";$("openList").disabled=!L.length}
+/* accounts we already have that cover most of the build */
+let accounts=[];
+const words=a=>norm([a.title,a.details,APEX.shown(a),APEX.named(a).join("\n")].join("\n"));
+function owns(a,x,t,seas){
+ if(x.g==="rank"){const s=seas[x.s];return!!s&&(s.kind===x.t||s.kind==="predator"&&x.t!=="predator"||s.kind==="master"&&x.t==="diamond")}
+ if(x.g==="pass"){return[...String(a.details||"").matchAll(/pass(?:es)?\D{0,12}S(\d{1,2})\s*[–-]\s*S?(\d{1,2})/gi)].some(m=>x.s>=+m[1]&&x.s<=+m[2])}
+ if(x.id===KATAR)return/katar/.test(t);if(x.id==="heirloom-shards-150")return/150 (heirloom )?shards/.test(t);if(x.id==="universal-raptor")return/raptors claw/.test(t);
+ if(x.g==="arena"||x.fin)return false;const w=norm(x.n);if(w.length<5)return false;if(t.includes(w))return true;
+ return x.g==="heirloom"&&!["wraith-hope-dawn","bloodhound-winter","pathfinder-belva","octane-prototype","bangalore-emerald-edge","revenant-death-grip","crypto-durumi"].includes(x.id)&&new RegExp(`\\b(${x.l.replace("-"," ")}|${x.l.slice(0,4)})\\b[^.]{0,40}heirloom|heirloom sets? [^.]{0,60}\\b${x.l.replace("-"," ")}\\b`).test(t)&&!APEX.shown(a)}
+function stock(L){const box=$("stock"),want=L.filter(l=>l.k!=="free"&&!["badge","prime"].includes(l.g)).map(l=>l.x);if(!want.length||!accounts.length){box.hidden=true;return}
+ const S=accounts.map(a=>{const t=words(a),se=APEX.seasons(a),hit=want.filter(x=>owns(a,x,t,se));return{a,hit}}).filter(s=>s.hit.length&&s.hit.length>=Math.ceil(want.length*.5)).sort((p,q)=>q.hit.length-p.hit.length||Number(p.a.price)-Number(q.a.price)).slice(0,2);
+ box.hidden=!S.length;if(S.length)box.innerHTML=`<h2>Ready to buy now</h2>`+S.map(({a,hit})=>{const c=(String(a.title).match(/#(\d{2,6})/)||[])[1];return`<a href="./index.html${c?"#"+c:"#accounts"}"><b>${c?"#"+c:esc(a.title)} ${hit.length===want.length?"has everything you picked":`has ${hit.length} of your ${want.length} picks`}</b><i>${usd(Number(a.price))}</i><span>${esc(hit.slice(0,4).map(name).join(", "))}${hit.length>4?" and more":""}</span></a>`}).join("")}
+async function getStock(){try{const r=await fetch(API+"/api/accounts",{cache:"no-store"});if(!r.ok)return;const d=await r.json();accounts=(Array.isArray(d)?d:d.accounts||[]).filter(a=>a&&!/sold|hidden/i.test(a.status||""));stock(lines())}catch(e){}}
+
+function draw(keep){const L=lines(),y=scrollY,act=document.activeElement,id=act&&act.dataset&&act.dataset.id;tabs();shelf();scene(L);till(L);stock(L);if(id){const n=[...document.querySelectorAll(`#shelf [data-id="${CSS.escape(id)}"]`)][0];if(n)n.focus({preventScroll:true})}if(scrollY!==y)scrollTo(0,y);if($("sheet").open&&mode==="list")list()}
+
+/* the picked item travels to the build */
+function fly(x,from){if(calm||!from||!from.isConnected&&!from.box)return;const b=from.box,t=(small()?$("dock"):$("scene")).getBoundingClientRect();if(!b||!b.width)return;const n=document.createElement("div");n.className="fly";n.innerHTML=pic(x,0);const w=Math.min(b.width,150);n.style.cssText=`width:${w}px;height:${w}px`;document.body.appendChild(n);
+ const a=[b.left+b.width/2-w/2,b.top+b.height/2-w/2],z=small()?[60,t.top-20]:[t.left+t.width/2-w/2,t.top+t.height*.4-w/2];n.animate([{transform:`translate(${a[0]}px,${a[1]}px)`,opacity:1},{transform:`translate(${(a[0]+z[0])/2}px,${Math.min(a[1],z[1])-40}px)`,opacity:.95,offset:.55},{transform:`translate(${z[0]}px,${z[1]}px) scale(${small()?.35:1})`,opacity:0}],{duration:460,easing:"cubic-bezier(.3,.6,.3,1)"}).onfinish=()=>n.remove()}
+let tt=0;
+function toast(t,undo=true){const T=$("toast");T.firstElementChild.textContent=t;T.lastElementChild.hidden=!undo||!before;T.hidden=false;clearTimeout(tt);tt=setTimeout(()=>T.hidden=true,6500)}
+
+/* ---------- list and request ---------- */
+let mode="list";
+const form={name:"",email:"",discord:"",region:"",level:"",budget:"",notes:"",plats:[]};
+try{Object.assign(form,JSON.parse(sessionStorage.getItem("ac_build_form")||"{}"))}catch(e){}
+const GN={heirloom:"Heirlooms",uni:"Universal melee",katar:"Katar",prestige:"Prestige skins",gun:"Mythic guns",rank:"Ranked seasons",react:"Reactive skins",pass:"Battle passes",badge:"Badges",prime:"Prime skins"};
+const head=t=>`<div class="sheet-top"><h2 id="sheetTitle">${t}</h2><button class="x" type="button" data-close="1" aria-label="Close">Close</button></div>`;
+function list(){mode="list";const L=lines(),s=sum(L);if(!L.length){$("sheetIn").innerHTML=head("Your list")+`<p class="fine">Nothing added yet. Close this and tap an item to add it.</p>`;return}
+ $("sheetIn").innerHTML=head("Your list")+TABS.map(([g])=>{const G=L.filter(l=>l.g===g);return G.length?`<h3>${GN[g]}</h3>`+G.map(l=>`<div class="row">${pic(l.x)}<b>${esc(l.n)}<span>${esc(l.k==="free"&&l.why?l.why:l.s)}</span></b><i class="${l.k==="free"?"free":""}">${tag(l)}</i>${l.fin==="Nitride"?"<span></span>":`<button type="button" data-drop="${l.fin?"fin:"+l.fin:l.x.id}" aria-label="Remove ${esc(l.n)}"></button>`}</div>`).join(""):""}).join("")
+ +`<h3>Account</h3><div class="row base"><b>Base account</b><i>${usd(prices.base)}</i></div><div class="total"><span>${s.soft?"About":"Total"}</span><b>${usd(s.t)}</b></div><p class="fine">${s.ask?`${s.ask} item${s.ask>1?"s are":" is"} not in this figure yet. We price ${s.ask>1?"them":"it"} for you. `:""}You get the final price by email and pay only if you accept it.</p><div class="acts"><button class="go" type="button" data-send="1">Send request</button><button class="go quiet" type="button" data-copy="link">Copy link</button></div><button class="text" type="button" data-clear="1">Remove everything</button>`}
+const PL=["PC","PlayStation","Xbox","Switch"],AREA=["Europe","North America","South America","Asia","Oceania","Middle East","Africa"];
+function send(){mode="send";const L=lines(),s=sum(L);if(!L.length)return list();const o=(v,a)=>a.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
+ $("sheetIn").innerHTML=head("Send request")+`<p class="fine">${L.length} item${L.length>1?"s":""}, ${s.soft?"about ":""}${usd(s.t)}${s.ask?` plus ${s.ask} we price for you`:""}. We check what we can get and email you the final price. No payment now.</p>
+ <form class="f" id="form" novalidate>
+ <div class="two"><label>Your name<input name="name" maxlength="70" autocomplete="name" value="${esc(form.name)}"></label><label>Email<input name="email" type="email" maxlength="200" autocomplete="email" inputmode="email" value="${esc(form.email)}"></label></div>
+ <fieldset><legend>Where you play</legend><div class="plats">${PL.map(p=>`<button type="button" class="chip${form.plats.includes(p)?" on":""}" data-plat="${p}" aria-pressed="${form.plats.includes(p)}">${p}</button>`).join("")}</div></fieldset>
+ <div class="two"><label><span>Discord <small>optional</small></span><input name="discord" maxlength="100" value="${esc(form.discord)}"></label><label><span>Region <small>optional</small></span><select name="region"><option value="">Any</option>${o(form.region,AREA)}</select></label></div>
+ <div class="two"><label><span>Account level <small>optional</small></span><select name="level"><option value="">Any</option>${["100 or higher","500 or higher","1000 or higher","2000 or higher"].map(x=>`<option${x===form.level?" selected":""}>${x}</option>`).join("")}</select></label><label><span>Your budget in USD <small>optional</small></span><input name="budget" inputmode="numeric" maxlength="7" value="${esc(form.budget)}"></label></div>
+ <label><span>Anything else <small>optional</small></span><textarea name="notes" maxlength="300">${esc(form.notes)}</textarea></label>
+ <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+ <p class="err" id="err" role="alert"></p><div class="acts"><button class="go" id="sendGo" type="submit">Send request</button><button class="go quiet" type="button" data-list="1">Back to list</button></div></form>`}
+/* the request as text: grouped, always within what the server accepts, with a link that opens the full build */
+function squeeze(a){const o=[];for(let i=0;i<a.length;){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;o.push(j-i>1?`S${a[i]}-S${a[j]}`:a.slice(i,j+1).map(n=>"S"+n).join(" "));i=j+1}return o.join(" ")}
+function request(){const L=lines(),s=sum(L),url=link(),G=g=>L.filter(l=>l.g===g);
+ const head=[`CUSTOM BUILD: ${L.length} items, ${s.soft?"about ":""}${usd(s.t)}${s.ask?` + ${s.ask} to price`:""} (base ${usd(prices.base)})`,`Full build: ${url}`],tail=[form.level&&`Account level: ${form.level}`,form.notes&&`Notes: ${form.notes.replace(/\s+/g," ").trim()}`].filter(Boolean);
+ const R=G("rank"),P=G("pass"),rk=["rank","arena"].flatMap(g=>["predator","master","diamond"].map(t=>{const a=R.filter(l=>l.x.g===g&&l.x.t===t).map(l=>l.x.s).sort((a,b)=>a-b);return a.length?`${g==="arena"?"Arenas ":""}${cap(t)} ${squeeze(a)}`:""})).filter(Boolean).join(", ");
+ const full=P.filter(l=>!l.x.sp).map(l=>l.x.s),sp=P.filter(l=>l.x.sp).map(l=>`S${l.x.s}.${l.x.sp}`),ps=[squeeze(full),sp.join(" ")].filter(Boolean).join(" ");
+ const make=(price,cut)=>[...head,...["heirloom","uni","katar","prestige","gun","react","badge","prime"].map(g=>{const X=G(g);if(!X.length)return"";const n=X.slice(0,cut).map(l=>(g==="heirloom"&&l.x.l||g==="prestige"?cap(l.x.l)+" ":"")+l.n+(price&&l.k!=="free"?` ${l.v===null?"?":l.k==="guide"?"~"+usd(l.v):usd(l.v)}`:""));return`${GN[g].toUpperCase()}: ${n.join(", ")}${X.length>cut?` +${X.length-cut} more, see the link`:""}`}).filter(Boolean),rk&&`RANKED: ${rk}`,ps&&`PASSES: ${ps}`,...tail].filter(Boolean).join("\n");
+ let t=make(true,999);if(t.length>LIMIT)t=make(false,999);for(let c=40;t.length>LIMIT&&c>=0;c-=c>10?5:1)t=make(false,c);return t.slice(0,LIMIT)}
+function keep(){const f=$("form");if(!f)return;for(const k of["name","email","discord","region","level","budget","notes"])form[k]=f.elements[k].value.trim();try{sessionStorage.setItem("ac_build_form",JSON.stringify(form))}catch(e){}}
+let busy=false;
+async function submit(e){e.preventDefault();if(busy)return;keep();const f=$("form"),err=$("err"),bad=(el,t)=>{f.querySelectorAll("[aria-invalid]").forEach(n=>n.removeAttribute("aria-invalid"));err.textContent=t;if(el){el.setAttribute("aria-invalid","true");el.focus()}};
+ if(form.name.length<2)return bad(f.elements.name,"Enter your name.");if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email))return bad(f.elements.email,"Enter an email address we can reach you on.");
+ if(!form.plats.length)return bad(f.querySelector("[data-plat]"),"Choose at least one platform.");const money=form.budget.replace(/[$,\s]/g,"");if(money&&!/^\d+$/.test(money))return bad(f.elements.budget,"Write the budget as a number, like 300.");
+ bad(null,"");busy=true;const b=$("sendGo");b.disabled=true;b.textContent="Sending";
+ const L=lines(),R=L.filter(l=>l.x.g==="rank").map(l=>l.x),top=["predator","master","diamond"].map(t=>[t,R.filter(x=>x.t===t).length]).filter(x=>x[1]).map(([t,n])=>`${n} ${cap(t)}`).join(", ").slice(0,50);
+ const body={service:"account",name:form.name,email:form.email,discord:form.discord,platform:form.plats.join(", "),region:form.region,requirements:request(),website:f.elements.website.value};if(money)body.budget="$"+money;if(top)body.rank=top;const my=L.filter(l=>MYTH.includes(l.g)&&!l.fin&&!l.x.base).length;if(my)body.mythics=String(my);
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);let r;try{r=await fetch(API+"/api/custom-orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal})}finally{clearTimeout(t)}
+  let d={};try{d=await r.json()}catch(x){}if(!r.ok)throw Error(r.status<500&&typeof d.detail==="string"?d.detail:"");if(!d.reference)throw Error("");done(d.reference)}
+ catch(x){const E=$("err");if(E){E.innerHTML=(x.message&&x.name==="Error"?esc(x.message):"Your request didn't reach us.")+` You can <button class="text" type="button" data-copy="text">copy it</button> and send it on <a class="text" style="line-height:44px" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Discord</a> instead.`}}
+ finally{busy=false;const g=$("sendGo");if(g){g.disabled=false;g.textContent="Send request"}}}
+function done(ref){mode="done";$("sheetIn").innerHTML=head("Request sent")+`<p class="code">${esc(ref)}</p><p class="fine">Keep this number. We email ${esc(form.email)} with the final price and a private link to pay. Nothing is charged until then.</p><div class="acts"><button class="go" type="button" data-copy="ref" data-v="${esc(ref)}">Copy number</button><a class="go quiet" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div><button class="text" type="button" data-fresh="1">Start a new build</button>`}
+async function copy(t,b){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";($("sheet").open?$("sheet"):document.body).appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(x){}a.remove()}
+ const o=b.textContent;b.textContent=ok?"Copied":"Couldn't copy";setTimeout(()=>{if(b.isConnected)b.textContent=o},1600)}
+const open=f=>{f();const s=$("sheet");if(!s.open)s.showModal();s.scrollTop=0};
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+ if(d.id){const a=(b.querySelector(".it-art,img")||b).getBoundingClientRect();toggle(d.id,{box:a,isConnected:true})}
+ else if(d.tab){const was=tab;tab=d.tab;$("search").value="";$("legend").value="";tabs();shelf();b.isConnected||[...$("tabs").children].find(n=>n.dataset.tab===tab).focus({preventScroll:true});$("tabs").querySelector("[aria-selected=true]").scrollIntoView({block:"nearest",inline:"center"});const y=$("rack").getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)}
+ else if(d.fill){const w=want[d.fill],lo=Math.min(w[1],w[2]),hi=Math.max(w[1],w[2]),add=ALL.filter(x=>x.g===d.fill&&x.s>=lo&&x.s<=hi&&(d.fill==="pass"||x.t===w[0]&&!ALL.some(y=>y.g==="rank"&&y.s===x.s&&picked.has(y.id)))&&offered(x)).map(x=>x.id);
+  change(()=>{picked=settle([...picked,...add]);last=last||add[0]},d.fill==="rank"?!add.length?"Those seasons already have a rank. Tap another one to change it.":`${cap(w[0])} set for ${add.length} season${add.length>1?"s":""}.${w[0]==="master"&&lo<4?" Master began in S4.":""}`:lo===hi?`S${lo} pass added.`:`Passes S${lo} to S${hi} added.`)}
+ else if(d.drop){const f=d.drop.startsWith("fin:")&&d.drop.slice(4);if(f)change(()=>{for(let l=1;l<=5;l++)picked.delete(kid(f,l))},`Removed the ${f} finish.`);else toggle(d.drop)}
+ else if(d.close)$("sheet").close();else if(d.send)open(send);else if(d.list){keep();open(list)}
+ else if(d.plat){form.plats=form.plats.includes(d.plat)?form.plats.filter(p=>p!==d.plat):PL.filter(p=>p===d.plat||form.plats.includes(p));b.classList.toggle("on");b.setAttribute("aria-pressed",String(form.plats.includes(d.plat)))}
+ else if(d.copy){e.preventDefault();copy(d.copy==="link"?link():d.copy==="ref"?d.v:request(),b)}
+ else if(d.clear){change(()=>{picked=new Set;last=null});$("sheet").close();toast("Build cleared.")}
+ else if(d.fresh){change(()=>{picked=new Set;last=null});$("sheet").close()}
+ else if(d.keep){mine=null;save();$("shared").hidden=true}else if(d.back){picked=mine;mine=null;last=null;save();$("shared").hidden=true;draw()}
+ else if(b.id==="openList"||b.id==="dockList")open(list);else if(b.id==="openSend"||b.id==="dockSend")open(send);
+ else if(b.parentNode===$("toast")&&before){picked=before;before=null;save();draw();$("toast").hidden=true}});
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});$("sheet").addEventListener("close",keep);
+document.addEventListener("submit",e=>{if(e.target.id==="form")submit(e)});
+document.addEventListener("change",e=>{const r=e.target.closest("[data-range]");if(r){const w=want[r.dataset.range],i=+e.target.dataset.r;w[i]=i?+e.target.value:e.target.value}});
+let st=0;$("search").addEventListener("input",()=>{clearTimeout(st);st=setTimeout(()=>{tabs();shelf()},120)});$("legend").addEventListener("change",()=>{tabs();shelf()});
+$("tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const B=[...$("tabs").children],i=B.indexOf(document.activeElement);if(i<0)return;e.preventDefault();B[(i+d+B.length)%B.length].click()});
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&!i.closest(".scene-leg"))i.style.visibility="hidden"},true);
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>scene(lines()),150)});
+for(const l of LEGENDS)$("legend").add(new Option(cap(l),l));
+restore();draw();getPrices();getStock();
+window.BUILD={get picked(){return[...picked]},set(ids){picked=settle(ids);last=ids[ids.length-1];draw()},lines,sum,code,decode,settle,request,link,katarLv,ALL};
+})();
