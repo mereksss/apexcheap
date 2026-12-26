@@ -539,3 +539,89 @@ body::before{background:linear-gradient(oklch(.13 .014 258/.72),oklch(.13 .014 2
 }
 @media(max-height:780px) and (min-width:761px) and (min-aspect-ratio:1/1){.pick-own,.pick-works{display:none}.pick{bottom:142px}}
 @media(prefers-reduced-motion:reduce){.bn-frame,.bn-leg,.bn .band-art,.bn .fx-energy{transform:none!important;translate:none!important}}
+
+/* =============== v8: abilities, mythic wall, gold banners =============== */
+.ac-brand-mark,.brand-mark,.logo-mark{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:auto!important;height:auto!important;overflow:visible!important}
+.ac-brand-mark img{width:58px!important;height:44px!important;object-fit:contain!important;border-radius:0!important;background:none!important;display:block}
+.ac-nav a{font-size:17px}
+.stage-items .st-fan{position:absolute;left:0;top:0;max-width:none;z-index:0;will-change:transform;filter:brightness(.92) drop-shadow(0 8px 12px oklch(.06 .01 258/.7))}
+.stage-items .st-leg,.stage-items .st-item{will-change:transform}
+.pick-code{font-size:19px}.pick-code b{font-size:16px}
+.pick-seas .seas li{font-size:18px}.pick-tracks dd{font-size:clamp(26px,2.2vw,34px)}.pick-tracks dt{font-size:clamp(14px,1.08vw,16.5px);white-space:nowrap}.pick-tracks .tracks div{padding:0 clamp(11px,1.3vw,22px)}.pick-works .works{font-size:17px}
+.pick-buy .go{font-size:18px;min-height:56px}
+.stage-hint{font-size:17px}
+.pick-own li{width:auto;height:auto;background:none;clip-path:none;display:block}
+.pick-own button{width:72px;height:52px;padding:0;border:0;display:grid;place-items:center;cursor:pointer;color:#fff;font:800 18px/1 var(--font);background:oklch(1 0 0/.12);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:background-color .2s}
+.pick-own button:hover{background:oklch(1 0 0/.26)}.pick-own button[aria-pressed=true]{background:var(--red)}.pick-own button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.pick-own img{width:54px;height:44px;object-fit:contain;transition:transform .35s var(--ease)}.pick-own button:hover img{transform:scale(1.14) rotate(-5deg)}
+.pick-own{flex-wrap:wrap}
+.rail button b{font-size:17px}
+
+.has-fan .stage-hint{display:none}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:130px;z-index:4;background:linear-gradient(oklch(.12 .015 258/.72),transparent);pointer-events:none}
+/* gold banners */
+.inventory .live-account-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense}
+.acard.bn.live-account-card.gold{--trim:#e9b949;grid-column:span 2!important}
+.live-account-grid.front .acard.gold{order:-1}
+.acard.gold .bn-frame{padding:7px;background:radial-gradient(420px circle at calc(50% + var(--mx)*50%) calc(50% + var(--my)*50%),#fff0c2,transparent 70%),linear-gradient(160deg,#f7d984,#a87420 34%,#f3cf74 58%,#6d4712);clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 46px),50% 100%,0 calc(100% - 46px),0 30px)}
+.acard.gold .bn-frame::after{inset:auto 7px 7px;clip-path:polygon(0 0,100% 0,100% calc(100% - 43px),50% 100%,0 calc(100% - 43px))}
+.acard.gold .bn-pic{aspect-ratio:auto;height:100%;min-height:clamp(430px,38vw,600px);clip-path:polygon(27px 0,calc(100% - 27px) 0,100% 27px,100% calc(100% - 43px),50% 100%,0 calc(100% - 43px),0 27px)}
+.acard.gold .bn-frame{flex:1;display:flex;flex-direction:column}.acard.gold .bn-pic{flex:1}
+.acard.gold .bn-in{flex:none}
+.bn-fan{position:absolute;z-index:0;width:0;height:0;translate:calc(var(--mx)*-7px) calc(var(--my)*-4px);transition:translate .35s var(--ease)}
+.bn-fan img{position:absolute;max-width:none;filter:brightness(.94) drop-shadow(0 6px 9px oklch(.06 .01 258/.75));transform:rotate(var(--th)) translateY(var(--r)) rotate(var(--deg));transition:transform .7s var(--ease)}
+@media(hover:hover){.acard.gold:hover .bn-fan img,.acard.gold:focus-visible .bn-fan img{transform:rotate(calc(var(--th)*1.06)) translateY(calc(var(--r)*1.07)) rotate(var(--deg)) scale(1.05)}}
+.acard.gold .bn-shade{background:linear-gradient(transparent 46%,oklch(.12 .014 258/.5) 68%,oklch(.12 .014 258/.96) 94%)}
+.acard.gold .bn-frame .seas{bottom:52px}.acard.gold .bn-frame .seas img{width:56px;height:56px}.acard.gold .bn-frame .seas li{font-size:15px}
+.acard.gold .lead{top:34px;left:7px;font-size:16px;padding:8px 20px 8px 14px}
+.acard.bn.gold h2{font-size:clamp(34px,3.2vw,52px)}.acard.bn.gold h2 small{display:inline;margin-left:.28em}
+.acard.gold .bn-in .tracks{grid-template-columns:repeat(5,auto)}.acard.gold .bn-in .tracks dd{font-size:26px}.acard.gold .bn-in .tracks dt{font-size:15px}
+.acard.gold .acard-price{font-size:52px;color:#ffd274}.acard.gold .bn-in .go{min-height:56px;font-size:18px;padding:0 34px}
+.bn-in .tracks dt{font-size:14.5px}.bn-frame .seas li{font-size:14.5px}.acard.bn .lead{font-size:14.5px}
+.legends button span{font-size:15px}
+@media(max-width:1180px) and (min-width:761px){.inventory .live-account-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.acard.bn.live-account-card.gold{grid-column:1/-1!important}}
+
+/* mythic wall */
+.inspect-tabs{position:relative;display:block!important;padding:22px 24px 26px}
+.inspect-tabs h3{margin:24px 0 12px;font:900 26px/1 var(--font);font-stretch:70%;color:#fff}.inspect-tabs h3:first-of-type{margin-top:0}
+.mw{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.inspect-tabs .mw button{display:flex;flex-direction:column;align-items:stretch;gap:0;width:auto;height:auto;padding:0 0 11px;border:0;border-radius:0;cursor:pointer;color:#fff;background:linear-gradient(oklch(.29 .02 258),oklch(.2 .017 258));font:700 15.5px/1.2 var(--font);text-align:center;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background-color .2s}
+.inspect-tabs .mw i{position:relative;display:block;aspect-ratio:1/1;overflow:visible}.mw.low i{aspect-ratio:1.75/1}
+.mw.low{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.inspect-tabs .mw img{position:absolute;max-width:none;object-fit:fill;filter:drop-shadow(0 8px 9px oklch(.06 .01 258/.8))}
+.inspect-tabs .mw span{display:block;padding:0 8px}
+.inspect-tabs .mw button:hover,.inspect-tabs .mw button:focus-visible{background:linear-gradient(oklch(.38 .025 258),oklch(.24 .02 258))}
+.inspect-tabs .mw button[aria-pressed=true]{background:linear-gradient(oklch(.46 .15 24),oklch(.29 .09 24))}
+.inspect-tabs p{margin:16px 0 0;font-size:16.5px;line-height:1.45;color:var(--soft)}
+.inspect-tabs .fx-energy{z-index:3}
+.account-modal-media{margin-top:6px}
+
+/* custom build call: whole Legends, button on screen */
+.wall{min-height:min(84vh,800px)}
+.wall-copy{display:flex;flex-direction:column;justify-content:center;min-height:min(84vh,800px);padding:60px var(--pad)!important}
+.wall-copy h2{font-size:clamp(60px,min(9vw,17vh),146px)!important}
+.squad img{height:74%;bottom:0}.squad img:nth-child(2){height:86%}
+.squad img:nth-child(1){left:51%}.squad img:nth-child(2){left:70%}.squad img:nth-child(3){left:88%}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .pick-code{font-size:16px}.pick-code b{font-size:14px}.pick-seas .seas li{font-size:15px}.pick-tracks dd{font-size:24px}.pick-tracks dt{font-size:14.5px}
+ .pick-buy .go{font-size:17px;min-height:52px}.rail button b{font-size:14.5px}
+}
+@media(max-width:760px){
+ .ac-brand-mark img{width:50px!important;height:38px!important}
+ .inventory .live-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .acard.gold .bn-pic{min-height:min(104vw,480px)}.acard.bn.gold h2{font-size:32px}.acard.gold .bn-in .tracks{display:grid;grid-template-columns:repeat(3,auto)}.acard.gold .bn-in .tracks div:nth-child(n+4){display:none}
+ .acard.gold .bn-in .acard-buy{flex-direction:row;align-items:center}.acard.gold .acard-price{font-size:42px}
+ .acard.gold .bn-frame .seas li:nth-child(n+3){display:flex}.acard.gold .bn-frame .seas li:nth-child(n+5){display:none}.acard.gold .bn-frame .seas img{width:44px;height:44px}.acard.gold .bn-frame .seas li{font-size:13.5px}
+ .acard.gold .lead{font-size:13.5px;top:24px}
+ .inspect-tabs{padding:18px 16px 22px}.mw{grid-template-columns:repeat(3,1fr);gap:6px}.mw.low{grid-template-columns:repeat(2,1fr)}.inspect-tabs .mw button{font-size:14px}
+ .wall-copy{min-height:0;display:block;padding:92vw 18px 60px!important}.wall-copy h2{font-size:clamp(56px,17vw,84px)!important}
+ .squad img{height:74%}.squad img:nth-child(1){left:20%}.squad img:nth-child(2){left:50%;height:88%}.squad img:nth-child(3){left:82%}
+}
+@media(prefers-reduced-motion:reduce){.bn-fan,.bn-fan img{transition:none}}
+.inspect-tabs h3{font-size:26px!important;line-height:1!important;margin:26px 0 12px!important;color:#fff!important}.inspect-tabs h3:first-of-type{margin-top:0!important}
+@media(min-width:1181px){.legends{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px!important;overflow:visible!important}.legends button{width:auto!important;min-width:0!important}.legends button span{font-size:14px;line-height:1.1}}
+@media(min-width:1181px){.legends button span{font-size:clamp(11.5px,.86vw,14px)!important;letter-spacing:-.01em;padding:0!important}}
+.pick-buy .go{white-space:nowrap}
+@media(max-width:760px){.pick-buy .go{padding:0 18px!important}.pick-buy .go.quiet{padding:0 14px!important}.pick-buy .stage-price{font-size:40px!important;margin-right:auto!important}}
+@media(max-width:379px){.pick-buy .stage-price{font-size:34px!important}.pick-buy .go{padding:0 14px!important;font-size:16px}.pick-buy .go.quiet{padding:0 11px!important}}

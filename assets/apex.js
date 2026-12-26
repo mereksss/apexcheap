@@ -41,5 +41,18 @@ function load(list){all=list;best={};list0=list.length;top={};for(const a of lis
  lead(a=>1e5-Math.min(1e5,...Object.values(seasons(a)).map(s=>s.place||1e5)),"Highest Predator placement in the shop");
  lead(a=>1e6-Number(a.price||1e6),"Lowest price in the shop");
 }
-return{stats,trackers,works,similar,section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
+/* read from the account's own showcase video, because the listing text names only some of it */
+const SHOWN={
+"0034":"Cold Steel|Suzaku|Afterparty","0033":"Gravity Maw|Top Tier|Grace of Odin","0032":"150 shards|Heart of the Divine|Heart of Brimstone","0031":"Hope's Dusk|Blinding Light|Headliner",
+"0030":"Raptor's Claw|Hope's Dawn","0028":"Raptor's Claw|Void Disruption|Draconis|Buzz Kill|Kill Joy",
+"0027":"Strongest Link|Hope's Dusk|Butterfly Knife|Winter's Bane|Gravity Maw|Garra de Alanza|Problem Solver|Cold Steel|Boxing Gloves|Shock Sticks|Raptor's Claw|Void Disruption|Apex Voidsnake|Heart of Brimstone|Laser Eviscerator|Overheat|Wrath of Fenrir|Kill Joy",
+"0025":"Hope's Dawn|Mystic Coil|Top Tier|Wrath of Fenrir|Cosmic Cannon|Dream Machine|Polished Piercer|Winter Soul",
+"0024":"Gravity Maw|Raptor's Claw|Void Disruption|Overheat|Radiance Burst|Wrath of Fenrir|Torch Bearer|Heart of the Divine|Dream Machine|Polished Piercer|Scream Machine",
+"0023":"Suzaku|Raven's Bite|Energy Reader|Hope's Dawn|Hope's Dusk|Raptor's Claw|Garra de Alanza|Dead Man's Curve|Showstoppers|Shock Sticks|Problem Solver|Apex Voidshifter|Apex Icon|Winter Soul|Laser Eviscerator|Headliner|Fortune Hunter|Cosmic Cannon|Heat Sink"};
+/* owned, but there is no clean picture of exactly this version, so it is only named */
+const NAMED={"0033":["Molten Katar","Cobalt Katar"],"0030":["Power Sword (full set)"],"0028":["Hadoken","Gladius Katar (full set)","Cobalt Katar","Frozen Claw","Fluorescent Claw"],"0027":["Power Sword (4/5 set)"],"0025":["Neon Claw","Fluorescent Claw"]};
+/* the text says Raptor's Claw, but it is another colour than the picture */
+const NOT={"0025":["raptor"]};
+const code=a=>(String(a.title).match(/#(\d{2,6})/)||[])[1]||"";
+return{shown:a=>SHOWN[code(a)]?SHOWN[code(a)].split("|").join("\n"):"",named:a=>NAMED[code(a)]||[],not:a=>NOT[code(a)]||[],stats,trackers,works,similar,section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
 })();
