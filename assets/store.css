@@ -735,3 +735,5 @@ body::before{background:linear-gradient(oklch(.13 .014 258/.72),oklch(.13 .014 2
 @media(max-width:760px),(max-aspect-ratio:9/10){.sp-gap{height:min(76vw,43vh,500px)}.sp .lg{display:none}.sp .sm{display:inline}.sp-acts{flex-wrap:nowrap}.sp-acts button{white-space:nowrap}.sp #accountModalShowcase{flex:0 0 auto!important;padding:0 18px}.sp-acts{margin-top:10px;gap:5px}.sp-bar{margin-top:10px!important}}
 @media(max-width:379px){.sp .account-modal-price{font-size:38px!important}.sp-acts button{font-size:14px;padding:0 10px 0 9px;gap:7px}}
 @media(max-width:760px){.sp-acts button:first-child{min-width:0;flex:0 1 auto}.sp-acts button:not(:first-child),.sp-acts i{flex:none}.sp-acts button:first-child span{overflow:hidden;text-overflow:ellipsis}}
+
+@media(max-width:760px){.acard:not(.gold) .bn-vid{top:62px;left:5px;right:auto;font-size:12px;padding:5px 9px 5px 8px}}

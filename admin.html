@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shop admin | APEXCHEAP</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://apexcheap-backend-production.up.railway.app; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#0c0f16">
+<link rel="icon" href="./assets/logo-112.webp">
+<link rel="stylesheet" href="./assets/build.css?v=210">
+<link rel="stylesheet" href="./assets/admin.css?v=210">
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html" aria-label="APEXCHEAP home"><img src="./assets/logo-cut.webp" alt="" width="58" height="44"><span>APEXCHEAP</span></a><button class="go quiet" id="out" type="button" hidden>Log out</button></header>
+<main class="adm">
+  <section id="gate" class="gate">
+    <h1 class="title">Shop admin</h1>
+    <form class="f" id="login" novalidate>
+      <label>Admin username<input id="user" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <label>Admin password<input id="pass" type="password" autocomplete="current-password"></label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="go" id="loginGo" type="submit">Log in</button>
+      <p class="fine">The same login as your old admin page. It is kept only while this page is open.</p>
+    </form>
+  </section>
+  <div id="desk" hidden>
+    <section id="plan" class="plan" hidden></section>
+    <div class="bar"><h1 class="title">Accounts</h1><button class="go" id="add" type="button">Add account</button></div>
+    <div id="list" class="stocklist"></div>
+    <h2 class="title sm">Orders and prices</h2>
+    <p class="fine">These open your old admin pages. They ask for the same login once.</p>
+    <div class="links" id="links"></div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><p></p></div>
+<dialog class="sheet wide" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-in" id="sheetIn"></div></dialog>
+<script src="./assets/admin.js?v=210"></script>
+</body>
+</html>

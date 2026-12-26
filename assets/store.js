@@ -29,7 +29,7 @@ function cast(a,items,used){
  return own.find(free)||kills.find(free)||(any||!items.length?SPARE.find(free):null)||own[0]||kills[0]||"wraith";
 }
 /* the one or two accounts that cost about twice as much as the usual one */
-function golden(list){const p=list.map(a=>Number(a.price)||0).sort((x,y)=>x-y),mid=p[p.length>>1]||0;return new Set(list.length<5?[]:[...list].sort((x,y)=>y.price-x.price).slice(0,2).filter(a=>a.price>=400&&a.price>=mid*1.9).map(a=>Number(a.id)))}
+function golden(list){const p=list.map(a=>Number(a.price)||0).sort((x,y)=>x-y),mid=p[p.length>>1]||0;return new Set(list.length<2?[]:[...list].sort((x,y)=>y.price-x.price).slice(0,list.length<5?1:2).filter(a=>a.price>=400&&a.price>=mid*1.9).map(a=>Number(a.id)))}
 function assign(list){
  const rich=golden(list);
  looks.clear();const used=new Set(),worlds=new Set(),legs=new Set(),spare=["predator","reactor","hex","smoke","dive","portal","volt","toxic","rift","magma","frost","gravity","dawn"];

@@ -1,1 +1,1 @@
-window.AC_VIDEOS={};
+window.AC_VIDEOS={"0023":"https://youtu.be/0tLqlC5DkSc","0024":"https://youtu.be/PHthLgC1wuE","0025":"https://youtu.be/iVlVUpPQbR4","0027":"https://youtu.be/XAEttuy0EQU","0028":"https://youtu.be/MDmG21rIdok","0030":"https://youtu.be/E5lc-domsU0","0031":"https://youtu.be/PPqzahdBDfA","0032":"https://youtu.be/xYkNKhTpxF4","0033":"https://youtu.be/upEuoDgW_6U","0035":"https://youtu.be/TJ-9Ma1TTbs"};
