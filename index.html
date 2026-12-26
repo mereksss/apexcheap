@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="apple-touch-icon" href="./apexcheaplogo.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v210-videos">
+<meta name="apexcheap-build" content="v220-lineup">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
@@ -45,8 +45,8 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=210">
-<link rel="stylesheet" href="./assets/store.css?v=210">
+<link rel="stylesheet" href="./assets/site.css?v=220">
+<link rel="stylesheet" href="./assets/store.css?v=220">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
@@ -61,24 +61,14 @@
 </header>
 
 <main>
-<section aria-label="Accounts on show" class="stage" id="stage"><span id="top"></span>
-  <div class="stage-world" id="stageWorld" aria-hidden="true"></div><div class="stage-veil"></div>
-  <div class="stage-items" id="stageItems" aria-hidden="true"><canvas class="stage-energy" id="stageEnergy"></canvas></div>
-  <div class="pick" id="stageLine" hidden>
-    <p class="pick-code" id="stageCode"></p>
-    <h2 class="pick-title" id="stageTitle" aria-live="off"></h2>
-    <div class="pick-seas" id="stageSeas"></div>
-    <div class="pick-tracks" id="stageTracks"></div>
-    <ul class="pick-own" id="stageOwn"></ul>
-    <div class="pick-works" id="stageWorks"></div>
-    <div class="pick-buy"><span class="stage-price" id="stagePrice"></span><button class="go" id="stageBuy" type="button">Buy account</button><button class="go quiet" id="stageView" type="button">Details</button></div>
-  </div>
-  <p class="stage-hint" id="stageHint">Hold the item to power it up. Press Q for the ability.</p>
-  <div class="pickbar"><button class="stage-arrow" id="stagePrev" type="button" aria-label="Previous account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button><div class="rail" id="stageRail" role="group" aria-label="Choose an account"></div><button class="stage-arrow" id="stageNext" type="button" aria-label="Next account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button></div>
+<section aria-label="Accounts for sale" class="lu" id="stage"><span id="top"></span>
+  <h1 class="sr-only">Apex Legends accounts for sale</h1>
+  <div class="lu-row" id="lineup"><p class="lu-wait" id="luWait">Loading accounts</p></div>
+  <canvas class="lu-light" id="luLight" aria-hidden="true"></canvas>
 </section>
 
 <section class="stock" id="accounts">
-  <div class="stock-head"><h1 class="wide" id="stockTitle">Accounts</h1></div>
+  <div class="stock-head"><h2 class="wide" id="stockTitle">All accounts</h2></div>
   <div class="own" id="own" hidden><p>Shop by heirloom</p><div class="legends" id="legends" role="group" aria-label="Heirloom"></div></div>
   <div class="bar">
     <div aria-label="Rank" class="filters" role="group">
@@ -143,7 +133,7 @@
         <div class="inspect-seas" id="inspectSeas"></div>
         <div class="sp-gap" id="spGap"></div>
         <div class="sp-cap"><p class="sp-count" id="spCount"></p><h3 id="spName"></h3><p class="sp-kind" id="spKind"></p>
-          <div class="sp-acts"><button id="spQ" type="button"><kbd>Q</kbd><i></i><span></span></button><button id="spN" type="button"><kbd>N</kbd><span>Inspect</span></button><button id="spReal" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg><span class="lg">See it in the game</span><span class="sm">In game</span></button></div></div>
+          <div class="sp-acts"><button id="spQ" type="button"><kbd>Q</kbd><i></i><span></span></button></div></div>
         <div class="sp-buy"><div class="account-modal-price" id="accountModalPrice"></div>
           <div class="account-modal-actions"><button class="go" id="accountModalBuy" type="button">Buy account</button><a class="go quiet" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch video</a></div>
           <p class="account-buy-note">PayPal or crypto. We check the payment, then send the login to your email.</p></div>
@@ -248,11 +238,11 @@
   </div>
 </div>
 
-<script src="./assets/art.js?v=210"></script>
-<script src="./assets/moves.js?v=210"></script>
+<script src="./assets/art.js?v=220"></script>
+<script src="./assets/moves.js?v=220"></script>
 <script>document.write('<script src="./assets/videos.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/skins.js?v=210"></script>
-<script src="./assets/apex.js?v=210"></script>
+<script src="./assets/skins.js?v=220"></script>
+<script src="./assets/apex.js?v=220"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -590,7 +580,7 @@ async function submitCheckout(event){
 
 
 
-async function loadLiveMarketplace(){const inventory=document.getElementById("liveInventory");try{const r=await fetch(APEXCHEAP_API+"/api/accounts",{cache:"no-store"});if(!r.ok)throw new Error("Marketplace API unavailable");const d=await r.json();renderLiveAccounts(d.accounts||[])}catch(e){console.error(e);const c=document.querySelector(".inventory-count");if(c)c.textContent="OFFLINE";inventory.innerHTML=`<div class="market-error"><h3>The shop could not load</h3><p>Refresh the page, or see the accounts on Discord.</p></div>`}}
+async function loadLiveMarketplace(){const inventory=document.getElementById("liveInventory");try{const r=await fetch(APEXCHEAP_API+"/api/accounts",{cache:"no-store"});if(!r.ok)throw new Error("Marketplace API unavailable");const d=await r.json();renderLiveAccounts(d.accounts||[])}catch(e){console.error(e);if(window.acFailed)window.acFailed();const c=document.querySelector(".inventory-count");if(c)c.textContent="OFFLINE";inventory.innerHTML=`<div class="market-error"><h3>The shop could not load</h3><p>Refresh the page, or see the accounts on Discord.</p></div>`}}
 document.querySelector(".account-modal-close").addEventListener("click",closeAccountDetails);
 document.querySelector(".account-modal-backdrop").addEventListener("click",closeAccountDetails);
 document.getElementById("accountModalBuy").addEventListener("click",openCheckout);
@@ -917,8 +907,8 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script src="./assets/fx.js?v=210"></script>
-<script src="./assets/store.js?v=210"></script>
-<script src="./assets/shop.js?v=210"></script>
+<script src="./assets/fx.js?v=220"></script>
+<script src="./assets/store.js?v=220"></script>
+<script src="./assets/shop.js?v=220"></script>
 </body>
 </html>

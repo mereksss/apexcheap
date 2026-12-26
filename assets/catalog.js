@@ -481,7 +481,7 @@ window.AC_CAT={guide:true,names:["", "Wild Frontier", "Battle Charge", "Meltdown
 {"id":"v35-prime-gaming-skins-alternator-gem-shredder","n":"Gem Shredder","g":"prime","a":"s:gem-shredder-alternator-smg.webp","p":17,"w":"Alternator"},
 {"id":"v35-prime-gaming-skins-rampage-candy-pain","n":"Candy Pain","g":"prime","a":"s:candy-pain-rampage.webp","p":17,"w":"Rampage"},
 {"id":"v35-prime-gaming-skins-m600-spitfire-all-rounder","n":"All Rounder","g":"prime","a":"s:all-rounder-spitfire.webp","p":17,"w":"Spitfire"},
-{"id":"heirloom-shards-150","n":"150 Heirloom Shards","g":"heirloom","a":"a:shards-heirloom.webp","p":75},
+{"id":"heirloom-shards-150","n":"Mythic Shards","g":"heirloom","a":"a:shards-heirloom.webp","p":95},
 {"id":"wraith-airship","n":"Airship Assassin","g":"rare","a":"b:x-airship-assassin-wraith.webp","p":35,"l":"wraith"},
 {"id":"wraith-voidwalker","n":"Voidwalker","g":"rare","a":"b:x-voidwalker-wraith.webp","p":30,"l":"wraith"},
 {"id":"wraith-flashpoint","n":"Flashpoint","g":"rare","a":"b:x-flashpoint-wraith.webp","p":25,"l":"wraith"},

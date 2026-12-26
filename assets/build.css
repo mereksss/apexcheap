@@ -162,9 +162,15 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 }
 @media(max-width:620px){
  .top{height:66px;gap:12px}.brand img{width:46px;height:35px}.brand span{font-size:18px}
- .grid,.grid.wide{grid-template-columns:1fr 1fr;gap:8px}.it-body{padding:9px 10px 11px;grid-template-columns:1fr}.it-body b{font-size:16px}
+ .grid,.grid.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.it-body{padding:9px 10px 11px;grid-template-columns:1fr}.it-body b{font-size:16px}
  .katar{padding:12px 10px;gap:6px 4px;grid-template-columns:repeat(5,minmax(0,1fr))}.katar .k-c{display:none}.katar .k-n{grid-column:1/-1;font-size:23px;padding:10px 0 0;display:flex;gap:10px;align-items:baseline}.katar .k-h{font-size:14px}
  .find select{width:150px}.f .two{grid-template-columns:1fr}
  .range{display:grid;grid-template-columns:1fr 1fr;gap:8px}.range label select{flex:1}.range>select,.range .go{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* shards: how many packs */
+.packs .it{flex:1}.packs.on{background:linear-gradient(120deg,#d6922d,#b87420)}.packs-n{display:flex;align-items:center;gap:12px;padding:10px 11px 12px}.packs-n p{line-height:1.2;font-size:15px;color:var(--soft)}.packs-n p b{display:block;color:#fff;font-weight:800}.packs.on .packs-n p{color:#fff}
+.step{display:flex;flex:none}.step button,.step input{width:44px;height:44px;border:0;border-radius:0;text-align:center;padding:0;color:#fff;font-weight:800;font-size:19px;background:oklch(.16 .014 258)}.step button{cursor:pointer;background:var(--red);font-size:24px;line-height:1}.step button:hover{background:#f43a43}.step button:disabled{background:oklch(.36 .015 258);color:oklch(.72 .01 258);cursor:default}
+.row .step{margin-top:6px}.row .step button{width:44px;height:44px;opacity:1;background:var(--red)}.row .step button::before{content:none}.row .step button:disabled{background:oklch(.36 .015 258)}
+@media(max-width:620px){.packs{grid-column:span 2}}
