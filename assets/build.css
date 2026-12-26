@@ -187,3 +187,18 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .cash-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.cash-row .fine,.cash-in>.fine{margin:0}.cash-in>.fine{margin-top:10px}.adds{display:flex;flex-wrap:wrap;gap:4px}.adds .chip:disabled{opacity:.4;cursor:default}
 .step.long input{width:128px}.row .step.long input{width:112px}
 @media(max-width:620px){.cash{grid-template-columns:104px minmax(0,1fr)}.cash-art{min-height:120px}.cash-in{padding:14px 12px 14px 14px}.cash-row{grid-column:1/-1}.adds .chip{padding:0 10px}}
+
+/* loose coins and shards */
+.scene-pile{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.cash-art{overflow:hidden}
+.cash-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cash.on .cash-art img{inset:7% 14% 21%}
+.cash-art img{transition:inset .5s cubic-bezier(.2,.8,.2,1)}
+[data-roll]{font-variant-numeric:tabular-nums}
+.step button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background-color .15s,transform .12s}
+.step button:active:not(:disabled){transform:scale(.92)}
+.snd{position:absolute;left:14px;top:14px;z-index:2;min-height:44px;padding:0 12px;border:0;background:oklch(.16 .014 258/.72);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.snd:hover{background:oklch(.24 .016 258/.9)}.snd[aria-pressed=true]{color:var(--gold)}
+.scene:not([data-loose="1"]) .snd{display:none}
+@media(prefers-reduced-motion:reduce){.cash-art img,.step button{transition:none}}
+.packs .it-art{position:relative;overflow:hidden}.packs .it-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

@@ -6,10 +6,10 @@
 <title>Custom build | APEXCHEAP</title>
 <meta name="description" content="Build the Apex Legends account you want. Pick heirlooms, ranks, skins and battle passes, and get a price before you pay.">
 <meta name="theme-color" content="#0c0f16">
-<meta name="ac-build" content="v240-custom-build">
+<meta name="ac-build" content="v250-custom-build">
 <link rel="icon" href="./assets/logo-112.webp">
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/build.css?v=240">
+<link rel="stylesheet" href="./assets/build.css?v=250">
 </head>
 <body>
 <a class="skip" href="#rack">Skip to the items</a>
@@ -26,12 +26,14 @@
       <canvas class="scene-gl" id="stageGl" aria-hidden="true"></canvas>
       <div class="scene-leg" id="sceneLeg" aria-hidden="true"></div>
       <div class="scene-shade"></div>
+      <canvas class="scene-pile" id="stagePile" aria-hidden="true"></canvas>
       <div class="scene-items" id="sceneItems" aria-hidden="true"></div>
       <div class="scene-text">
         <h1 class="title" id="title">Build your account</h1>
         <p class="lead" id="lead">Pick what it should have. We find it and send you a price. You pay nothing until you accept.</p>
         <ul class="ranks" id="benchRanks"></ul>
       </div>
+      <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
       <i class="rim" aria-hidden="true"></i>
     </div>
     <div class="till">
@@ -55,9 +57,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><p></p><button type="button">Undo</button></div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-in" id="sheetIn"></div></dialog>
 <noscript><p class="nojs">This page needs JavaScript. You can also order on <a href="https://discord.gg/apexcheap">Discord</a>.</p></noscript>
-<script src="./assets/catalog.js?v=240"></script>
-<script src="./assets/apex.js?v=240"></script>
-<script src="./assets/scene.js?v=240"></script>
-<script src="./assets/build.js?v=240"></script>
+<script src="./assets/catalog.js?v=250"></script>
+<script src="./assets/apex.js?v=250"></script>
+<script src="./assets/pile.js?v=250"></script><script src="./assets/scene.js?v=250"></script>
+<script src="./assets/build.js?v=250"></script>
 </body>
 </html>
