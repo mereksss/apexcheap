@@ -14,7 +14,8 @@ function find(a){
  const groups=new Set(named.map(x=>x.group).filter(Boolean));
  const byLegend=ART.filter(x=>x.legend&&!groups.has(x.group)).map(x=>({x,at:myth.search(x.legend)})).filter(o=>o.at>=0).sort((p,q)=>p.at-q.at).map(o=>o.x);
  const heir=named.filter(x=>x.group),rest=named.filter(x=>!x.group);
- return [...heir,...byLegend,...rest].filter(x=>!no.includes(x.group)).filter((x,i,l)=>l.findIndex(y=>y.src===x.src)===i);
+ const text=(title+"\n"+details).toLowerCase(),own=APEX.skins(a).map((x,i)=>[x,text.includes(x.label.toLowerCase())?i-99:i]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);
+ return [...heir,...byLegend,...own,...rest.filter(x=>!own.some(o=>o.label.toLowerCase().includes(x.label.toLowerCase())))].filter(x=>!no.includes(x.group)).filter((x,i,l)=>l.findIndex(y=>y.src===x.src)===i);
 }
 /* official Legend art: where the face is inside the 1120 x 630 picture */
 const FACE={bangalore:[562,131],horizon:[480,108],pathfinder:[562,195],wraith:[597,174],revenant:[534,127],octane:[571,135],ash:[549,155],valkyrie:[599,146],bloodhound:[539,160],crypto:[528,183],loba:[543,122],caustic:[569,174],alter:[653,157],axle:[515,150],ballistic:[630,110],catalyst:[560,105],conduit:[572,152],fuse:[589,111],gibraltar:[525,140],lifeline:[565,262],"mad-maggie":[566,117],mirage:[572,152],newcastle:[548,157],rampart:[420,157],seer:[560,152],sparrow:[519,146],vantage:[560,146],wattson:[572,146]};
@@ -35,10 +36,10 @@ function assign(list){
  for(const a of [...list].sort((p,q)=>q.id-p.id)){
   let items=find(a);const leg=cast(a,items,legs);legs.add(leg);
   /* the item in front is the one this Legend would hold */
-  const at=f=>items.findIndex(x=>!FACE[x.group]&&f(x)),big=x=>x.group||/void disruption/i.test(x.label),k=[items.findIndex(x=>x.group===leg),at(x=>big(x)&&!used.has(x.src)),at(big),at(x=>!used.has(x.src)),at(()=>true)].find(n=>n>=0);
+  const at=f=>items.findIndex(x=>!FACE[x.group]&&f(x)),big=x=>x.group||/void disruption/i.test(x.label),k=[items.findIndex(x=>x.group===leg),at(x=>big(x)&&!used.has(x.label||x.src)),at(big),at(x=>!used.has(x.label||x.src)),at(()=>true)].find(n=>n>=0);
   if(k>0)items=[items[k],...items.filter((_,i)=>i!==k)];
   if(!items.length){const r=ac8Rank(a);items=[RANK[r]||{src:(ac19ImageList(a)[0]||"./assets/logo-112.webp"),h:345,w:1120,hh:630,ang:null}]}
-  used.add(items[0].src);
+  used.add(items[0].label||items[0].src);
   const preds=Object.values(APEX.seasons(a)).filter(x=>x.kind==="predator").length;
   const world=[FX.pick(items[0]),...(preds>2?["predator"]:[]),...items.slice(1).map(FX.pick),...spare].find(w=>!worlds.has(w))||FX.pick(items[0]);worlds.add(world);
   looks.set(Number(a.id),{all:items,items,world,leg,gold:rich.has(Number(a.id)),also:APEX.not(a),melee:items.filter(x=>x.group&&x.group!=="shards")});

@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="./apexcheaplogo.png">
 <link rel="apple-touch-icon" href="./apexcheaplogo.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v170-abilities">
+<meta name="apexcheap-build" content="v180-showcase">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
@@ -45,8 +45,8 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=170">
-<link rel="stylesheet" href="./assets/store.css?v=170">
+<link rel="stylesheet" href="./assets/site.css?v=180">
+<link rel="stylesheet" href="./assets/store.css?v=180">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
@@ -135,36 +135,32 @@
   <div aria-labelledby="accountModalTitle" aria-modal="true" class="account-modal-panel" role="dialog">
     <button aria-label="Close listing details" class="account-modal-close" type="button">×</button>
     <div class="account-modal-grid">
-      <div class="ac-gallery">
-        <div class="inspect" id="inspect"></div><div class="inspect-tabs" id="inspectTabs"></div><div class="account-modal-media" id="accountModalMedia"></div>
-        <div class="ac-gallery-nav" hidden id="acGalleryNav"><button aria-label="Previous image" id="acGalleryPrev" type="button">‹</button><span id="acGalleryCount"></span><button aria-label="Next image" id="acGalleryNext" type="button">›</button></div>
-        <div class="ac-gallery-thumbs" id="acGalleryThumbs"></div>
-        
-      </div>
-      <div class="account-modal-info">
-        
-        <div class="ac8-modal-badge" hidden id="ac8ModalRankBadge"></div>
-        <div aria-label="Account features" class="ac7-modal-classification" id="ac7ModalClassification"></div>
-        <h2 class="account-modal-title" id="accountModalTitle"></h2>
-        <div class="ac-price-block"><span class="ac-price-label">ACCOUNT PRICE · USD</span><div class="account-modal-price" id="accountModalPrice"></div></div>
-        <div class="account-stat-grid">
-          <div class="account-stat"><span>Level</span><strong id="accountModalLevel">—</strong></div>
-          <div class="account-stat"><span>Mythics</span><strong id="accountModalMythics">—</strong></div>
-          <div class="account-stat"><span>Rank</span><strong id="accountModalRank">—</strong></div>
-          <div class="account-stat"><span>Platform</span><strong id="accountModalPlatform">—</strong></div>
+      <section class="sp" id="inspect" aria-label="What is on this account">
+        <div class="sp-word" id="spWord" aria-hidden="true"></div>
+        <div class="sp-legs" id="spLegs" aria-hidden="true"></div>
+        <div class="sp-item" id="spItem" aria-hidden="true"></div><div class="sp-item sp-glow" id="spGlow" aria-hidden="true"></div>
+        <div class="sp-title"><h2 class="account-modal-title" id="accountModalTitle"></h2><ul class="inspect-leads" id="inspectLeads"></ul></div>
+        <div class="inspect-seas" id="inspectSeas"></div>
+        <div class="sp-gap" id="spGap"></div>
+        <div class="sp-cap"><p class="sp-count" id="spCount"></p><h3 id="spName"></h3><p class="sp-kind" id="spKind"></p></div>
+        <div class="sp-buy"><div class="account-modal-price" id="accountModalPrice"></div>
+          <div class="account-modal-actions"><button class="go" id="accountModalBuy" type="button">Buy account</button><a class="go quiet" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch showcase</a></div>
+          <p class="account-buy-note">PayPal or crypto. We check the payment, then send the login to your email.</p></div>
+        <div class="sp-bar"><button class="sp-play" id="spPlay" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="b" d="M8 5l12 7-12 7z"/></svg></button><div class="sp-strip" id="spStrip" role="group" aria-label="Items on this account"></div></div>
+        <dl class="inspect-track" id="inspectTrack"></dl>
+      </section>
+      <div class="sp-more">
+        <div class="ac-gallery"><div class="inspect-tabs" id="inspectTabs"></div><div class="account-modal-media" id="accountModalMedia"></div>
+          <div class="ac-gallery-nav" hidden id="acGalleryNav"><button aria-label="Previous image" id="acGalleryPrev" type="button">‹</button><span id="acGalleryCount"></span><button aria-label="Next image" id="acGalleryNext" type="button">›</button></div><div class="ac-gallery-thumbs" id="acGalleryThumbs"></div></div>
+        <div class="account-modal-info">
+          <div class="inspect-works" id="inspectWorks"></div>
+          <div class="account-description"><div id="accountModalDescription"></div></div>
+          <div class="inspect-like" id="inspectLike"></div><p class="inspect-packs" id="inspectPacks">Opening Apex Packs yourself, one set of heirloom shards can take up to 500 packs.</p>
+          <div class="inspect-nav"><button class="go quiet" id="inspectPrev" type="button">Previous</button><button class="go quiet" id="inspectNext" type="button">Next account</button><button class="go quiet" id="inspectLink" type="button">Copy link</button></div>
         </div>
-        <div class="ac14-modal-extracts">
-          <div class="ac14-summary-grid" id="ac14ModalSummary"></div>
-          </div>
-        <ul class="inspect-leads" id="inspectLeads"></ul><dl class="inspect-track" id="inspectTrack"></dl><p class="inspect-note">Bars show how each number compares with the best in the shop.</p><div class="inspect-seas" id="inspectSeas"></div><div class="inspect-works" id="inspectWorks"></div><div class="inspect-like" id="inspectLike"></div><p class="inspect-packs" id="inspectPacks">Opening Apex Packs yourself, one set of heirloom shards can take up to 500 packs.</p><div class="inspect-nav"><button class="go quiet" id="inspectPrev" type="button">Previous</button><button class="go quiet" id="inspectNext" type="button">Next account</button><button class="go quiet" id="inspectLink" type="button">Copy link</button></div><div class="account-description"><div class="account-description-label">Full account description</div><div id="accountModalDescription"></div></div>
-        <div class="account-modal-actions">
-          <a class="btn btn-dark" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch showcase</a>
-          <button class="btn btn-red" id="accountModalBuy" type="button">Buy account</button>
-        </div>
-        <div class="account-buy-note">PayPal or crypto. We check the payment, then send the login to your email.</div>
-        <div class="account-modal-id" id="accountModalId"></div>
       </div>
     </div>
+    <div style="display:none!important"><div id="ac8ModalRankBadge"></div><div id="ac7ModalClassification"></div><strong id="accountModalLevel"></strong><strong id="accountModalMythics"></strong><strong id="accountModalRank"></strong><strong id="accountModalPlatform"></strong><div id="ac14ModalSummary"></div><div id="accountModalId"></div></div>
   </div>
 </div>
 
@@ -249,8 +245,9 @@
   </div>
 </div>
 
-<script src="./assets/art.js?v=170"></script>
-<script src="./assets/apex.js?v=170"></script>
+<script src="./assets/art.js?v=180"></script>
+<script src="./assets/skins.js?v=180"></script>
+<script src="./assets/apex.js?v=180"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -363,7 +360,7 @@ function openAccountDetails(id){
   
   features.forEach(([label,kind])=>{const chip=document.createElement("span");chip.className="ac7-modal-chip "+kind;chip.textContent=label;featureBox.appendChild(chip)});
  // Main GIF/image first, then additional screenshots. Avoid duplicates.
- acGalleryImages=ac19ImageList(a);acGalleryVideoUrl=acListingVideo(a);
+ acGalleryImages=ac19ImageList(a);acGalleryVideoUrl=acListingVideo(a);if(window.acShows&&window.acShows(a)){acGalleryImages=acGalleryImages.filter(u=>!/\/listings\/\d+\.webp/i.test(u));acGalleryVideoUrl=""}media.hidden=!acGalleryImages.length;
  const nav=document.getElementById("acGalleryNav"),thumbs=document.getElementById("acGalleryThumbs");thumbs.replaceChildren();nav.hidden=acGalleryImages.length<2;
  if(acGalleryImages.length){acGalleryImages.forEach((src,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",`View image ${i+1}`);const im=document.createElement("img");im.src=src;im.alt="";im.loading="lazy";im.decoding="async";b.appendChild(im);b.addEventListener("click",()=>acGalleryShow(i));thumbs.appendChild(b)});if(acGalleryImages.length<2)thumbs.replaceChildren();acGalleryShow(0)}
  else{media.replaceChildren();const n=document.createElement("div");n.className="account-modal-no-image";n.textContent="APEXCHEAP";media.appendChild(n)}
@@ -915,8 +912,8 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script src="./assets/fx.js?v=170"></script>
-<script src="./assets/store.js?v=170"></script>
-<script src="./assets/shop.js?v=170"></script>
+<script src="./assets/fx.js?v=180"></script>
+<script src="./assets/store.js?v=180"></script>
+<script src="./assets/shop.js?v=180"></script>
 </body>
 </html>

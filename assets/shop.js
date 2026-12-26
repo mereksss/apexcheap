@@ -26,43 +26,99 @@ function setup(){
  count("predator",list.filter(marketIsPredator).length);count("mythics",list.filter(a=>Number(a.mythics)>0).length);count("cheap",cheap.length);paint();
 }
 
-/* ---- full account view ---- */
-const modal=$("accountModal"),insp=$("inspect");let openId=0,spot=null;
-{const set=w=>{if(insp.__view){insp.__view.want=w;FX.kick()}};insp.addEventListener("pointerdown",()=>set(1));["pointerup","pointercancel","pointerleave"].forEach(n=>insp.addEventListener(n,()=>set(.3)))}
+/* ---- full account view: every item takes its turn in front, with the Legend it belongs to ---- */
+const modal=$("accountModal"),insp=$("inspect"),itemBox=$("spItem"),legBox=$("spLegs"),strip=$("spStrip"),word=$("spWord");
+let openId=0,spot=null,at=0,items=[],home="wraith",scene=null,hold=false;
 const code=a=>(String(a.title).match(/#(\d{2,6})/)||[])[1]||"";
+const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+/* what it is, whose it is, and the big word behind it */
+function about(it){
+ if(it.on)return{word:it.on,kind:`${it.on} ${it.kind}`,leg:it.sort==="P"?"":home};
+ if(FACE[it.group])return{word:legName(it.group),kind:`${legName(it.group)} heirloom`,leg:it.group};
+ if(it.group==="shards")return{word:"Shards",kind:"Unlocks a mythic of your choice in the game's store",leg:home};
+ if(it.group==="buster")return{word:"Sword",kind:"Mythic melee",leg:home};
+ if(it.group)return{word:"Mythic",kind:"Mythic melee",leg:home};
+ return{word:it.label||"",kind:/^apex-/.test(it.id)?"Prestige skin":"Reactive skin",leg:home};
+}
+window.acShows=a=>look(a.id).items.some(x=>x.label&&!/badge$/i.test(x.label));
+const tall=it=>it.sort==="P"||/^apex-/.test(it.id);
+/* free space for the item: from the top of the banner down to its name */
+function room(){const g=$("spGap").getBoundingClientRect(),c=insp.querySelector(".sp-cap").getBoundingClientRect(),h=Math.max(g.height,c.top-g.top-8);return{left:g.left,top:g.top,width:g.width,height:h}}
+function place(it){
+ const o=insp.getBoundingClientRect(),g=room(),slim=innerWidth<=760||innerWidth<innerHeight*.9,W=o.width,H=o.height,gx=g.left-o.left,gy=g.top-o.top,gun=it.shot&&!tall(it);
+ if(tall(it))return fit(it,gx+g.width*(slim?.5:.6),gy+g.height*(slim?.52:.52),g.width*.6,g.height*(slim?1.04:1.02),[0]);
+ const wants=gun?[it.ang]:isGun(it)?[-12]:[-46,46],mw=g.width*(slim?.92:gun?.68:.52),mh=g.height*(slim?.86:gun?.72:.9);
+ return fit(it,gx+g.width*(slim?(gun?.5:.6):gun?.39:.36),gy+g.height*(slim?.56:.5),R.min(mw,gun?860:760),mh,wants,1.5);
+}
+function layLeg(im,l){
+ const o=insp.getBoundingClientRect(),g=room(),slim=innerWidth<=760||innerWidth<innerHeight*.9,H=slim?g.height*1.25:R.min(o.height*1.02,o.width*.66),k=H/630;
+ im.style.width=1120*k+"px";im.style.height=H+"px";im.style.left=(g.left-o.left)+g.width*(slim?.5:.76)-(FACE[l][0]*.6+224)*k+"px";im.style.top=(slim?g.top-o.top-g.height*.12:o.height*.035)+"px";
+}
+function legend(l,d){
+ const old=legBox.lastElementChild;if(old&&old.dataset.l===l&&!old.dataset.out)return;
+ [...legBox.children].forEach(x=>{if(x.dataset.out)return;x.dataset.out=1;if(still){x.remove();return}x.animate([{opacity:getComputedStyle(x).opacity,translate:"0 0"},{opacity:0,translate:`${-d*5}% 0`}],{duration:420,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>x.remove(),()=>x.remove())});
+ if(!l)return;const im=new Image();im.alt="";im.dataset.l=l;im.onerror=()=>im.remove();im.src=legSrc(l);layLeg(im,l);legBox.append(im);
+ if(!still)im.animate([{opacity:0,translate:`${d*9}% 0`},{opacity:1,translate:"0 0"}],{duration:760,delay:90,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"});
+}
+function sizeWord(t){word.textContent=t;word.style.fontSize="100px";const g=$("spGap"),w=word.scrollWidth||1;word.style.fontSize=R.min(100*(innerWidth<=760?insp.clientWidth*.94:g.clientWidth*1.02)/w,insp.clientHeight*.5)+"px"}
+/* bring item i to the front; d is the way it travels */
+function put(i,d){
+ const it=items[i];if(!it)return;at=i;const n=about(it),p=spot=place(it),v=itemBox.__view;
+ [...itemBox.querySelectorAll("img")].forEach(o=>{if(o.dataset.out)return;o.dataset.out=1;if(still||!d){o.remove();return}o.animate([{opacity:1,translate:"0 0"},{opacity:0,translate:`${-d*46}% 6%`,rotate:`${-d*10}deg`}],{duration:380,easing:"cubic-bezier(.55,0,.85,.4)",fill:"forwards"}).finished.then(()=>o.remove(),()=>o.remove())});
+ const im=new Image();im.alt="";im.decoding="async";im.src=it.src;im.style.cssText=p.css;itemBox.prepend(im);
+ if(!still)im.animate(tall(it)?[{opacity:0,translate:"0 16%"},{opacity:1,translate:"0 0"}]:[{opacity:0,translate:`${(d||1)*62}% -8%`,rotate:`${(d||1)*16}deg`},{opacity:1,offset:.45},{opacity:1,translate:"0 0",rotate:"0deg"}],{duration:820,delay:d?110:240,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"});
+ if(v){v.c=0;v.done=false;v.world=FX.pick(it);v.want=0;clearTimeout(v.lag);v.lag=setTimeout(()=>{v.want=.5;FX.kick()},still?0:620)}
+ legend(n.leg,d||1);sizeWord(n.word);if(!still)word.animate([{opacity:0,translate:`${(d||1)*-7}% 0`},{opacity:1,translate:"0 0"}],{duration:900,easing:"cubic-bezier(.16,1,.3,1)"});
+ $("spName").textContent=it.label;$("spKind").textContent=cap1(n.kind);$("spCount").textContent=items.length>1?`${i+1} of ${items.length}`:"";
+ if(!still&&d)["spName","spKind"].forEach((k,q)=>$(k).animate([{opacity:0,translate:`${d*26}px 0`},{opacity:1,translate:"0 0"}],{duration:520,delay:120+q*60,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
+ strip.querySelectorAll("button").forEach((b,k)=>{b.setAttribute("aria-pressed",String(k===i));if(k===i){const l=b.offsetLeft-strip.clientWidth/2+b.offsetWidth/2;if(strip.scrollWidth>strip.clientWidth+4)strip.scrollTo({left:l,behavior:still||!d?"auto":"smooth"})}});
+ $("inspectTabs").querySelectorAll("[data-i]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.i)===i)));
+ /* have the next one ready before its turn */
+ const nx=items[(i+1)%items.length];if(nx&&nx!==it){new Image().src=nx.src;const l=about(nx).leg;if(l)new Image().src=legSrc(l)}
+}
+const pause=x=>{insp.classList.toggle("paused",x);$("spPlay").setAttribute("aria-label",x?"Play":"Pause")};
+const turnTo=(i,stop)=>{if(i===at)return;const n=items.length;if(stop)pause(true);put((i+n)%n,i>at?1:-1)};
+strip.addEventListener("animationend",e=>{if(e.animationName==="sp-run"&&openId&&items.length>1)put((at+1)%items.length,1)});
+strip.onclick=e=>{const b=e.target.closest("button");if(b)turnTo(Number(b.dataset.i),true)};
+$("spPlay").onclick=()=>pause(!insp.classList.contains("paused"));
+insp.addEventListener("pointerdown",e=>{if(e.target.closest("button,a,.sp-bar"))return;hold=true;insp.classList.add("held");const v=itemBox.__view;if(v){v.want=1;FX.kick()}});
+["pointerup","pointercancel","pointerleave"].forEach(n=>insp.addEventListener(n,()=>{if(!hold)return;hold=false;insp.classList.remove("held");const v=itemBox.__view;if(v)v.want=.5}));
+if(!still&&matchMedia("(hover:hover)").matches)insp.addEventListener("pointermove",e=>{const r=insp.getBoundingClientRect();insp.style.setProperty("--mx",((e.clientX-r.left)/r.width*2-1).toFixed(3));insp.style.setProperty("--my",((e.clientY-r.top)/r.height*2-1).toFixed(3))});
+new IntersectionObserver(es=>insp.classList.toggle("off",!es[0].isIntersecting),{threshold:.35}).observe(insp);
 function show(a){
- openId=Number(a.id);const L=look(a.id),items=L.all.filter(x=>x.label),s=APEX.seasons(a);let at=0;
- /* the mythic wall: everything we can show, biggest things first. Point at one and it powers up, click and it goes in the Legend's place */
- const wallEl=$("inspectTabs"),kind=x=>x.group?0:/^(void-disruption|apex-)/.test(x.id)?1:2,names=["Mythics","Mythic weapons and prestige skins","Reactive skins"],extra=APEX.named(a);
- wallEl.innerHTML=items.length>1?names.map((t,g)=>{const l=items.filter(x=>kind(x)===g);return l.length?`<h3>${t}</h3><div class="mw${g===2?" low":""}">${l.map(x=>`<button type="button" data-i="${items.indexOf(x)}" aria-pressed="${items.indexOf(x)===0}"><i></i><span>${E(x.label)}</span></button>`).join("")}</div>`:""}).join("")+(extra.length?`<p>Also on it: ${extra.map(E).join(", ")}</p>`:""):(items[0]?`<p>${E(items[0].label)}</p>`:"")+(extra.length?`<p>Also on it: ${extra.map(E).join(", ")}</p>`:"");
- const put=(i,d)=>{const it=(items[i]||L.items[0]),W=insp.clientWidth,H=insp.clientHeight,CX=W*(W>560?.68:.62),CY=H*(W>560?.56:.62),deg=turn(it.ang,it.ang!=null&&R.abs(it.ang)<=30?[-14]:[-46,46]),[bw,bh,ox,oy]=box(it,deg),k=R.min(W*(W>560?.56:.7)/bw,H*(W>560?.74:.56)/bh,1.6),im=new Image();im.src=it.src;im.alt=it.label||"";im.style.width=it.w*k+"px";im.style.left=CX+"px";im.style.top=CY+"px";const base=`translate(-50%,-50%) translate(${-ox*k}px,${-oy*k}px)`;im.style.transform=`${base} rotate(${deg}deg)`;
-  spot={src:it.src,ang:it.ang,deg,w:it.w*k,h:it.hh*k,x:CX-ox*k,y:CY-oy*k};if(insp.__view){insp.__view.c=0;insp.__view.done=false}const old=insp.querySelector("img:not(.fx-world):not(.insp-leg):not(.gone)");old&&old.classList.add("gone");insp.insertBefore(im,insp.querySelector(".fx-energy"));if(old)still||!d?old.remove():old.animate([{opacity:1},{opacity:0,translate:`${-d*45}% 0`}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)"}).finished.then(()=>old.remove());
-  if(!still)im.animate([{translate:`${(d||1)*60}% 0`,opacity:0,rotate:`${(d||1)*24}deg`},{translate:"0 0",opacity:1,rotate:"0deg"}],{duration:720,easing:"cubic-bezier(.16,1,.3,1)"});at=i};
- FX.drop(insp.__view);insp.replaceChildren();spot=null;{const v=insp.__view=FX.view(insp,{world:L.world,items:()=>spot?[spot]:[],modal:true});v.want=.3;v.on=true}
- {const g=new Image();g.className="insp-leg";g.alt=legName(L.leg);g.onerror=()=>g.remove();g.src=legSrc(L.leg);insp.append(g);const lay=()=>{const W=insp.clientWidth,H=insp.clientHeight,k=H*1.02/630;g.style.width=1120*k+"px";g.style.height=630*k+"px";g.style.left=W*(W>560?.32:.4)-(FACE[L.leg][0]*.6+224)*k+"px";g.style.top=H*.04+"px"};requestAnimationFrame(lay)}
+ openId=Number(a.id);const L=look(a.id),s=APEX.seasons(a),kind=x=>x.group?0:x.sort==="M"||x.sort==="P"||/^(void-disruption|apex-)/.test(x.id)?1:x.sort==="L"?3:2,names=["Mythics","Mythic weapons and prestige skins","Reactive skins","Legendary skins"],extra=APEX.named(a),also=extra.length?`<p>Also on it: ${extra.map(E).join(", ")}</p>`:"";
+ home=L.leg;{const l=L.all.filter(x=>x.label),f=l[0];items=l.map((x,i)=>[x,i]).sort((p,q)=>(q[0]===f)-(p[0]===f)||kind(p[0])-kind(q[0])||p[1]-q[1]).map(x=>x[0])}
+ const known=window.acShows(a);insp.classList.toggle("bare",!known);if(!known)items=L.items.slice(0,1).map(x=>({...x,label:x.label||""}));
+ {const l=lines(a),c0=code(a);$("accountModalTitle").innerHTML=(c0?`<small>#${c0}</small>`:"")+E(l[0]||a.title)+(l[1]?`<span>${E(l.slice(1).join(" "))}</span>`:"")}
+ $("inspectLeads").innerHTML=APEX.leads(a.id).slice(0,1).map(t=>`<li>${t}</li>`).join("");
+ $("inspectTrack").innerHTML=APEX.stats(a).map(t=>`<div${t.best?' class="top"':""}><dd>${t.text}</dd><dt>${t.label}${t.best?", best in the shop":""}</dt></div>`).join("");
+ $("inspectSeas").innerHTML=Object.keys(s).length?acSeasonList(a,40):"";$("inspectSeas").classList.toggle("many",Object.keys(s).length>4);
+ $("inspectWorks").innerHTML="<h3>Works on</h3>"+acWorks(a);
+ document.querySelectorAll("#accountModalDescription .ac-desc-sec").forEach(d=>{const h=d.querySelector("h4");if(h){const t=h.textContent.trim().toUpperCase();if(t==="RANKED")d.remove();else h.textContent={MYTHICS:"Mythics",COLLECTION:"Collection",DELIVERY:"Delivery"}[t]||h.textContent}});
+ const near=APEX.similar(a,x=>look(x.id).all.filter(y=>y.group).map(y=>y.group),3);$("inspectLike").innerHTML=near.length?`<h3>Similar accounts</h3><div>${near.map(b=>`<button type="button" data-like="${b.id}" ><i style="${face(look(b.id).leg,150,104,230)}"></i><span>${E(lines(b).join(" "))}</span><b>${money(b.price)}</b></button>`).join("")}</div>`:"";
+ $("inspectPacks").hidden=!L.all.some(x=>x.group&&x.group!=="raptor");
+ const wallEl=$("inspectTabs");
+ wallEl.innerHTML=(known&&items.length>1?names.map((t,g)=>{const l=items.filter(x=>kind(x)===g);return l.length?`<h3>${t}</h3><div class="mw${g>1?" low":""}">${l.map(x=>`<button type="button" data-i="${items.indexOf(x)}"><i></i><span>${E(x.label)}</span></button>`).join("")}</div>`:""}).join(""):"")+also;
+ strip.innerHTML=items.length>1?items.map((x,i)=>`<button type="button" data-i="${i}" title="${E(x.label)}" aria-label="${E(x.label)}"><img src="${x.src}" alt="" decoding="async"><i></i></button>`).join(""):"";$("spPlay").hidden=items.length<2;
+ FX.drop(scene);FX.drop(itemBox.__view);itemBox.replaceChildren();legBox.replaceChildren();spot=null;pause(still);insp.classList.remove("held");
+ scene=FX.view(insp,{world:L.world,modal:true});scene.on=true;
+ {const v=itemBox.__view=FX.view(itemBox,{world:L.world,bare:true,modal:true,over:$("spGlow"),items:()=>spot?[spot]:[]});v.on=true}
  requestAnimationFrame(()=>{put(0,0);FX.kick()});
- let hot=null;FX.drop(wallEl.__view);if(items.length>1){const lay=()=>{wallEl.querySelectorAll("[data-i]").forEach(b=>{const it=items[b.dataset.i],h=b.firstChild,W=h.clientWidth,H=h.clientHeight,p=fit(it,W/2,H/2,W*(isGun(it)?.92:.8),H*.84,isGun(it)?[-14]:[-56,56]);h.innerHTML="";const im=new Image();im.src=it.src;im.alt="";im.loading="lazy";im.decoding="async";im.style.cssText=p.css;h.append(im);b.__p=p;b.__it=it})};requestAnimationFrame(lay);
+ let hot=null;FX.drop(wallEl.__view);wallEl.__view=null;wallEl.__lay=null;
+ if(wallEl.querySelector("[data-i]")){const lay=()=>{wallEl.querySelectorAll("[data-i]").forEach(b=>{const it=items[b.dataset.i],h=b.firstChild,W=h.clientWidth,H=h.clientHeight,g=isGun(it)||it.shot&&!tall(it),p=fit(it,W/2,H/2,W*(g?.92:.8),H*.86,it.shot?[it.ang||0]:g?[-12]:[-56,56]);h.innerHTML="";const im=new Image();im.loading="lazy";im.src=it.src;im.alt="";im.decoding="async";im.style.cssText=p.css;h.append(im);b.__p=p;b.__it=it})};requestAnimationFrame(lay);
   const v=wallEl.__view=FX.view(wallEl,{world:L.world,bare:true,modal:true,items:()=>{if(!hot||!hot.__p)return[];const h=hot.firstChild,r=h.getBoundingClientRect(),o=wallEl.getBoundingClientRect();return[{...hot.__p,x:hot.__p.x+r.left-o.left,y:hot.__p.y+r.top-o.top,world:FX.pick(hot.__it)}]}});v.on=true;
   wallEl.onpointerover=e=>{const b=e.target.closest("[data-i]");if(b&&b!==hot){hot=b;v.c=Math.min(v.c,.15);v.want=.8;FX.kick()}};wallEl.onpointerleave=()=>{v.want=0};wallEl.onfocusin=wallEl.onpointerover;wallEl.__lay=lay}
- $("inspectTabs").onclick=e=>{const b=e.target.closest("[data-i]");if(!b||Number(b.dataset.i)===at)return;const i=Number(b.dataset.i);wallEl.querySelectorAll("[data-i]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));put(i,i>at?1:-1);const r=insp.getBoundingClientRect();if(r.bottom<innerHeight*.45)insp.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})};
- {const l=lines(a),c0=code(a);$("accountModalTitle").innerHTML=(c0?`<small>#${c0}</small>`:"")+E(l[0]||a.title)+(l[1]?`<span>${E(l.slice(1).join(" "))}</span>`:"")}
- $("inspectLeads").innerHTML=APEX.leads(a.id).map(t=>`<li>${t}</li>`).join("");
- $("inspectTrack").innerHTML=APEX.stats(a).map(t=>`<div${t.best?' class="top"':""}><dt>${t.label}</dt><dd>${t.text}</dd><i style="--v:${t.share.toFixed(3)}"></i></div>`).join("");
- $("inspectWorks").innerHTML="<h3>Works on</h3>"+acWorks(a);
- const near=APEX.similar(a,x=>look(x.id).all.map(y=>y.group||y.src),3);$("inspectLike").innerHTML=near.length?`<h3>Similar accounts</h3><div>${near.map(b=>`<button type="button" data-like="${b.id}" ><i style="${face(look(b.id).leg,150,104,230)}"></i><span>${E(lines(b).join(" "))}</span><b>${money(b.price)}</b></button>`).join("")}</div>`:"";
- document.querySelectorAll("#accountModalDescription .ac-desc-sec").forEach(d=>{const h=d.querySelector("h4");if(h){const t=h.textContent.trim().toUpperCase();if(t==="RANKED")d.remove();else h.textContent={MYTHICS:"Mythics",COLLECTION:"Collection",DELIVERY:"Delivery"}[t]||h.textContent}});
- const n=Object.keys(s).length;$("inspectSeas").innerHTML=n?`<h3>Ranked record</h3>${acSeasonList(a,40)}`:"";
- const heir=L.all.some(x=>x.group&&x.group!=="raptor");$("inspectPacks").hidden=!heir;
+ wallEl.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;turnTo(Number(b.dataset.i),true);insp.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})};
  const c=code(a);if(c)history.replaceState(null,"","#"+c);
 }
 const fill=window.ac15PopulateModal;window.ac15PopulateModal=a=>{fill&&fill(a);show(a)};
 const shut=()=>{if(location.hash&&/^#\d+$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)};
-new MutationObserver(()=>{if(!modal.classList.contains("open")&&openId){openId=0;FX.drop(insp.__view);insp.__view=null;FX.drop($("inspectTabs").__view);$("inspectTabs").__view=null;shut();FX.kick()}}).observe(modal,{attributes:true,attributeFilter:["class"]});
+new MutationObserver(()=>{if(!modal.classList.contains("open")&&openId){openId=0;FX.drop(scene);scene=null;FX.drop(itemBox.__view);itemBox.__view=null;strip.replaceChildren();FX.drop($("inspectTabs").__view);$("inspectTabs").__view=null;shut();FX.kick()}}).observe(modal,{attributes:true,attributeFilter:["class"]});
 const step=d=>{const i=list.findIndex(a=>Number(a.id)===openId);if(i>=0){openAccountDetails(list[(i+d+list.length)%list.length].id);modal.scrollTop=0}};
 $("inspectLike").onclick=e=>{const b=e.target.closest("[data-like]");if(b){openAccountDetails(b.dataset.like);modal.scrollTop=0}};
 $("inspectPrev").onclick=()=>step(-1);$("inspectNext").onclick=()=>step(1);
 $("inspectLink").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
-addEventListener("resize",()=>{const w=$("inspectTabs");if(openId&&w.__lay)w.__lay()});
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!openId)return;const w=$("inspectTabs"),im=itemBox.querySelector("img");w.__lay&&w.__lay();if(items[at]&&im){spot=place(items[at]);im.style.cssText=spot.css;sizeWord(word.textContent);const l=legBox.lastElementChild;l&&layLeg(l,l.dataset.l)}},120)});
 function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id)}
 addEventListener("hashchange",fromHash);
 document.querySelectorAll(".cat[data-world]").forEach(c=>FX.view(c,{world:c.dataset.world}));

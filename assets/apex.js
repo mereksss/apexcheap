@@ -24,6 +24,7 @@ function kills(a){try{return num(window.ac15ExtractStats(a).kills)}catch(e){retu
 /* stat trackers, read from the listing text */
 function stats(a){let v={};try{v=window.ac15ExtractStats(a)}catch(e){}
  const d=String(a.details||""),rankedKd=/ranked\s+k\s*\/\s*d/i.test(d);
+ {const w=d.match(/career wins:?\s*([\d,]+)/i)||d.match(/([\d,]+)\s+career wins/i)||d.match(/([\d,]+)\s+ranked wins/i);if(w)v={...v,wins:w[1]}}
  return[["level","Level",a.level],["mythics","Mythics",a.mythics],["kills","Career kills",v.kills],["damage","Career damage",v.damage],["wins",/ranked wins/i.test(d)&&!/career wins/i.test(d)?"Ranked wins":"Career wins",v.wins],["kd",rankedKd?"Ranked K/D":"Lifetime K/D",v.kd],["legendary","Legendary skins",v.legendary]]
  .map(([k,label,raw])=>({k,label,n:num(raw),text:/[km]$/i.test(String(raw||"").trim())?String(raw).trim().toUpperCase():num(raw).toLocaleString("en-US")})).filter(x=>x.n>0).map(x=>({...x,share:top[x.k]?Math.min(1,x.n/top[x.k]):1,best:list0>2&&top[x.k]===x.n}))}
 let top={},list0=0;
@@ -50,9 +51,12 @@ const SHOWN={
 "0024":"Gravity Maw|Raptor's Claw|Void Disruption|Overheat|Radiance Burst|Wrath of Fenrir|Torch Bearer|Heart of the Divine|Dream Machine|Polished Piercer|Scream Machine",
 "0023":"Suzaku|Raven's Bite|Energy Reader|Hope's Dawn|Hope's Dusk|Raptor's Claw|Garra de Alanza|Dead Man's Curve|Showstoppers|Shock Sticks|Problem Solver|Apex Voidshifter|Apex Icon|Winter Soul|Laser Eviscerator|Headliner|Fortune Hunter|Cosmic Cannon|Heat Sink"};
 /* owned, but there is no clean picture of exactly this version, so it is only named */
-const NAMED={"0033":["Molten Katar","Cobalt Katar"],"0030":["Power Sword (full set)"],"0028":["Hadoken","Gladius Katar (full set)","Cobalt Katar","Frozen Claw","Fluorescent Claw"],"0027":["Power Sword (4/5 set)"],"0025":["Neon Claw","Fluorescent Claw"]};
+const NAMED={"0033":["Molten Katar","Cobalt Katar"],"0030":["Power Sword (full set)"],"0028":["Hadoken","Gladius Katar (full set)","Cobalt Katar","Frozen Claw","Fluorescent Claw","Wrath Unbound (EVA-8)"],"0027":["Power Sword (4/5 set)"],"0025":["Neon Claw","Fluorescent Claw"]};
 /* the text says Raptor's Claw, but it is another colour than the picture */
 const NOT={"0025":["raptor"]};
+/* the skins in the account's own video, as item pictures */
+const KIND={R:"reactive skin",L:"legendary skin",M18:"mythic weapon, full 18 of 18 set",P3:"prestige skin, level 3"};
+function skins(a){const c=code(a);return((window.AC_SKINS||{})[c]||[]).map(k=>({src:`./assets/skins/${c}-${k[0]}.webp`,label:k[1],on:k[2],sort:k[3][0],kind:KIND[k[3]]||"skin",w:k[4],hh:k[5],ang:k[6],s:k[7],id:"skin",group:"",shot:true}))}
 const code=a=>(String(a.title).match(/#(\d{2,6})/)||[])[1]||"";
-return{shown:a=>SHOWN[code(a)]?SHOWN[code(a)].split("|").join("\n"):"",named:a=>NAMED[code(a)]||[],not:a=>NOT[code(a)]||[],stats,trackers,works,similar,section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
+return{skins,shown:a=>SHOWN[code(a)]?SHOWN[code(a)].split("|").join("\n"):"",named:a=>NAMED[code(a)]||[],not:a=>NOT[code(a)]||[],stats,trackers,works,similar,section,NAMES,badge,seasons,runsOn,kills,load,leads:id=>best[id]||[],list:()=>all};
 })();
