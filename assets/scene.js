@@ -83,7 +83,7 @@ function make(canvas,{still=false,onFail}={}){
   const item=([P,x])=>{if(!x.t.ok)return;if(x.pop)x.pop*=Math.exp(-pdt*7);const pk=1+.07*(x.pop||0);const r=x.t.w/x.t.h,w=r>1?P.w:P.w*r,h=r>1?P.w/r:P.w,o=x.out?1-io(x.out):1;draw(A,x.t,P.x+par[0]*P.z*-10*dpr,P.y,w*pk*(x.out?1+.06*x.out:1),h*pk,P.ry,P.rz,{p:x.out?o:x.p>=1?1:io(x.p),hol:x.out?o:x.hol,a:1,dim:P.dim,lit:Math.sin(P.ry*1.6)*.9,k:x.kind})};
   L.filter(x=>x[0].z<-.12).forEach(item);
   legs=legs.filter(l=>l.out<1);for(const l of legs){if(l.t.bad&&l.fb){l.t=load(l.fb);l.fb=null}if(!l.t.ok)continue;if(l.out)l.out=Math.min(1,l.out+dt*2.4);l.hol=Math.min(1,l.hol+dt*2.5);if(l.want>l.p)l.p=Math.min(1,l.p+dt/1.5);else if(l.want<l.p)l.p=Math.max(0,l.p-dt/.8);
-   const s=small(),h=l.pres?H*(s?.86:.7):H*(s?1.2:1.04),w=h*l.t.w/l.t.h,y=l.pres?H*(s?.86:.8)-h/2:H*(s?.62:.55),a=l.out?1-io(l.out):1;draw(A,l.t,W/2+par[0]*5*dpr,y+Math.sin(T*.8)*H*.003,w,h*(1+.004*Math.sin(T*1.3)),par[0]*.05,0,{p:l.p>=1?1:io(l.p),hol:l.hol*a,a,dim:0,lit:-1.4+((T*.12)%3.4),k:0})}
+   const s=small(),h=l.pres?H*(s?.94:.84):H*(s?1.2:1.04),w=h*l.t.w/l.t.h,y=l.pres?H*(s?.97:.9)-h/2:H*(s?.62:.55),a=l.out?1-io(l.out):1;draw(A,l.t,W/2+par[0]*5*dpr,y+Math.sin(T*.8)*H*.003,w,h*(1+.004*Math.sin(T*1.3)),par[0]*.05,0,{p:l.p>=1?1:io(l.p),hol:l.hol*a,a,dim:0,lit:-1.4+((T*.12)%3.4),k:0})}
   L.filter(x=>x[0].z>=-.12).forEach(item);
   /* embers from the ring, sparks from the printer */
   if(!still){if(sparks.length<46+on*50&&Math.random()<.5){const a=Math.random()*6.28;sparks.push({x:W*.5+Math.cos(a)*W*.36,y:H*.8+Math.sin(a)*H*.1,vx:(Math.random()-.5)*10*dpr,vy:-(14+Math.random()*34)*dpr,l:0,d:2.2+Math.random()*2.4,s:(2+Math.random()*4)*dpr,c:tint,e:1})}

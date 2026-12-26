@@ -13,7 +13,7 @@ const TABS=[["heirloom","Heirlooms"],["coin","Coins and shards"],["uni","Univers
 const SAY={coin:"Apex Coins and Exotic Shards cost half of what the game store asks.",heirloom:"A Legend's own melee weapon.",uni:"Melee weapons that every Legend can use. A recolour needs the original, so we add it for you.",katar:"Each finish unlocks from left to right, as in the game. Tap how far you want it. Nitride is free once the other five finishes have that part.",prestige:"Shown at the third and last level.",gun:"A recolour needs the original, so we add it for you.",rank:"One rank for each season.",react:"Skins that change as you get kills.",rare:"Event and store skins that players look for most.",pass:"A finished pass brings its reactive skins and its level 110 badge, so you don't pay for those twice.",badge:"Hard to get badges. With numbered badges you own the highest one you reached.",prime:"Skins from old Prime Gaming drops."};
 /* which tab an item lives in */
 const grp=x=>({arena:"rank",feat:"badge"})[x.g]||x.g;
-const src=a=>({a:"./assets/art/",b:"./assets/build/",g:"./assets/build/",s:"./studio-art/"})[a[0]]+a.slice(2)+"?v=250";
+const src=a=>({a:"./assets/art/",b:"./assets/build/",g:"./assets/build/",s:"./studio-art/"})[a[0]]+a.slice(2)+"?v=260";
 const pic=(x,lazy=1)=>x.a[0]==="g"?`<i class="ic" style="--m:url('${new URL(src(x.a),location.href).href}')"></i>`:`<img src="${esc(src(x.a))}" alt="" ${lazy?'loading="lazy"':""} decoding="async" draggable="false">`;
 /* full name of an item when it stands alone */
 function name(x){
@@ -33,10 +33,16 @@ const offered=x=>!(prices.ready&&live(x)&&live(x).available===false);
 const QT={[SHARDS]:{max:()=>50,amt:n=>150*n,word:"Mythic Shards",curve:1.4},
  "apex-coins":{max:x=>cap5(x),packs:[[10,11500,99.99],[6,6700,59.99],[4,4350,39.99],[2,2150,19.99],[1,1000,9.99]],word:"Apex Coins",curve:2.3},
  "exotic-shards":{max:x=>cap5(x),packs:[[8,110,79.99],[4,50,39.99],[1,10,9.99]],word:"Exotic Shards",curve:2.3}};
-/* loose pieces: every pack of shards drops at least one more, coins go by the size of the amount. The cards hold more of them than the stage */
-const PILE={[SHARDS]:"shard","apex-coins":"coin","exotic-shards":"exo"},MOST={[SHARDS]:()=>52,"apex-coins":s=>s?46:74,"exotic-shards":s=>s?38:56};
-const loose=(id,s)=>{const n=qn(id);if(!n)return 0;if(id===SHARDS)return Math.round(s?2+Math.min(n,10)+Math.max(0,n-10)*.6:3+Math.min(n,10)*2+Math.max(0,n-10)*.8);return Math.round((s?.7:1)*(3+52*Math.pow(n/QT[id].max(id),.45)))};
-const inCup=(id,s)=>{const n=qn(id),m=MOST[id](s);return!n?0:id===SHARDS?Math.min(m,n+2):Math.round(3+(m-3)*Math.pow(n/QT[id].max(id),.5))};
+/* loose pieces that can be counted. One Mythic crystal is one pack of 150. Coins and Exotic Shards come in three sizes, each worth ten of the one before,
+   and a smaller piece stands for a rest below the first size: [worth, size] */
+const PILE={[SHARDS]:"shard","apex-coins":"coin","exotic-shards":"exo"},UNIT={[SHARDS]:150,"apex-coins":1000,"exotic-shards":10},SIZE=[1,1.5,2.15];
+function pieces(id){const n=qn(id),u=UNIT[id],a=amt(id,n);if(id===SHARDS)return[{t:"shard",w:u,m:1,n}];const k=Math.floor(a/u),r=a-k*u,s=k<30?k:20+k%10,q=(k-s)/10,m=q<20?q:10+q%10,g=(q-m)/10,t=PILE[id];
+ return[{t,w:u,m:SIZE[0],n:s},{t,w:u*10,m:SIZE[1],n:m},{t,w:u*100,m:SIZE[2],n:g},{t,w:0,m:r?.5+.35*r/u:.7,n:r?1:0}]}
+const kinds=id=>pieces(id).map((p,i)=>({key:id+":"+i,of:id,tier:i,t:p.t,m:p.m,n:p.n}));
+/* the largest pile a card has to hold, so that one coin keeps one size */
+const FULL={[SHARDS]:125,"apex-coins":190,"exotic-shards":220};
+/* what each size is worth and how many are in the pile */
+function worth(id){const P=pieces(id).filter(p=>p.n&&p.w),r=id===SHARDS?0:amt(id,qn(id))%UNIT[id];if(!P.length)return`<ul class="worth"><li class="w-${PILE[id]}"><i></i>1 ${id===SHARDS?"crystal":id==="apex-coins"?"coin":"shard"} in the pile is ${num(UNIT[id])}</li></ul>`;return P.length?`<ul class="worth" aria-label="What is in the pile">${P.reverse().map(p=>`<li class="w-${p.t}${p.m>2?" b":p.m>1.2?" m":""}"><i></i><b>${p.n}</b> &times; ${num(p.w)}</li>`).join("")}${r?`<li class="w-${PILE[id]} s"><i></i><b>1</b> &times; ${num(r)}</li>`:""}</ul>`:""}
 const cap5=id=>Math.min(1000,Math.floor(5000/(raw(BY.get(id)).v||5))),num=n=>Math.round(n).toLocaleString("en-US");
 const split=(id,n)=>QT[id].packs.map(([u,a,p])=>{const k=Math.floor(n/u);n-=k*u;return[k,a,p]}),amt=(id,n)=>QT[id].packs?split(id,n).reduce((t,[k,a])=>t+k*a,0):QT[id].amt(n),store=(id,n)=>split(id,n).reduce((t,[k,,p])=>t+k*p,0);
 const qn=id=>picked.has(id)?(picked.q&&picked.q[id])||1:0,packs=()=>qn(SHARDS),all=()=>[...picked].map(i=>QT[i]&&qn(i)>1?`${i}*${qn(i)}`:i);
@@ -120,15 +126,17 @@ function restore(){const q=new URLSearchParams(location.search);let ids=null;
 
 /* ---------- the shelf ---------- */
 const leg=x=>x.g==="prestige"?" pres":(x.g==="prime"||x.g==="rare")&&x.l?" leg":["rank","arena","badge","feat","pass"].includes(x.g)?" coin":"";
-function card(x){const on=has(x),off=!offered(x),c=cost(x);return`<button type="button" class="it${on?" on":""}${off?" off":""}" data-id="${x.id}" aria-pressed="${on}"><span class="it-art${leg(x)}">${pic(x)}</span><span class="it-body"><b>${esc(["rank","arena","pass","feat"].includes(x.g)?name(x):x.fin?`${x.fin} Katar ${x.n.toLowerCase()}`:x.n)}</b><span>${esc(sub(x))}</span><i>${off?"Not available":tag(c)}</i></span></button>`}
+/* the box has the light of the item's rarity in the game shop: red for mythic, amber for legendary */
+const RAR={heirloom:" r-m",uni:" r-m",katar:" r-m",prestige:" r-m",gun:" r-m",react:" r-l",rare:" r-l",prime:" r-l"};
+function card(x){const on=has(x),off=!offered(x),c=cost(x);return`<button type="button" class="it${RAR[x.g]||""}${on?" on":""}${off?" off":""}" data-id="${x.id}" aria-pressed="${on}"><span class="it-art${leg(x)}">${x.g==="prestige"?pic({a:x.a.replace("b:p-","b:pc-")}):pic(x)}</span><span class="it-body"><b>${esc(["rank","arena","pass","feat"].includes(x.g)?name(x):x.fin?`${x.fin} Katar ${x.n.toLowerCase()}`:x.n)}</b><span>${esc(sub(x))}</span><i>${off?"Not available":tag(c)}</i></span></button>`}
 const step=id=>{const n=qn(id),Q=QT[id],p=!Q.packs;return`<div class="step${p?"":" long"}" role="group" aria-label="${Q.word}"><button type="button" data-pack="-1" data-for="${id}" aria-label="Less"${n?"":" disabled"}>&minus;</button><input type="text" inputmode="numeric" maxlength="${p?2:9}" value="${p?n:num(amt(id,n))}" data-packs="${id}" aria-label="${p?"How many times 150 shards":"How many "+Q.word}"><button type="button" data-pack="1" data-for="${id}" aria-label="More"${n<Q.max(id)?"":" disabled"}>+</button></div>`};
-const shardCard=()=>{const x=BY.get(SHARDS),c=raw(x),n=packs();return`<div class="fam-box packs${n?" on":""}">${card(x).replace('</span><span class="it-body">',`<canvas data-bin="${SHARDS}" aria-hidden="true"></canvas></span><span class="it-body">`)}<div class="packs-n">${step(SHARDS)}<p><b>${n?`${num(150*n)} shards`:"How many?"}</b>${n>1&&c.v?usd(c.v*n):"1 is 150 shards"}</p></div></div>`};
+const shardCard=()=>{const x=BY.get(SHARDS),c=raw(x),n=packs();return`<div class="fam-box packs${n?" on":""}">${card(x).replace('</span><span class="it-body">',`<canvas data-bin="${SHARDS}" aria-hidden="true"></canvas></span><span class="it-body">`)}<div class="packs-n">${step(SHARDS)}<p><b>${n?`${num(150*n)} shards`:"How many?"}</b>${n>1&&c.v?usd(c.v*n):n?"for 1 mythic":"150 each"}</p></div></div>`};
 /* an amount on a slider. Small amounts get more room on it than big ones */
 const RANGE=1000,toBar=(id,n)=>Math.round(RANGE*Math.pow(n/QT[id].max(id),1/QT[id].curve)),fromBar=(id,v)=>{const m=QT[id].max(id),n=Math.round(m*Math.pow(v/RANGE,QT[id].curve));return v>0?Math.max(1,n):0};
 function cash(id){const x=BY.get(id),Q=QT[id],n=qn(id),c=raw(x),v=c.v||0,off=!offered(x),m=Q.max(id);
  return`<section class="cash${n?" on":""}${off?" offd":""}" data-cash-id="${id}"><div class="cash-art">${pic(x)}<canvas data-bin="${id}" aria-hidden="true"></canvas></div><div class="cash-in"><h3>${n?`<span data-roll="${id}">${num(amt(id,n))}</span> `:""}${Q.word}</h3><p class="cash-p"><b>${off?"Not available":usd(v*Math.max(1,n))}</b>${off?"":n?(Q.packs?`<s>${usd(store(id,n))}</s> in the game store`:`${n} ${n>1?"mythics":"mythic"} of your choice`):Q.packs?`for ${num(amt(id,1))}, half of the game store price`:"for 150, enough for one mythic"}</p>
  <input type="range" min="0" max="${RANGE}" step="1" value="${toBar(id,n)}" style="--f:${(toBar(id,n)/RANGE*100).toFixed(1)}%" data-cash="${id}" aria-label="${Q.word}" aria-valuetext="${num(amt(id,n))}"${off?" disabled":""}>
- <div class="cash-row">${step(id)}${Q.packs?`<div class="adds">${[...Q.packs].reverse().map(([u,a])=>`<button type="button" class="chip" data-add="${u}" data-for="${id}"${n+u>m?" disabled":""}>+${num(a)}</button>`).join("")}</div>`:`<p class="fine">1 is 150 shards. Up to ${num(amt(id,m))}.</p>`}</div>${Q.packs?`<p class="fine">Up to ${num(amt(id,m))} for ${usd(m*v)}.</p>`:""}</div></section>`}
+ <div class="cash-row">${step(id)}${Q.packs?`<div class="adds">${[...Q.packs].reverse().map(([u,a])=>`<button type="button" class="chip" data-add="${u}" data-for="${id}"${n+u>m?" disabled":""}>+${num(a)}</button>`).join("")}</div>`:`<p class="fine">1 is 150 shards. Up to ${num(amt(id,m))}.</p>`}</div>${off?"":worth(id)}${Q.packs?`<p class="fine">Up to ${num(amt(id,m))} for ${usd(m*v)}.</p>`:""}</div></section>`}
 const any=x=>x.id===SHARDS?shardCard():QT[x.id]?cash(x.id):card(x);
 const chip=(x,t,img)=>`<button type="button" class="chip${has(x)?" on":""}" data-id="${x.id}" aria-pressed="${has(x)}">${img||""}${esc(t)}</button>`;
 function family(x){const v=FAMS.get(x.id)||[],on=has(x);if(!v.length)return`<div class="fam-box">${card(x)}</div>`;const p=cost(v[0]);
@@ -174,12 +182,12 @@ let dragging=null;
 /* ---------- the loose pieces ---------- */
 const cupOf=new Map();let heap=null;
 function cups(now){if(!window.AC_PILE)return;for(const[c,p]of cupOf)if(!c.isConnected){p.destroy();cupOf.delete(c)}
- document.querySelectorAll("#shelf canvas[data-bin]").forEach(c=>{const id=c.dataset.bin;let p=cupOf.get(c),nu=!p;if(nu){const art=c.parentElement;p=AC_PILE.make(c,{still:calm,cup:true});cupOf.set(c,p);touchy(art,c,p)}p.set(qn(id)||!nu?[{key:id,t:PILE[id],n:inCup(id,small()),max:MOST[id](small())}]:[],nu||now)})}
+ document.querySelectorAll("#shelf canvas[data-bin]").forEach(c=>{const id=c.dataset.bin;let p=cupOf.get(c),nu=!p;if(nu){const art=c.parentElement;p=AC_PILE.make(c,{still:calm,cup:true});cupOf.set(c,p);touchy(art,c,p)}p.set(qn(id)||!nu?kinds(id):[],nu||now,FULL[id])})}
 function touchy(host,cv,p){const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,e.timeStamp]};host.addEventListener("pointermove",e=>p.point(...at(e)),{passive:true});host.addEventListener("pointerleave",()=>p.leave());host.addEventListener("pointercancel",()=>p.leave());let d=null;host.addEventListener("pointerdown",e=>{d=[e.clientX,e.clientY]});host.addEventListener("pointerup",e=>{if(d&&Math.hypot(e.clientX-d[0],e.clientY-d[1])<8){const[x,y]=at(e);p.hop(x,y)}d=null;if(e.pointerType!=="mouse")p.leave()})}
 /* the headline is solid: pieces land on its letters */
 function ledges(){const S=$("scene").getBoundingClientRect(),o=[];for(const[el,cap]of[[$("title"),1],[$("lead"),0]]){if(el.hidden)continue;const r=document.createRange();r.selectNodeContents(el);const fs=parseFloat(getComputedStyle(el).fontSize);for(const q of r.getClientRects()){if(q.width<4)continue;const base=q.top+q.height*.807,b=[q.left-S.left-1,(cap?base-fs*.70:q.top)-S.top,q.right-S.left+1,(cap?base:q.bottom)-S.top];const l=o.find(z=>Math.abs(z[1]-b[1])<6);if(l){l[0]=Math.min(l[0],b[0]);l[2]=Math.max(l[2],b[2])}else o.push(b)}}
  $("benchRanks").querySelectorAll("li").forEach(n=>{const q=n.getBoundingClientRect();o.push([q.left-S.left,q.top-S.top,q.right-S.left,q.bottom-S.top])});return o}
-function heapUp(){if(!window.AC_PILE)return;if(!heap){heap=AC_PILE.make($("stagePile"),{still:calm,floors:ledges,origin:k=>GL?GL.at(k):null,onPour:k=>GL&&GL.pop(k)});touchy($("scene"),$("stagePile"),heap)}const l=[...picked].filter(i=>QT[i]).map(i=>({key:i,t:PILE[i],n:loose(i,small())})),all=l.reduce((t,x)=>t+x.n,0),most=small()?70:110;if(all>most)l.forEach(x=>x.n=Math.max(4,Math.round(x.n*most/all)));heap.set(l)}
+function heapUp(){if(!window.AC_PILE)return;if(!heap){heap=AC_PILE.make($("stagePile"),{still:calm,floors:ledges,origin:k=>GL?GL.at(k):null,onPour:k=>GL&&GL.pop(k)});touchy($("scene"),$("stagePile"),heap)}heap.set([...picked].filter(i=>QT[i]).flatMap(kinds))}
 /* amounts count up to their new value, everywhere they are written */
 const rolls=new Map();let rl=0;
 function rollTo(k,n){let r=rolls.get(k);if(!r||calm){rolls.set(k,{v:n,to:n,from:n,t:0});return}if(r.to!==n){r.from=r.v;r.to=n;r.t=performance.now()}if(!rl)rl=requestAnimationFrame(rolling)}
