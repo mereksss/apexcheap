@@ -3,7 +3,7 @@
 "use strict";
 const $=id=>document.getElementById(id),R=Math,mq=q=>matchMedia(q).matches;
 const still=mq("(prefers-reduced-motion: reduce)");
-const ART=(window.AC_ART||[]).map(a=>({src:"./"+a[0],name:new RegExp(a[1],"i"),legend:a[2]?new RegExp(a[2],"i"):null,h:a[3],w:a[4],hh:a[5],ang:a[6],s:a[7],label:a[8],id:a[0].split("/").pop().replace(".webp",""),group:/^assets/.test(a[0])?a[0].split("/")[2].split("-")[0]:""}));
+const ART=(window.AC_ART||[]).map(a=>({src:"./"+a[0],name:new RegExp(a[1],"i"),legend:a[2]?new RegExp(a[2],"i"):null,h:a[3],w:a[4],hh:a[5],ang:a[6],s:a[7],label:a[8],id:a[0].split("/").pop().replace(/\.webp.*/,""),group:/^assets\/(?!skins|build\/p-)/.test(a[0])?a[0].split("/")[2].split("-")[0]:""}));
 const RANK={predator:{label:"Predator badge",src:"./studio-art/ranked-tier7-apex-predator.webp",h:22,w:400,hh:400,ang:null},master:{label:"Master badge",src:"./studio-art/ranked-tier6-master.webp",h:300,w:400,hh:400,ang:null}};
 const looks=new Map();
 function find(a){
@@ -15,7 +15,8 @@ function find(a){
  const byLegend=ART.filter(x=>x.legend&&!groups.has(x.group)).map(x=>({x,at:myth.search(x.legend)})).filter(o=>o.at>=0).sort((p,q)=>p.at-q.at).map(o=>o.x);
  const heir=named.filter(x=>x.group),rest=named.filter(x=>!x.group);
  const text=(title+"\n"+details).toLowerCase(),own=APEX.skins(a).map((x,i)=>[x,text.includes(x.label.toLowerCase())?i-99:i]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);
- return [...heir,...byLegend,...own,...rest.filter(x=>!own.some(o=>o.label.toLowerCase().includes(x.label.toLowerCase())))].filter(x=>!no.includes(x.group)).filter((x,i,l)=>l.findIndex(y=>y.src===x.src)===i);
+ const top=x=>x.group?0:x.sort==="M"||x.sort==="P"||/^(void-disruption|apex-|p-)/.test(x.id)?1:2;
+ return [...heir,...byLegend,...own,...rest.filter(x=>!own.some(o=>o.label.toLowerCase().includes(x.label.toLowerCase())))].filter(x=>!no.includes(x.group)).filter((x,i,l)=>l.findIndex(y=>y.src===x.src)===i).map((x,i)=>[x,i]).sort((p,q)=>top(p[0])-top(q[0])||p[1]-q[1]).map(p=>p[0]);
 }
 /* official Legend art: where the face is inside the 1120 x 630 picture */
 const FACE={bangalore:[562,131],horizon:[480,108],pathfinder:[562,195],wraith:[597,174],revenant:[534,127],octane:[571,135],ash:[549,155],valkyrie:[599,146],bloodhound:[539,160],crypto:[528,183],loba:[543,122],caustic:[569,174],alter:[653,157],axle:[515,150],ballistic:[630,110],catalyst:[560,105],conduit:[572,152],fuse:[589,111],gibraltar:[525,140],lifeline:[565,262],"mad-maggie":[566,117],mirage:[572,152],newcastle:[548,157],rampart:[420,157],seer:[560,152],sparrow:[519,146],vantage:[560,146],wattson:[572,146]};

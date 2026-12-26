@@ -52,12 +52,12 @@ const SHOWN={
 "0024":"Gravity Maw|Raptor's Claw|Void Disruption|Overheat|Radiance Burst|Wrath of Fenrir|Torch Bearer|Heart of the Divine|Dream Machine|Polished Piercer|Scream Machine",
 "0023":"Suzaku|Raven's Bite|Energy Reader|Hope's Dawn|Hope's Dusk|Raptor's Claw|Garra de Alanza|Dead Man's Curve|Showstoppers|Shock Sticks|Problem Solver|Apex Voidshifter|Apex Icon|Winter Soul|Laser Eviscerator|Headliner|Fortune Hunter|Cosmic Cannon|Heat Sink"};
 /* owned, but there is no clean picture of exactly this version, so it is only named */
-const NAMED={"0035":["Power Sword (full set)","Serpent's Sting (full set)","5 Katar sets complete"],"0033":["Molten Katar","Cobalt Katar"],"0030":["Power Sword (full set)"],"0028":["Hadoken","Gladius Katar (full set)","Cobalt Katar","Frozen Claw","Fluorescent Claw","Wrath Unbound (EVA-8)"],"0027":["Power Sword (4/5 set)"],"0025":["Neon Claw","Fluorescent Claw"]};
+const NAMED={"0035":["Power Sword (full set)","Serpent's Sting (full set)","5 Katar sets complete"],"0033":["Molten Katar","Cobalt Katar"],"0030":["Power Sword (full set)"],"0028":["Gladius Katar (full set)","Cobalt Katar","Frozen Claw","Fluorescent Claw"],"0027":["Power Sword (4/5 set)"],"0025":["Neon Claw","Fluorescent Claw"]};
 /* the text says Raptor's Claw, but it is another colour than the picture */
 const NOT={"0025":["raptor"]};
 /* the skins in the account's own video, as item pictures */
-const KIND={R:"reactive skin",L:"legendary skin",M18:"mythic weapon, full 18 of 18 set",P3:"prestige skin, level 3"};
-function skins(a){const c=code(a);return((window.AC_SKINS||{})[c]||[]).map(k=>({src:`./assets/skins/${c}-${k[0]}.webp?v=230`,label:k[1],on:k[2],sort:k[3][0],kind:KIND[k[3]]||"skin",w:k[4],hh:k[5],ang:k[6],s:k[7],id:"skin",group:"",shot:true}))}
+const KIND={H:"mythic melee",R:"reactive skin",L:"legendary skin",M18:"mythic weapon, full 18 of 18 set",P3:"prestige skin, level 3"};
+function skins(a){const c=code(a);return((window.AC_SKINS||{})[c]||[]).map(k=>({src:`./assets/skins/${c}-${k[0]}.webp?v=240`,label:k[1],on:k[2],sort:k[3][0],kind:KIND[k[3]]||"skin",w:k[4],hh:k[5],ang:k[6],s:k[7],id:"skin",group:k[3]==="H"?"universal":"",shot:true}))}
 const code=a=>(String(a.title).match(/#(\d{2,6})/)||[])[1]||"";
 /* the listing's own video: its video field, a link in its text, or the list made by ADD_VIDEO.bat */
 const video=a=>{const V=window.MOVES&&MOVES.video;if(!V)return null;return V(a.showcase_url)||V((String(a.details||"").match(/https?:\/\/\S*youtu\S+/i)||[])[0])||V((window.AC_VIDEOS||{})[code(a)])};

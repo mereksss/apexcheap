@@ -13,7 +13,7 @@ const TABS=[["heirloom","Heirlooms"],["coin","Coins and shards"],["uni","Univers
 const SAY={coin:"Apex Coins and Exotic Shards cost half of what the game store asks.",heirloom:"A Legend's own melee weapon.",uni:"Melee weapons that every Legend can use. A recolour needs the original, so we add it for you.",katar:"Each finish unlocks from left to right, as in the game. Tap how far you want it. Nitride is free once the other five finishes have that part.",prestige:"Shown at the third and last level.",gun:"A recolour needs the original, so we add it for you.",rank:"One rank for each season.",react:"Skins that change as you get kills.",rare:"Event and store skins that players look for most.",pass:"A finished pass brings its reactive skins and its level 110 badge, so you don't pay for those twice.",badge:"Hard to get badges. With numbered badges you own the highest one you reached.",prime:"Skins from old Prime Gaming drops."};
 /* which tab an item lives in */
 const grp=x=>({arena:"rank",feat:"badge"})[x.g]||x.g;
-const src=a=>({a:"./assets/art/",b:"./assets/build/",g:"./assets/build/",s:"./studio-art/"})[a[0]]+a.slice(2)+"?v=230";
+const src=a=>({a:"./assets/art/",b:"./assets/build/",g:"./assets/build/",s:"./studio-art/"})[a[0]]+a.slice(2)+"?v=240";
 const pic=(x,lazy=1)=>x.a[0]==="g"?`<i class="ic" style="--m:url('${new URL(src(x.a),location.href).href}')"></i>`:`<img src="${esc(src(x.a))}" alt="" ${lazy?'loading="lazy"':""} decoding="async" draggable="false">`;
 /* full name of an item when it stands alone */
 function name(x){
@@ -33,6 +33,9 @@ const offered=x=>!(prices.ready&&live(x)&&live(x).available===false);
 const QT={[SHARDS]:{max:()=>50,amt:n=>150*n,word:"Mythic Shards",curve:1.4},
  "apex-coins":{max:x=>cap5(x),packs:[[10,11500,99.99],[6,6700,59.99],[4,4350,39.99],[2,2150,19.99],[1,1000,9.99]],word:"Apex Coins",curve:2.3},
  "exotic-shards":{max:x=>cap5(x),packs:[[8,110,79.99],[4,50,39.99],[1,10,9.99]],word:"Exotic Shards",curve:2.3}};
+/* loose pieces on the stage: two more for each of the first ten packs of shards, one more after that; coins by the size of the amount */
+const PILE={[SHARDS]:{b:0,src:[3,2,4,1,5].map(k=>`./assets/build/shard-${k}.webp?v=240`)},"apex-coins":{b:1,src:["./assets/build/c-apex-coins.webp"]},"exotic-shards":{b:2,src:["./assets/build/c-exotic-shards.webp"]}};
+const loose=(id,s)=>{const n=qn(id);if(id===SHARDS)return Math.round(s?2+Math.min(n,10)+Math.max(0,n-10)*.5:3+Math.min(n,10)*2+Math.max(0,n-10));return Math.round((s?.65:1)*(2+42*Math.pow(n/QT[id].max(id),.42)))};
 const cap5=id=>Math.min(1000,Math.floor(5000/(raw(BY.get(id)).v||5))),num=n=>Math.round(n).toLocaleString("en-US");
 const split=(id,n)=>QT[id].packs.map(([u,a,p])=>{const k=Math.floor(n/u);n-=k*u;return[k,a,p]}),amt=(id,n)=>QT[id].packs?split(id,n).reduce((t,[k,a])=>t+k*a,0):QT[id].amt(n),store=(id,n)=>split(id,n).reduce((t,[k,,p])=>t+k*p,0);
 const qn=id=>picked.has(id)?(picked.q&&picked.q[id])||1:0,packs=()=>qn(SHARDS),all=()=>[...picked].map(i=>QT[i]&&qn(i)>1?`${i}*${qn(i)}`:i);
@@ -199,7 +202,7 @@ function scene(L){
  /* everything you can hold up: the newest picks, one picture each */
  const fins=L.some(l=>l.fin),show=L.filter(l=>!["rank","badge","pass"].includes(l.g)&&!(pres&&l.x.id===pres.id)&&!(fins&&l.x.id===KATAR)).map(l=>l.x).filter((x,i,A)=>x.fin||A.findIndex(y=>y.a===x.a)===i);if(lx){const i=show.findIndex(x=>x.id===lx.id||x.a===lx.a||x.fin&&x.fin===lx.fin);if(i>-1)show.unshift(show.splice(i,1)[0])}
  if(GL){const max=small()?6:9,few=show.slice(0,max),keep=few.slice().sort((a,b)=>a.i-b.i);
-  GL.set({first:!begun,empty,rank:H.t,wave:L.length!==drawn,map:`./assets/maps/${MAPS[lead]||"kings-canyon-night"}.webp`,leg:{src:want,pres:!!pres,fb:"./assets/legends/wraith.webp"},front:few[0]&&holdKey(few[0]),items:keep.map(x=>({key:holdKey(x),src:src(x.a),kind:x.a[0]==="g"?1:0}))});drawn=L.length;begun=true}
+  GL.set({first:!begun,empty,rank:H.t,wave:L.length!==drawn,map:`./assets/maps/${MAPS[lead]||"kings-canyon-night"}.webp`,leg:{src:want,pres:!!pres,fb:"./assets/legends/wraith.webp"},front:few[0]&&holdKey(few[0]),items:keep.map(x=>({key:holdKey(x),src:src(x.a),kind:x.a[0]==="g"?1:0})),piles:[...picked].filter(i=>QT[i]).map(i=>({key:i,from:i,belt:PILE[i].b,src:PILE[i].src,n:loose(i,small())}))});drawn=L.length;begun=true}
  else{
  if(want!==legNow){legNow=want;const box=$("sceneLeg"),im=new Image;im.alt="";im.className=pres?"pres":"";im.onload=()=>{if(legNow!==want)return;box.appendChild(im);im.getBoundingClientRect();[...box.children].forEach(o=>{if(o!==im){o.classList.remove("on");setTimeout(()=>o.remove(),420)}});im.classList.add("on")};im.src=want}
  const fan=show.slice(0,small()?3:5),box=$("sceneItems"),W=S.clientWidth,Hh=S.clientHeight,k=Math.min(W,Hh*.95),pos=[[.5,.5,.47,0],[.15,.2,.25,-8],[.85,.2,.25,8],[.14,.47,.23,6],[.86,.47,.23,-6]],have=new Map([...box.children].map(n=>[n.dataset.k,n]));
@@ -344,5 +347,5 @@ document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&!i.
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>scene(lines()),150)});
 for(const l of LEGENDS)$("legend").add(new Option(cap(l),l));
 restore();draw();dueBar();getPrices();getPay();getStock();
-window.BUILD={get picked(){return all()},set(ids){picked=settle(ids);last=ids[ids.length-1];draw()},setQ,qn,amt,store,lines,sum,code,decode,settle,request,link,katarLv,ALL};
+window.BUILD={get picked(){return all()},stage:()=>GL&&GL.state(),set(ids){picked=settle(ids);last=ids[ids.length-1];draw()},setQ,qn,amt,store,lines,sum,code,decode,settle,request,link,katarLv,ALL};
 })();
