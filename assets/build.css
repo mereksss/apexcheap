@@ -99,7 +99,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .kats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,372px),1fr));gap:12px;margin:0 0 24px}
 .kat{--a:#58d8ff;--b:#2f78e8;position:relative;display:flex;flex-direction:column;background:var(--panel);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
 .kat[data-fin=electrum]{--a:#f4ee2e;--b:#3fa92b}.kat[data-fin=gladius]{--a:#ffb04a;--b:#c05c14}.kat[data-fin=rhodium]{--a:#ecd772;--b:#97503a}.kat[data-fin=molten]{--a:#ff7a35;--b:#c61d1d}.kat[data-fin=nitride]{--a:#a98bff;--b:#6a3fd6}
-.kat-art{position:relative;aspect-ratio:16/10.4;overflow:hidden;background:radial-gradient(58% 60% at 46% 52%,color-mix(in oklab,var(--a) 44%,transparent),transparent 76%),radial-gradient(90% 95% at 50% 50%,transparent 30%,oklch(.11 .03 20/.86) 100%),url("./build/bg-mythic.webp?v=280") center/cover}
+.kat-art{position:relative;aspect-ratio:16/10.4;overflow:hidden;background:radial-gradient(58% 60% at 46% 52%,color-mix(in oklab,var(--a) 44%,transparent),transparent 76%),radial-gradient(90% 95% at 50% 50%,transparent 30%,oklch(.11 .03 20/.86) 100%),url("./build/bg-mythic.webp?v=290") center/cover}
 .kat h3{position:absolute;left:16px;bottom:9px;font-weight:900;font-stretch:64%;text-transform:uppercase;font-size:40px;line-height:.86;text-shadow:0 2px 14px oklch(.1 .03 20/.9)}
 .kw{position:absolute;inset:3% 3% 3% 3%;width:94%;height:94%;object-fit:contain;opacity:0;transform:scale(.97);filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75));transition:opacity .5s var(--ease),transform .7s var(--ease)}
 .k-crate{position:absolute;right:10px;bottom:8px;width:27%;height:38%;object-fit:contain;object-position:100% 100%;opacity:0;transform:translateY(16px);filter:drop-shadow(0 8px 8px oklch(.09 .03 20/.8));transition:opacity .4s,transform .6s var(--ease)}
@@ -119,6 +119,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
  .kat:has(.k-s:hover) .kw{opacity:0;transform:scale(.97);filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75))}.kat:has(.s1:hover) .w1,.kat:has(.s2:hover) .w2,.kat:has(.s3:hover) .w3,.kat:has(.s4:hover) .w3,.kat:has(.s5:hover) .w3{opacity:1;transform:none}.kat:has(.s5:hover) .k-crate{opacity:1;transform:none}}
 /* death boxes of a weapon */
 .crates{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.crates p{grid-column:1/-1}
+.recol{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}.recol .crate img{height:72px;filter:drop-shadow(0 6px 6px oklch(.09 .03 20/.6))}
 .crate{display:grid;align-content:start;justify-items:center;gap:3px;padding:8px 5px 9px;border:0;background:oklch(1 0 0/.08);cursor:pointer;font-weight:650;font-size:14.5px;line-height:1.15;text-align:center;transition:background-color .2s}.crate img{width:100%;height:54px;object-fit:contain}.crate i{font-style:normal;color:var(--soft)}.crate:hover{background:oklch(1 0 0/.17)}.crate.on{background:linear-gradient(120deg,#ffe2a0,#f3b548 60%,#d6922d);color:#221603}.crate.on i{color:#4b3308}
 .shelf h2.sub{font-size:clamp(25px,2.2vw,33px);margin:20px 0 10px}
 /* seasons */
@@ -222,11 +223,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 
 /* the light behind an item is the light of its rarity: the smoke of the game shop, red for mythic and amber for legendary */
 .it.r-m .it-art,.it.r-l .it-art,.it.r-i .it-art{background-color:#120305;background-position:50% 42%,50% 50%,50% 58%;background-size:auto,auto,125% auto;transition:background-position 1.4s var(--ease),background-size 1.4s var(--ease)}
-.it.r-m .it-art{background-image:radial-gradient(46% 50% at 50% 47%,oklch(.76 .13 70/.42),transparent 74%),radial-gradient(82% 84% at 54% 56%,transparent 20%,oklch(.11 .03 20/.86) 100%),url("./build/bg-mythic.webp?v=280")}
-.it.r-l .it-art{background-image:radial-gradient(46% 50% at 50% 47%,oklch(.88 .1 88/.3),transparent 74%),radial-gradient(84% 86% at 50% 52%,transparent 22%,oklch(.13 .03 60/.86) 100%),url("./build/bg-legendary.webp?v=280")}
-.it.r-i .it-art{background-image:radial-gradient(46% 50% at 50% 47%,oklch(.85 .11 180/.34),transparent 74%),radial-gradient(84% 86% at 50% 52%,transparent 22%,oklch(.13 .03 190/.86) 100%),url("./build/bg-iconic.webp?v=280")}
+.it.r-m .it-art{background-image:radial-gradient(46% 50% at 50% 47%,oklch(.76 .13 70/.42),transparent 74%),radial-gradient(82% 84% at 54% 56%,transparent 20%,oklch(.11 .03 20/.86) 100%),url("./build/bg-mythic.webp?v=290")}
+.it.r-l .it-art{background-image:radial-gradient(46% 50% at 50% 47%,oklch(.88 .1 88/.3),transparent 74%),radial-gradient(84% 86% at 50% 52%,transparent 22%,oklch(.13 .03 60/.86) 100%),url("./build/bg-legendary.webp?v=290")}
+.it.r-i .it-art{background-image:radial-gradient(46% 50% at 50% 47%,oklch(.85 .11 180/.34),transparent 74%),radial-gradient(84% 86% at 50% 52%,transparent 22%,oklch(.13 .03 190/.86) 100%),url("./build/bg-iconic.webp?v=290")}
 .it-art.full{aspect-ratio:5/6}.it-art.full>img{inset:4% 2% auto;width:96%;height:130%;object-position:50% 0}
-.it-art.pres{aspect-ratio:5/6}.it.r-m .it-art.pres{background-image:radial-gradient(52% 42% at 50% 32%,oklch(.7 .16 50/.34),transparent 76%),linear-gradient(oklch(.1 .03 20/.55),transparent 46%,oklch(.1 .03 20/.5)),url("./build/bg-mythic.webp?v=280");background-size:auto,auto,cover}
+.it-art.pres{aspect-ratio:5/6}.it.r-m .it-art.pres{background-image:radial-gradient(52% 42% at 50% 32%,oklch(.7 .16 50/.34),transparent 76%),linear-gradient(oklch(.1 .03 20/.55),transparent 46%,oklch(.1 .03 20/.5)),url("./build/bg-mythic.webp?v=290");background-size:auto,auto,cover}
 .it-art.pres>img{inset:auto auto 0 50%;width:auto;height:94%;max-width:none;object-fit:fill;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 0 14px oklch(.1 .03 25/.75))}
 .it.r-m .it-body{box-shadow:inset 0 2px oklch(.6 .22 26)}.it.r-l .it-body{box-shadow:inset 0 2px oklch(.8 .15 82)}.it.r-i .it-body{box-shadow:inset 0 2px oklch(.8 .13 185)}.it.on .it-body{box-shadow:none}
 @media(hover:hover){.it:not(.off):hover .it-art.pres>img{transform:translateX(-50%) scale(1.06)}.it.r-m:hover .it-art,.it.r-l:hover .it-art,.it.r-i:hover .it-art{background-position:50% 42%,50% 50%,30% 40%;background-size:auto,auto,150% auto}}
@@ -234,7 +235,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .worth{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;font-size:15px;font-variant-numeric:tabular-nums}
 .worth li{display:flex;align-items:center;gap:6px;color:#fff;white-space:nowrap}.worth b{font-weight:850}
 .worth i{flex:none;width:20px;height:20px;background:url("./build/c-apex-coins.webp") center/contain no-repeat}.worth .m i{width:27px;height:27px}.worth .b i{width:35px;height:35px}.worth .s i{width:14px;height:14px}
-.worth .w-exo i{background-image:url("./build/c-exotic-shards.webp")}.worth .w-shard i{background-image:url("./build/shard-2.webp?v=280");height:30px;width:9px}
+.worth .w-exo i{background-image:url("./build/c-exotic-shards.webp")}.worth .w-shard i{background-image:url("./build/shard-2.webp?v=290");height:30px;width:9px}
 @media(prefers-reduced-motion:reduce){.it.r-m .it-art,.it.r-l .it-art,.it.r-i .it-art{transition:none}}
 .worth{min-height:35px;align-items:center}
 @media(max-width:620px){.worth{gap:4px 14px;font-size:14px}}
