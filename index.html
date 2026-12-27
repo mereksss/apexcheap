@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="./apexcheaplogo.png">
-<link rel="apple-touch-icon" href="./apexcheaplogo.png">
+<link rel="icon" type="image/webp" href="./assets/logo-112.webp">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
 <title>Apex Legends Accounts for Sale | APEXCHEAP</title>
-<meta name="apexcheap-build" content="v290-lineup">
+<meta name="apexcheap-build" content="v310-lineup">
 <meta name="description" content="Browse Apex Legends accounts for sale at APEXCHEAP, including Predator accounts, Mythics, rare skins and account showcases.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="APEXCHEAP">
@@ -16,12 +16,14 @@
 <meta property="og:description" content="Browse Apex Legends accounts featuring Predator ranks, Mythics, rare skins and account showcases.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mereksss.github.io/apexcheap/">
-<meta property="og:image" content="https://mereksss.github.io/apexcheap/apexcheaplogo.png">
+<meta property="og:image" content="https://mereksss.github.io/apexcheap/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:site_name" content="APEXCHEAP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Apex Legends Accounts for Sale | APEXCHEAP">
 <meta name="twitter:description" content="Predator accounts, Mythics, rare skins and Apex Legends account showcases.">
-<meta name="twitter:image" content="https://mereksss.github.io/apexcheap/apexcheaplogo.png">
+<meta name="twitter:image" content="https://mereksss.github.io/apexcheap/assets/share.jpg">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -45,8 +47,10 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=290">
-<link rel="stylesheet" href="./assets/store.css?v=290">
+<link rel="stylesheet" href="./assets/site.css?v=310">
+<link rel="preconnect" href="https://apexcheap-backend-production.up.railway.app" crossorigin>
+<link rel="stylesheet" href="./assets/store.css?v=310">
+<link rel="stylesheet" href="./assets/pick.css?v=310">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
@@ -87,12 +91,23 @@
   <div class="inventory" id="liveInventory" aria-live="polite"><p class="stock-none">Loading accounts</p></div>
 </section>
 
-<section aria-labelledby="wallTitle" class="wall" id="wall">
-  <img class="wall-map" src="./assets/maps/e-district.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-  <div class="squad" aria-hidden="true"><img src="./assets/legends/valkyrie.webp" alt="" loading="lazy" onerror="this.remove()"><img src="./assets/legends/wraith.webp" alt="" loading="lazy" onerror="this.remove()"><img src="./assets/legends/bloodhound.webp" alt="" loading="lazy" onerror="this.remove()"></div>
-  <div class="wall-copy"><h2 class="wide" id="wallTitle">Not here?<br>Build it.</h2><p>Pick the heirlooms, skins and ranks you want. You see the price as you build it.</p><a class="go" href="./custom-build.html">Start a custom build</a></div>
+<section aria-labelledby="mainsTitle" class="mains" id="mains">
+  <div class="mn-bg" aria-hidden="true"></div><i class="mn-shade" aria-hidden="true"></i>
+  <div class="mn-stage" aria-hidden="true"><div class="mn-legs"></div><div class="mn-light"></div><div class="mn-things"></div></div>
+  <div class="mn-top"><h2 id="mainsTitle">Who do you main?</h2></div>
+  <div class="mn-copy">
+    <p class="mn-name" aria-live="polite"></p>
+    <button class="mn-q" type="button" title="Use the ability"><kbd>Q</kbd><i></i><span></span></button>
+    <ul class="mn-slots" aria-label="What the account should have"></ul>
+    <div class="mn-pay"><p class="mn-price"><b></b></p><a class="go mn-go" href="./custom-build.html">Build your account</a></div>
+  </div>
+  <div class="mn-roster" role="radiogroup" aria-label="Legend"></div>
 </section>
 
+<section aria-labelledby="flowTitle" class="flow"><h2 class="wide" id="flowTitle">Pay, then log in</h2>
+<ol><li><h3>Pay</h3><p>Use crypto or Skrill. You get the address and the exact amount.</p><div class="flow-pay"><img src="./assets/pay/btc.svg" alt="Bitcoin" width="34" height="34" loading="lazy"><img src="./assets/pay/eth.svg" alt="Ethereum" width="34" height="34" loading="lazy"><img src="./assets/pay/ltc.svg" alt="Litecoin" width="34" height="34" loading="lazy"><img src="./assets/pay/sol.svg" alt="Solana" width="34" height="34" loading="lazy"><img src="./assets/pay/usdc.svg" alt="USDC" width="34" height="34" loading="lazy"><img src="./assets/pay/usdt.svg" alt="USDT" width="34" height="34" loading="lazy"><img src="./assets/pay/skrill.webp" alt="Skrill" width="34" height="34" loading="lazy"></div></li>
+<li><h3>We check it</h3><p>Your order number shows where it is, any time.</p></li>
+<li><h3>Log in</h3><p>The login comes to your email. If anything is unclear, we answer on Discord.</p></li></ol></section>
 <section aria-labelledby="acTrackHeading" class="track" id="order-tracking"><div class="track-in">
 <h2 class="wide" id="acTrackHeading">Track your order</h2>
 <div>
@@ -117,7 +132,7 @@
 <div class="ac-track-saved"><h4>Orders from this device</h4><div class="ac-track-saved-list" id="acTrackSaved"></div></div>
 </div></div></section>
 </main>
-<footer class="foot"><a class="foot-d" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">discord.gg/apexcheap</a><p>APEXCHEAP is an independent shop and is not affiliated with Electronic Arts or Respawn Entertainment.</p></footer>
+<footer class="foot"><div class="crew" aria-hidden="true"><img src="./assets/legends/loba-s.webp" alt="" loading="lazy" decoding="async" data-l="loba" style="--at:14;--h:34;--dy:2;--f:0.4848;z-index:2" onerror="this.remove()"><img src="./assets/legends/gibraltar-s.webp" alt="" loading="lazy" decoding="async" data-l="gibraltar" style="--at:27;--h:35;--dy:2.4;--f:0.4688;z-index:1" onerror="this.remove()"><img src="./assets/legends/valkyrie-s.webp" alt="" loading="lazy" decoding="async" data-l="valkyrie" style="--at:39.5;--h:34;--dy:1.2;--f:0.5348;z-index:3" onerror="this.remove()"><img src="./assets/legends/wraith-s.webp" alt="" loading="lazy" decoding="async" data-l="wraith" style="--at:52;--h:38;--dy:0;--f:0.5330;z-index:5" onerror="this.remove()"><img src="./assets/legends/bloodhound-s.webp" alt="" loading="lazy" decoding="async" data-l="bloodhound" style="--at:65;--h:36;--dy:1.4;--f:0.4813;z-index:4" onerror="this.remove()"><img src="./assets/legends/octane-s.webp" alt="" loading="lazy" decoding="async" data-l="octane" style="--at:77.5;--h:34;--dy:2.2;--f:0.5098;z-index:2" onerror="this.remove()"><img src="./assets/legends/horizon-s.webp" alt="" loading="lazy" decoding="async" data-l="horizon" style="--at:89.5;--h:34.5;--dy:2;--f:0.4286;z-index:1" onerror="this.remove()"></div><a class="foot-d" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">discord.gg/apexcheap</a><p>APEXCHEAP is an independent shop and is not affiliated with Electronic Arts or Respawn Entertainment.</p></footer>
 
 <!-- ============ ACCOUNT DETAILS ============ -->
 <div aria-hidden="true" class="account-modal" id="accountModal">
@@ -137,7 +152,7 @@
           <div class="sp-acts"><button id="spQ" type="button"><kbd>Q</kbd><i></i><span></span></button></div></div>
         <div class="sp-buy"><div class="account-modal-price" id="accountModalPrice"></div>
           <div class="account-modal-actions"><button class="go" id="accountModalBuy" type="button">Buy account</button><a class="go quiet" href="#" id="accountModalShowcase" rel="noopener noreferrer" target="_blank">Watch video</a></div>
-          <p class="account-buy-note">PayPal or crypto. We check the payment, then send the login to your email.</p></div>
+          <p class="account-buy-note">Pay with crypto or Skrill. We check the payment, then send the login to your email.</p></div>
         <div class="sp-bar"><button class="sp-play" id="spPlay" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="b" d="M8 5l12 7-12 7z"/></svg></button><div class="sp-strip" id="spStrip" role="group" aria-label="Items on this account"></div></div>
         <dl class="inspect-track" id="inspectTrack"></dl>
       </section>
@@ -146,7 +161,7 @@
           <div class="ac-gallery-nav" hidden id="acGalleryNav"><button aria-label="Previous image" id="acGalleryPrev" type="button">‹</button><span id="acGalleryCount"></span><button aria-label="Next image" id="acGalleryNext" type="button">›</button></div><div class="ac-gallery-thumbs" id="acGalleryThumbs"></div></div>
         <div class="account-modal-info">
           <div class="inspect-works" id="inspectWorks"></div>
-          <div class="account-description"><div id="accountModalDescription"></div></div>
+          <details class="account-description" id="spText" open><summary>Everything on this account</summary><div id="accountModalDescription"></div></details>
           <div class="inspect-like" id="inspectLike"></div><p class="inspect-packs" id="inspectPacks">Opening Apex Packs yourself, one set of heirloom shards can take up to 500 packs.</p>
           <div class="inspect-nav"><button class="go quiet" id="inspectPrev" type="button">Previous</button><button class="go quiet" id="inspectNext" type="button">Next account</button><button class="go quiet" id="inspectLink" type="button">Copy link</button></div>
         </div>
@@ -178,72 +193,39 @@
         </div>
         <div class="checkout-field">
           <div class="checkout-label">Pay with</div>
-          <div aria-label="Payment method" class="checkout-methods" role="group">
-            <button aria-pressed="false" class="checkout-method" data-method="paypal" type="button"><span class="ac17-method-icon">P</span><span>PayPal<small>@apexcheap · PayPal checkout</small></span></button>
-            <button aria-pressed="true" class="checkout-method active" data-method="crypto" type="button"><span class="ac17-method-icon">₿</span><span>Crypto<small>Choose asset and network</small></span></button>
-          </div>
-          <div class="ac17-method-note" id="ac17MethodNote" role="status">Crypto payments use the asset and network shown after order creation. Verify every detail before sending.</div>
-        </div>
-        <div class="checkout-crypto show" id="checkoutCryptoFields">
-          <div class="checkout-field">
-            <label class="checkout-label" for="checkoutCryptoCurrency">Coin and network</label>
-            <select id="checkoutCryptoCurrency">
-              <option value="">Select crypto / network</option>
-              <option value="BTC">BTC — Bitcoin</option>
-              <option value="ETH">ETH — Ethereum</option>
-              <option value="LTC">LTC — Litecoin</option>
-              <option value="SOL">SOL — Solana</option>
-              <option value="USDC_ETH">USDC — Ethereum</option>
-              <option value="USDC_BSC">USDC — BSC</option>
-              <option value="USDC_SOL">USDC — Solana</option>
-              <option value="USDT_ETH">USDT — Ethereum</option>
-              <option value="USDT_BSC">USDT — BSC</option>
-              <option value="USDT_SOL">USDT — Solana</option>
-              <option value="USDT_TRON">USDT — Tron</option>
-              <option value="USDT_POLYGON">USDT — Polygon</option>
-            </select>
-          </div>
+          <div id="acPick"></div>
         </div>
         <div aria-live="polite" class="checkout-message" id="checkoutMessage" role="alert"></div>
         <button class="btn btn-red checkout-submit" id="checkoutSubmit" type="submit">Create order</button>
       </form>
     </div>
     <div class="checkout-success" id="checkoutSuccess">
-      <div class="ac17-order-row"><div class="checkout-order-number" id="checkoutOrderNumber"></div><button class="ac17-copy-btn" id="ac17CopyOrder" type="button">Copy order number</button></div>
-      <p id="checkoutSuccessText"></p>
-      <div class="ac-info-box">
-        <div class="checkout-label">How payment works</div>
-        Payments are reviewed before an order is marked paid. Do not send a second payment while waiting. Once verified, the account details are sent to the <strong>email address you entered</strong>.
-      </div>
-      <div class="ac-info-box" hidden id="cryptoPaymentBox">
-        <div class="checkout-label" id="paymentRecipientLabel">PAYMENT DESTINATION</div>
+      <h2 class="due-t">Send your payment</h2>
+      <div id="cryptoPaymentBox">
         <div id="cryptoPaymentNetwork"></div>
-        <div class="ac17-address-row"><div id="cryptoPaymentAddress"></div><button class="ac17-copy-btn" hidden id="ac17CopyPayment" type="button">Copy address</button></div>
-        <div id="paymentOrderNote"></div>
+        <div class="due-l"><span>Amount</span><b id="checkoutSuccessText"></b></div>
+        <div class="due-l"><span id="paymentRecipientLabel">Send to</span><b id="cryptoPaymentAddress"></b><button class="due-c" id="ac17CopyPayment" type="button">Copy</button></div>
+        <div class="due-l"><span>Your order number</span><b id="checkoutOrderNumber"></b><button class="due-c" id="ac17CopyOrder" type="button">Copy</button></div>
+        <p class="due-n" id="paymentOrderNote"></p>
       </div>
-      <div class="payment-lobby" id="paymentLobby">
-        <div class="payment-lobby-head"><span class="payment-lobby-dot"></span><div class="payment-lobby-title" id="paymentLobbyTitle">WAITING FOR PAYMENT</div></div>
-        <div class="payment-lobby-copy" id="paymentLobbyCopy">Send the payment using the details above. This page checks your order automatically.</div>
-        <div class="payment-lobby-meta">
-          <div><span>ORDER</span><strong id="paymentLobbyOrder">—</strong></div>
-          <div><span>STATUS</span><strong id="paymentLobbyStatus">WAITING</strong></div>
-        </div>
-        <div class="payment-lobby-actions">
-          <button class="btn btn-red" id="paymentSentButton" type="button">I have sent the payment</button>
-          <a class="btn btn-dark" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Contact support</a>
-        </div>
-        <div class="payment-lobby-check" id="ac17PollingNote">STATUS CHECKS RUN WHILE THIS CHECKOUT IS OPEN</div>
+      <form class="ac-ref" id="acRefForm" novalidate><label for="acRef">After you paid <small id="acRefHint"></small></label><input id="acRef" maxlength="300" autocomplete="off"><p id="acRefErr" role="alert"></p><button class="btn btn-red" id="paymentSentButton" type="submit">I have paid</button></form>
+      <div class="payment-lobby" id="paymentLobby" role="status">
+        <div class="payment-lobby-head"><span class="payment-lobby-dot"></span><div class="payment-lobby-title" id="paymentLobbyTitle">Waiting for your payment</div></div>
+        <div class="payment-lobby-copy" id="paymentLobbyCopy"></div>
+        <span hidden><strong id="paymentLobbyOrder"></strong><strong id="paymentLobbyStatus"></strong></span>
       </div>
+      <p class="due-n">Something wrong? <a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Message us on Discord</a></p>
       <div class="checkout-actions"><button class="btn btn-dark" id="checkoutDone" type="button">Done</button></div>
     </div>
   </div>
 </div>
 
-<script src="./assets/art.js?v=290"></script>
-<script src="./assets/moves.js?v=290"></script>
+<script src="./assets/pick.js?v=310"></script>
+<script src="./assets/art.js?v=310"></script>
+<script src="./assets/moves.js?v=310"></script>
 <script>document.write('<script src="./assets/videos.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/skins.js?v=290"></script>
-<script src="./assets/apex.js?v=290"></script>
+<script src="./assets/skins.js?v=310"></script>
+<script src="./assets/apex.js?v=310"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -292,7 +274,7 @@ function acBuyFromCard(id){
 const APEXCHEAP_API = "https://apexcheap-backend-production.up.railway.app";
 let marketplaceAccounts = [];
 let checkoutAccount = null;
-let checkoutPaymentMethod = "crypto";
+
 let checkoutOrderPollTimer = null;
 let checkoutCurrentOrderNumber = "";
 function marketEscape(value){return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
@@ -427,7 +409,7 @@ function openCheckout(){
  const id=Number((idText.match(/\d+/)||[])[0]);
  const a=marketplaceAccounts.find(x=>Number(x.id)===id);
  if(!a)return;
- checkoutAccount=a; checkoutPaymentMethod="paypal";
+ checkoutAccount=a;
  document.getElementById("checkoutListingName").textContent=a.title||"APEX ACCOUNT";
  document.getElementById("checkoutPrice").textContent=formatPrice(a.price);
  document.getElementById("checkoutForm").reset();
@@ -435,9 +417,7 @@ function openCheckout(){
  document.getElementById("checkoutMessage").className="checkout-message";
  document.getElementById("checkoutFormView").style.display="";
  document.getElementById("checkoutSuccess").classList.remove("show");
- document.getElementById("checkoutCryptoFields").classList.remove("show");
- document.querySelectorAll(".checkout-method").forEach(b=>{const active=b.dataset.method==="paypal";b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
- const hint=document.getElementById("ac17MethodNote");if(hint)hint.textContent="PayPal: @apexcheap. Complete payment through the secure PayPal approval link after creating your order.";
+ document.getElementById("acPick").innerHTML=PAY.html();
  closeAccountDetails();
  const modal=document.getElementById("checkoutModal");
  if(window.acHue)modal.style.setProperty("--h",window.acHue(id)); modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
@@ -450,13 +430,6 @@ function closeCheckout(){
  document.body.classList.remove("modal-open");
  if(checkoutOrderPollTimer){clearInterval(checkoutOrderPollTimer);checkoutOrderPollTimer=null;}
 }
-function setCheckoutMethod(method){
- checkoutPaymentMethod=method;
- document.querySelectorAll(".checkout-method").forEach(b=>{const active=b.dataset.method===method;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
- document.getElementById("checkoutCryptoFields").classList.toggle("show",method==="crypto");
- const hint=document.getElementById("ac17MethodNote");if(hint)hint.textContent=method==="crypto"?"Choose your asset and network carefully. Use only the payment instructions generated for this order.":"PayPal: @apexcheap. Complete payment through the secure PayPal approval link after creating your order.";
-}
-
 function setPaymentLobbyState(kind,title,copy,statusText){
  const lobby=document.getElementById("paymentLobby");
  if(!lobby)return;
@@ -474,18 +447,18 @@ async function pollCheckoutOrder(){
    const pay=String(o.payment_status||"pending").toLowerCase();
    const status=String(o.status||o.order_status||"pending").toLowerCase();
    if(status==="delivered"){
-     setPaymentLobbyState("delivered","ORDER DELIVERED","Your account details have been sent to the email address used at checkout. Check your inbox and spam folder.","DELIVERED");
-     document.getElementById("paymentSentButton").hidden=true;
+     setPaymentLobbyState("delivered","Your account was sent","The login is in your email. Check the spam folder too.","DELIVERED");
+     document.getElementById("acRefForm").hidden=true;
      if(checkoutOrderPollTimer){clearInterval(checkoutOrderPollTimer);checkoutOrderPollTimer=null;}
      loadLiveMarketplace(); return;
    }
    if(pay==="paid"){
-     setPaymentLobbyState("confirmed","PAYMENT CONFIRMED","Your payment is confirmed. We are preparing your account for delivery. You do not need to send another payment.","PAID • PREPARING DELIVERY");
-     document.getElementById("paymentSentButton").hidden=true; return;
+     setPaymentLobbyState("confirmed","Payment confirmed","We are sending your account now. You do not need to pay again.","PAID • PREPARING DELIVERY");
+     document.getElementById("acRefForm").hidden=true; return;
    }
    if(pay==="failed"||pay==="cancelled"||status==="cancelled"){
-     setPaymentLobbyState("problem","ORDER NEEDS ATTENTION","This order is not currently eligible for delivery. Contact APEXCHEAP support if you believe this is a mistake.","CONTACT SUPPORT");
-     document.getElementById("paymentSentButton").hidden=true;
+     setPaymentLobbyState("problem","This order is stopped","Message us on Discord and we sort it out.","CONTACT SUPPORT");
+     document.getElementById("acRefForm").hidden=true;
      if(checkoutOrderPollTimer){clearInterval(checkoutOrderPollTimer);checkoutOrderPollTimer=null;} return;
    }
    document.getElementById("paymentLobbyStatus").textContent="WAITING FOR VERIFICATION";
@@ -494,8 +467,8 @@ async function pollCheckoutOrder(){
 function startCheckoutOrderPolling(orderNumber){
  checkoutCurrentOrderNumber=orderNumber||"";
  document.getElementById("paymentLobbyOrder").textContent=checkoutCurrentOrderNumber||"—";
- document.getElementById("paymentSentButton").hidden=false;
- setPaymentLobbyState("","WAITING FOR PAYMENT","Send the payment using the details above. This page checks your order automatically.","WAITING");
+ document.getElementById("acRefForm").hidden=false;
+ setPaymentLobbyState("","Waiting for your payment","This page checks your order by itself. We also email you.","WAITING");
  if(checkoutOrderPollTimer)clearInterval(checkoutOrderPollTimer);
  pollCheckoutOrder();
  checkoutOrderPollTimer=setInterval(()=>{
@@ -511,13 +484,11 @@ async function submitCheckout(event){
  const submit=document.getElementById("checkoutSubmit");
  const contact=document.getElementById("checkoutContact").value.trim();
  
- const cryptoCurrency=document.getElementById("checkoutCryptoCurrency").value;
- const cryptoNetwork=null;
-
+ const pick=document.getElementById("acPick"),want=PAY.read(pick);
  if(!contact){message.textContent="Enter an email address.";message.className="checkout-message error";return}
- if(checkoutPaymentMethod==="crypto"&&!cryptoCurrency){message.textContent="Choose the crypto currency.";message.className="checkout-message error";return}
+ const missing=PAY.miss(pick);if(missing){message.textContent=missing;message.className="checkout-message error";return}
 
- submit.disabled=true; submit.textContent="CREATING ORDER...";
+ submit.disabled=true; submit.textContent="One moment";
  message.textContent=""; message.className="checkout-message";
 
  try{
@@ -527,8 +498,8 @@ async function submitCheckout(event){
      body:JSON.stringify({
        account_id:Number(checkoutAccount.id),
        customer_contact:contact,
-       payment_method:checkoutPaymentMethod,
-       crypto_currency:checkoutPaymentMethod==="crypto"?cryptoCurrency:null,
+       payment_method:want.method,
+       crypto_currency:want.coin||null,
        crypto_network:null
      })
    });
@@ -545,30 +516,17 @@ async function submitCheckout(event){
    paymentBox.dataset.orderNumber=order.order_number||"";
 
    document.getElementById("ac17CopyPayment").hidden=true;
-   if(payment.type==="paypal"){
-     sessionStorage.setItem("apexcheap_order_number",order.order_number||"");
-     sessionStorage.setItem("apexcheap_paypal_order_id",payment.paypal_order_id||"");
-     document.getElementById("checkoutSuccessText").textContent=
-       `Secure PayPal checkout is ready for ${formatPrice(payment.amount_usd)}.`;
-     document.getElementById("paymentRecipientLabel").textContent="PAYPAL — @apexcheap";
-     document.getElementById("cryptoPaymentNetwork").textContent="Complete payment using the PayPal approval link. Select the purchase payment option provided by PayPal.";
-     document.getElementById("cryptoPaymentAddress").textContent=order.order_number||"";
-     document.getElementById("paymentOrderNote").textContent=
-       `Once payment is verified, the account details will be sent to the email address you entered.`;
-     if(payment.approval_url){
-       setTimeout(()=>{ window.location.href=payment.approval_url; },700);
-     }
-}else{
-     document.getElementById("checkoutSuccessText").textContent=
-       `Send the equivalent of ${formatPrice(payment.amount_usd)} using the exact crypto/network shown below.`;
-     document.getElementById("paymentRecipientLabel").textContent="CRYPTO WALLET";
-     document.getElementById("cryptoPaymentNetwork").textContent=
-       `${payment.name||payment.currency} — ${payment.network}`;
-     document.getElementById("cryptoPaymentAddress").textContent=payment.address||"";
-     document.getElementById("ac17CopyPayment").hidden=!payment.address;
-     document.getElementById("paymentOrderNote").textContent=
-       `Order: ${order.order_number}. Use only the displayed asset and network. Payment verification is not instant. Once your payment is verified, the account details will be sent to the email address you entered.`;
-}
+   const o=PAY.of(payment);
+   document.getElementById("cryptoPaymentBox").hidden=false;if(o.closed||!o.to){document.getElementById("checkoutFormView").style.display="";throw new Error("We could not show the payment details. Your order number is "+(order.order_number||"not ready")+". Message us on Discord.")}
+   document.getElementById("checkoutSuccessText").textContent=formatPrice(payment.amount_usd)+o.unit;
+   document.getElementById("paymentRecipientLabel").textContent=o.toLabel;
+   document.getElementById("cryptoPaymentNetwork").innerHTML=PAY.head(payment);
+   document.getElementById("cryptoPaymentAddress").textContent=o.to;
+   document.getElementById("ac17CopyPayment").hidden=false;
+   document.getElementById("paymentOrderNote").textContent=o.note;
+   document.getElementById("acRefHint").textContent=o.proof;
+   const ref=document.getElementById("acRef");ref.value="";ref.dataset.ask=o.ask;ref.closest("form").hidden=false;
+   document.getElementById("acRefErr").textContent="";document.getElementById("paymentSentButton").disabled=false;
    document.getElementById("checkoutSuccess").classList.add("show");
    startCheckoutOrderPolling(order.order_number||"");
  }catch(error){
@@ -588,11 +546,16 @@ document.getElementById("accountModalBuy").addEventListener("click",openCheckout
 document.querySelector(".checkout-close").addEventListener("click",closeCheckout);
 document.querySelector(".checkout-backdrop").addEventListener("click",closeCheckout);
 document.getElementById("checkoutDone").addEventListener("click",closeCheckout);
-document.getElementById("paymentSentButton").addEventListener("click",()=>{
- setPaymentLobbyState("","PAYMENT VERIFICATION","We are checking for your payment. Keep this page open; the status updates automatically.","CHECKING...");
- pollCheckoutOrder();
+document.getElementById("acRefForm").addEventListener("submit",async e=>{
+ e.preventDefault();const i=document.getElementById("acRef"),b=document.getElementById("paymentSentButton"),err=document.getElementById("acRefErr");err.textContent="";i.removeAttribute("aria-invalid");
+ if(i.value.trim().length<3){err.textContent=i.dataset.ask;i.setAttribute("aria-invalid","true");i.focus();return}
+ b.disabled=true;b.textContent="Sending";
+ try{const r=await fetch(APEXCHEAP_API+"/api/orders/payment-proof",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_number:checkoutCurrentOrderNumber,payment_reference:i.value.trim()})});if(!r.ok)throw new Error();
+  e.target.hidden=true;setPaymentLobbyState("","Checking your payment","We got the transaction ID. We check the payment and then send the login to your email.","Checking");pollCheckoutOrder()}
+ catch(x){err.textContent="That didn't reach us. Try again in a minute, or send it to us on Discord."}
+ finally{b.disabled=false;b.textContent="I have paid"}
 });
-document.querySelectorAll(".checkout-method").forEach(button=>button.addEventListener("click",()=>setCheckoutMethod(button.dataset.method)));
+
 document.getElementById("checkoutForm").addEventListener("submit",submitCheckout);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAccountDetails();closeCheckout()}});
 addEventListener("DOMContentLoaded",loadLiveMarketplace);
@@ -606,50 +569,7 @@ async function apexcheapCheckOrderStatus(orderNumber){
   }catch(e){ return null; }
 }
 
-async function apexcheapHandlePayPalReturn(){
-  const params=new URLSearchParams(window.location.search);
-  const token=params.get("token");
-  const savedPayPal=sessionStorage.getItem("apexcheap_paypal_order_id");
-  const orderNumber=sessionStorage.getItem("apexcheap_order_number");
-  const paypalOrderId=token||savedPayPal;
 
-  if(!paypalOrderId||!orderNumber) return;
-
-  try{
-    const res=await fetch(APEXCHEAP_API+"/api/paypal/capture",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({paypal_order_id:paypalOrderId})
-    });
-    const data=await res.json();
-
-    if(res.ok&&data.payment_status==="paid"){
-      history.replaceState({},document.title,window.location.pathname);
-      sessionStorage.removeItem("apexcheap_paypal_order_id");
-      sessionStorage.removeItem("apexcheap_order_number");
-      acToast("Payment verified. Your order is confirmed. Account details will be sent to your email.");
-      return;
-    }
-  }catch(e){}
-
-  // If PayPal needs a moment, poll the local order status for up to 10 minutes.
-  let checks=0;
-  const timer=setInterval(async()=>{
-    checks++;
-    const status=await apexcheapCheckOrderStatus(orderNumber);
-    if(status?.order?.payment_status==="paid"){
-      clearInterval(timer);
-      history.replaceState({},document.title,window.location.pathname);
-      sessionStorage.removeItem("apexcheap_paypal_order_id");
-      sessionStorage.removeItem("apexcheap_order_number");
-      acToast("Payment verified. Your order is confirmed. Account details will be sent to your email.");
-    }else if(checks>=120){
-      clearInterval(timer);
-    }
-  },5000);
-}
-
-apexcheapHandlePayPalReturn();
 </script>
 <script>
 (()=>{
@@ -661,10 +581,10 @@ apexcheapHandlePayPalReturn();
  function renderRecent(){const box=$("acTrackSaved");box.replaceChildren();const values=recent();if(!values.length){const s=document.createElement("span");s.className="ac-track-hint";s.textContent="Orders placed on this device will appear here.";box.appendChild(s);return}for(const n of values){const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{$("acTrackNumber").value=n;$("order-tracking").scrollIntoView({behavior:"smooth"});$("acTrackEmail").focus()});box.appendChild(b)}}
  function date(s){if(!s)return "—";const d=new Date(String(s).replace(" ","T")+(/Z|[+-]\d\d:\d\d$/.test(String(s))?"":"Z"));return Number.isNaN(d.valueOf())?String(s):d.toLocaleString()}
  function show(o){const status=String(o.status||"pending").toLowerCase(),payment=String(o.payment_status||"pending").toLowerCase();let title,description,progress,kind="";
- if(status==="delivered"){title="ACCOUNT DELIVERED";description="Account details have been emailed to your checkout address. Check your inbox and spam folder.";progress=3;kind="delivered"}
+ if(status==="delivered"){title="Account delivered";description="The login is in your email. Check the spam folder too.";progress=3;kind="delivered"}
  else if(status==="cancelled"||payment==="failed"||payment==="cancelled"){title="ORDER NEEDS ATTENTION";description="Please contact APEXCHEAP support for help with this order.";progress=0;kind="cancelled"}
  else if(payment==="paid"){title="PAYMENT CONFIRMED";description="Your payment is confirmed. Account delivery is being prepared.";progress=2}
- else{title="AWAITING PAYMENT / REVIEW";description="Your order is registered. Payment has not yet been confirmed.";progress=1}
+ else{title="Waiting for your payment";description="We have your order. Your payment is not confirmed yet.";progress=1}
  $("acTrackStatus").textContent=title;$("acTrackStatus").dataset.kind=kind;$("acTrackDescription").textContent=description;
  [...$("acTrackSteps").children].forEach((el,i)=>el.classList.toggle("done",i<progress));
  $("acTrackOrder").textContent=o.order_number||"—";$("acTrackAccount").textContent=o.account_title||"Apex Legends account";
@@ -908,8 +828,10 @@ apexcheapHandlePayPalReturn();
  },true);
 })();
 </script>
-<script src="./assets/fx.js?v=290"></script>
-<script src="./assets/store.js?v=290"></script>
-<script src="./assets/shop.js?v=290"></script>
+<script src="./assets/fx.js?v=310"></script>
+<script src="./assets/store.js?v=310"></script>
+<script src="./assets/shop.js?v=310"></script>
+<script src="./assets/mains-data.js?v=310"></script>
+<script src="./assets/mains.js?v=310"></script>
 </body>
 </html>

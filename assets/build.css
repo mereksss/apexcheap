@@ -242,3 +242,54 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .packs-n p,.packs-n p b{white-space:nowrap}.packs-n{gap:10px}
 .grid>.it{height:100%}.grid>.it>.it-art{flex:1 0 auto}.grid>.it>.it-body{flex:none}
 .it-art{flex:none}
+
+/* expected delivery */
+.eta{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;margin:0;padding:11px 14px;background:oklch(1 0 0/.07);font-size:16px;line-height:1.3}.eta span{font-weight:650}.eta b{font-weight:800;font-size:18px;color:var(--gold);white-space:nowrap}.eta small{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.till .eta{margin:12px 0}.sheet .eta{margin:14px 0}
+
+/* phones */
+@media(max-width:1020px){
+ .scene{height:min(44svh,380px);min-height:290px}
+ .till{padding:10px var(--pad) 0}.till .eta{margin:8px 0 0}
+ .stock{margin-top:6px}.tools{padding:10px 0 8px}
+ .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:44px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ .brand{min-height:44px}
+}
+@media(max-width:620px){
+ .eta{padding:9px 13px;font-size:15.5px;gap:0 12px}.eta b{font-size:17px}.eta small{font-size:14px}
+ .fam-box .it-art{aspect-ratio:2.05/1}
+ .find{gap:8px}
+}
+/* phone on its side: picture beside the items is too small, so the stage gets lower */
+@media(max-height:480px) and (max-width:1020px){.scene{height:58svh;min-height:200px}.tools{position:static}}
+@media(max-width:1020px){.top nav{white-space:nowrap;gap:0}.top nav a{padding-left:12px;padding-right:12px}}
+@media(max-width:360px){.brand span{font-size:15.5px;letter-spacing:-.02em}.brand img{width:40px;height:30px}.top{gap:8px}.top .go{padding:0 14px;font-size:15px}.dock-list b{font-size:25px;white-space:nowrap}.dock-list span{white-space:nowrap}.dock .go{padding:0 18px;font-size:16px}}
+
+/* ---- v310 ---- */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root){animation:.28s cubic-bezier(.4,0,1,1) both ac-out}::view-transition-new(root){animation:.5s cubic-bezier(.16,1,.3,1) both ac-in}
+@keyframes ac-out{to{opacity:0}}@keyframes ac-in{from{opacity:0}}
+.eta small i{font-style:normal;color:#fff;white-space:normal}
+/* a heirloom stands in front of its Legend */
+.it-art.own>.who{inset:auto -5% -6% auto;width:auto;height:118%;aspect-ratio:20/23;max-width:none;object-fit:fill;opacity:.62;filter:grayscale(1) contrast(1.25) brightness(1.05);mix-blend-mode:luminosity;transform:none!important;transition:opacity .4s,translate .6s var(--ease);-webkit-mask-image:linear-gradient(200deg,#000 45%,transparent 84%),linear-gradient(90deg,transparent 2%,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(200deg,#000 45%,transparent 84%),linear-gradient(90deg,transparent 2%,#000 30%);mask-composite:intersect}
+.it-art.own>img:not(.who){inset:12% 16% 8% 4%;width:80%;height:80%}
+/* the item turns with the pointer */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .it:not(.off) .it-art>img:not(.who){transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+ .it:not(.off):hover .it-art>img:not(.who){transform:perspective(620px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) scale(1.1)}
+ .it:not(.off):hover .it-art.pres>img:not(.who){transform:translateX(-50%) perspective(620px) rotateY(calc(var(--ry,0deg)*.7)) scale(1.05)}
+ .it:not(.off):hover .who{opacity:.86;translate:-3% 0}
+ .it-art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(42% 46% at var(--lx,50%) var(--ly,40%),oklch(.97 .05 85/.22),transparent);transition:opacity .3s}.it:not(.off):hover .it-art::before{opacity:1}
+}
+/* every shelf shows what is on it */
+.tabs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.tabs button{grid-column:span 2;position:relative;display:block;height:58px;min-height:0;padding:0 0 9px 15px;text-align:left;white-space:normal;overflow:hidden;font-size:15.5px;line-height:1.05;background:oklch(.235 .02 262);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.tabs button span{position:absolute;z-index:1;left:15px;bottom:9px;max-width:66%;text-shadow:0 1px 7px oklch(.12 .02 262),0 0 3px oklch(.12 .02 262)}
+.tabs button img{-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 52%);mask-image:linear-gradient(90deg,transparent 4%,#000 52%);position:absolute;right:4px;top:50%;width:52%;height:104%;translate:0 -50%;object-fit:contain;opacity:.85;transition:transform .4s var(--ease),opacity .2s}
+.tabs [data-tab=prestige] img,.tabs [data-tab=collab] img,.tabs [data-tab=rare] img,.tabs [data-tab=prime] img{height:215%;top:4px;translate:none;object-position:50% 0}
+.tabs button:hover{background:oklch(.31 .026 262)}.tabs button:hover img,.tabs [aria-selected=true] img{transform:scale(1.12);opacity:1}
+.tabs button em{position:absolute;z-index:2;right:11px;top:5px}
+@media(min-width:1021px){.tabs button:last-child{grid-column:span 2}.tabs button:nth-child(1){grid-column:span 2}.tabs button:nth-child(n+8){grid-column:span 2}}
+@media(max-width:1020px){.tabs{display:flex;gap:2px}.tabs button{flex:none;width:118px;height:60px}.tools{padding-top:8px}}
+.tabs [data-tab=coin] img{height:76%;top:36%;right:2px;width:40%}
+@media(min-width:1021px) and (max-width:1260px){.tabs{display:flex;flex-wrap:wrap;gap:3px}.tabs button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px}.tabs button span{position:static;max-width:none;white-space:nowrap}.tabs button img{display:none}.tabs button em{position:static}}

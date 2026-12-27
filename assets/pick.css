@@ -1,0 +1,23 @@
+/* payment choice: used by the custom build, the quote page and the account checkout */
+.pk{display:grid;gap:14px;font-size:16px;color:#f4f1ea;text-align:left}.pk [hidden]{display:none}.pk-c{display:grid;gap:8px}.pk p.pk-t{margin:0;font:650 15px/1.3 inherit;font-family:inherit;color:oklch(.8 .012 258);text-transform:none;letter-spacing:0}
+.pk-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pk-n{display:flex;flex-wrap:wrap;gap:6px}.pk-w{display:grid;gap:8px;margin-top:6px}.pk-w:empty{display:none}
+.pk label.pk-o{position:relative;display:block;margin:0;cursor:pointer;font:inherit;color:inherit;letter-spacing:0;text-transform:none}.pk .pk-o input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pk .pk-o>span{display:flex;align-items:center;gap:10px;height:100%;min-height:52px;padding:8px 12px;background:oklch(1 0 0/.08);font-weight:650;font-size:16px;line-height:1.15;transition:background-color .2s,color .2s}
+.pk .pk-m .pk-o>span{min-height:68px;padding:10px 16px;font-size:19px;font-weight:750;gap:14px}.pk .pk-n .pk-o>span{min-height:44px;padding:6px 13px 6px 9px;font-size:15px;gap:8px}
+.pk img,.pk-h img{display:block;flex:none;width:auto;max-width:none;object-fit:contain}.pk-s{display:flex}.pk-s img+img{margin-left:-13px}
+.pk .pk-o:hover>span{background:oklch(1 0 0/.15)}.pk .pk-o input:checked+span{background:linear-gradient(120deg,#ffe2a0,#f3b548 60%,#d6922d);color:#221603}.pk .pk-o input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.pk-h{display:flex;align-items:center;gap:13px;padding:4px 0 12px;font-size:21px}.pk-h b{font-weight:800}.pk-d{position:relative;display:block;flex:none}.pk-d img+img{position:absolute;right:-5px;bottom:-4px;border-radius:50%;box-shadow:0 0 0 2px oklch(.205 .017 258)}
+@media(max-width:480px){.pk .pk-o>span{padding:8px 9px;gap:7px;font-size:15px}.pk .pk-g img{width:26px;height:26px}.pk .pk-m .pk-o>span{padding:10px 11px;gap:10px;font-size:18px}}
+@media(max-width:380px){.pk-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pk .pk-m .pk-o>span{gap:7px;padding:10px 8px;font-size:16px}.pk .pk-s img{width:26px;height:26px}.pk .pk-m .pk-o>span>img{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.pk .pk-o>span{transition:none}}
+/* account checkout: the transaction ID goes in before "I have paid" */
+.ac-ref{display:grid;gap:8px;margin-top:14px}.ac-ref[hidden]{display:none}.ac-ref label{font-weight:650;font-size:16px;color:#f4f1ea}.ac-ref small{font-weight:450;font-size:15px;color:oklch(.8 .012 258)}.ac-ref p{margin:0;color:#ff9aa0;font-weight:600;font-size:15px}.ac-ref p:empty{display:none}.ac-ref input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #ff6b73}.ac-ref input{width:100%;min-height:48px;padding:12px 14px;border:0;background:oklch(.29 .02 258);color:#f4f1ea;font:500 16px/1.3 inherit;font-family:inherit}
+#acPick{margin-top:8px}#cryptoPaymentNetwork{text-transform:none;letter-spacing:0;font-family:inherit}
+.due-t{margin:0 56px 14px 0;font-weight:900;font-stretch:64%;font-size:38px;line-height:.95;text-transform:uppercase}
+.due-l{display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-items:center;padding:12px 0;border-bottom:1px solid oklch(1 0 0/.12)}.due-l span{grid-column:1/-1;color:oklch(.8 .012 258);font-size:15px}.due-l b{font-weight:750;font-size:18px;line-height:1.25;overflow-wrap:anywhere;user-select:all;color:#f4f1ea}
+#checkoutOrderNumber,#cryptoPaymentAddress{font:750 18px/1.25 var(--f-body);letter-spacing:0!important;color:#f4f1ea;margin:0}
+.due-c{min-width:64px;min-height:44px;padding:0 14px;border:0;background:oklch(1 0 0/.1);color:#f4f1ea;font:650 15px/1 var(--f-body);cursor:pointer}.due-c:hover{background:oklch(1 0 0/.2)}.due-c:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.due-n{margin:14px 0 0;font-size:15px;line-height:1.45;color:oklch(.8 .012 258)}.due-n a{color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0}
+#checkoutSuccess #cryptoPaymentNetwork{margin:0}#checkoutSuccess .pk-h{color:#f4f1ea}#checkoutSuccess .payment-lobby{border-radius:0!important;margin-top:18px;padding:14px 16px}#checkoutSuccess .payment-lobby-title{font:750 17px/1.2 var(--f-body);text-transform:none}#checkoutSuccess .payment-lobby-copy{margin-top:4px}
+.checkout-summary{padding-right:56px!important;margin-bottom:14px}
+.pk-us{margin:0 0 12px;font-size:15.5px;line-height:1.45;color:oklch(.84 .012 262)}.pk-us b{color:#fff}

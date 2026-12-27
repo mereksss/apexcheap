@@ -21,7 +21,9 @@ function find(a){
 /* official Legend art: where the face is inside the 1120 x 630 picture */
 const FACE={bangalore:[562,131],horizon:[480,108],pathfinder:[562,195],wraith:[597,174],revenant:[534,127],octane:[571,135],ash:[549,155],valkyrie:[599,146],bloodhound:[539,160],crypto:[528,183],loba:[543,122],caustic:[569,174],alter:[653,157],axle:[515,150],ballistic:[630,110],catalyst:[560,105],conduit:[572,152],fuse:[589,111],gibraltar:[525,140],lifeline:[565,262],"mad-maggie":[566,117],mirage:[572,152],newcastle:[548,157],rampart:[420,157],seer:[560,152],sparrow:[519,146],vantage:[560,146],wattson:[572,146]};
 const KIN={vk:"valkyrie",bh:"bloodhound"},SPARE=["revenant","bloodhound","loba","crypto","caustic","lifeline","seer","fuse","gibraltar","wattson","mirage","rampart","newcastle","catalyst","alter","ballistic","conduit","vantage","sparrow","mad-maggie","axle","octane","pathfinder"];
-const legSrc=(l,small)=>`./assets/legends/${l}${small?"-s":""}.webp`,legName=l=>l.replace("mad-maggie","mad maggie").replace(/\b\w/g,c=>c.toUpperCase());
+/* phones get the lighter copies of the pictures */
+const LITE=matchMedia("(max-width:760px)").matches,SM=s=>s.replace(/assets\/(art|build)\//,"assets/$1-m/");
+const legSrc=(l,small)=>`./assets/legends/${l}${small||LITE?"-s":""}.webp`,legName=l=>l.replace("mad-maggie","mad maggie").replace(/\b\w/g,c=>c.toUpperCase());
 /* who stands on the account: the Legend its heirloom belongs to, then the Legend it is played on most. An item any Legend can use can be shown with any of them. */
 function cast(a,items,used){
  const t=String(a.title).toLowerCase().replace(/\bvalk\b/,"valkyrie"),d=String(a.details||""),own=[...new Set(items.map(x=>x.group).filter(g=>FACE[g]))].sort((p,q)=>(t.includes(q)?1:0)-(t.includes(p)?1:0)||(t.indexOf(p)-t.indexOf(q)));
@@ -90,9 +92,9 @@ function hang(){
   const pic=b.querySelector(".bn-pic"),host=b.querySelector(".band-art"),leg=b.querySelector(".bn-leg"),W=pic.clientWidth,H=pic.clientHeight,L=look(b.dataset.accountId),it=L.items[0];
   if(leg){const k=H*.97/630,[fx]=FACE[L.leg],cx=(fx*.65+560*.35)*k;leg.style.width=1120*k+"px";leg.style.height=630*k+"px";leg.style.left=W*.5-cx+"px";leg.style.top=H*.035+"px"}
   FX.drop(b.__view);host.replaceChildren();const spots=[];
-  {const gun=isGun(it),p=L.gold?fit(it,W*.5,H*.64,W*.42,H*.36,[-24,24]):fit(it,W*.5,H*.6,W*(gun?.96:.78),H*.37,gun?[-16]:[-50,50]),im=new Image();im.src=it.src;im.alt="";im.loading="lazy";im.decoding="async";im.style.cssText=p.css;host.append(im);spots.push(p)}
+  {const gun=isGun(it),p=L.gold?fit(it,W*.5,H*.64,W*.42,H*.36,[-24,24]):fit(it,W*.5,H*.6,W*(gun?.96:.78),H*.37,gun?[-16]:[-50,50]),im=new Image();im.src=LITE?SM(it.src):it.src;im.alt="";im.loading="lazy";im.decoding="async";im.style.cssText=p.css;host.append(im);spots.push(p)}
   if(L.gold){const f=b.querySelector(".bn-fan"),its=L.melee.filter(x=>x!==it).slice(0,12),D=R.min(H*.43,W*.4);f.style.left=W/2+"px";f.style.top=H*.6+"px";
-   f.replaceChildren(...spread(its,[-84,84],R.min(H*.42,W*.36),H*.24).map((e,n)=>{const im=new Image();im.src=e.it.src;im.alt="";im.loading="lazy";im.decoding="async";im.style.cssText=`width:${e.w}px;height:${e.h}px;margin:${-e.h/2}px 0 0 ${-e.w/2}px;--th:${e.th}deg;--r:${-D}px;--deg:${e.deg-e.th}deg;transition-delay:${n*14}ms`;return im}))}
+   f.replaceChildren(...spread(its,[-84,84],R.min(H*.42,W*.36),H*.24).map((e,n)=>{const im=new Image();im.src=SM(e.it.src);im.alt="";im.loading="lazy";im.decoding="async";im.style.cssText=`width:${e.w}px;height:${e.h}px;margin:${-e.h/2}px 0 0 ${-e.w/2}px;--th:${e.th}deg;--r:${-D}px;--deg:${e.deg-e.th}deg;transition-delay:${n*14}ms`;return im}))}
   b.__view=FX.view(pic,{world:L.world,tall:!L.gold,big:L.gold,items:()=>spots});
   if(!b.__wired){b.__wired=1;const up=()=>{b.__view.want=.8;FX.kick()},down=()=>{b.__view.want=0;b.style.setProperty("--mx",0);b.style.setProperty("--my",0)};
    if(mq("(hover:hover)")){b.addEventListener("pointerenter",up);b.addEventListener("pointerleave",down);if(!still)b.addEventListener("pointermove",e=>{const r=pic.getBoundingClientRect();b.style.setProperty("--mx",((e.clientX-r.left)/r.width*2-1).toFixed(3));b.style.setProperty("--my",R.max(-1,R.min(1,(e.clientY-r.top)/r.height*2-1)).toFixed(3))})}
@@ -143,10 +145,10 @@ function make(a,i){
  const L=look(a.id),l=lines(a),e=marketEscape,kinds=Object.values(APEX.seasons(a)).map(s=>s.kind),v=APEX.video(a),code=(String(a.title).match(/#(\d{2,6})/)||[])[1],lead=APEX.leads(a.id)[0],own=L.all.filter(x=>x.label),el=document.createElement("article");
  const trim=L.gold?"#f0bf55":kinds.includes("predator")?"#e3242f":kinds.length?"#a65cf0":"#8a93a6",fan=L.melee.length>5?L.melee.slice(0,12):[],rk=l[1]?` class="rk${/master/i.test(l[1])&&!/pred/i.test(l[1])?" ms":""}"`:"";
  el.className="lp";el.style.setProperty("--trim",trim);
- el.innerHTML=`<div class="lp-cut"><img class="lp-map" src="${FX.mapSrc(L.world)}" alt="" decoding="async" onerror="this.onerror=null;this.src='./assets/olympus.webp'">${fan.map(f=>`<img class="lp-fan" src="${f.src}" alt="" decoding="async">`).join("")}<img class="lp-leg" src="${legSrc(L.leg)}" alt="" decoding="async" onerror="this.style.display='none'"><img class="lp-item" src="${L.items[0].src}" alt="" decoding="async" onerror="this.style.display='none'"><i class="lp-low"></i><i class="lp-side"></i><i class="lp-dim"></i>`+
+ el.innerHTML=`<div class="lp-cut"><img class="lp-map" src="${FX.mapSrc(L.world,LITE&&i)}" alt="" decoding="async" onerror="this.onerror=null;this.src='./assets/olympus.webp'">${fan.map(f=>`<img class="lp-fan" src="${LITE?SM(f.src):f.src}" alt="" decoding="async">`).join("")}<img class="lp-leg" src="${legSrc(L.leg)}" alt="" decoding="async" onerror="this.style.display='none'"><img class="lp-item" src="${LITE&&i?SM(L.items[0].src):L.items[0].src}" alt="" decoding="async" onerror="this.style.display='none'"><i class="lp-low"></i><i class="lp-side"></i><i class="lp-dim"></i>`+
  `<button class="lp-hit" type="button" aria-expanded="false" aria-label="${e(a.title)}, ${money(a.price)}"><span class="lp-tag"><b>${money(a.price)}</b><strong>${e(l[0]||"Apex account")}</strong>${l[1]?`<em${rk}>${e(l.slice(1).join(" "))}</em>`:""}</span></button></div><i class="lp-edge"></i>`+
  `<div class="pick lp-info" aria-hidden="true"><p class="pick-code">${code?`#${code}`:""}${lead?` <b>${lead}</b>`:""}</p><h2 class="pick-title">${l.slice(0,2).map((t,n)=>`<span${n?rk:""}>${e(t)}</span>`).join("")}</h2><div class="pick-seas">${acSeasonList(a,3)}</div><div class="pick-tracks">${acTracks(a,4)}</div>`+
- (own.length>1?`<ul class="pick-own">${own.slice(0,own.length>6?5:6).map((x,n)=>`<li><button type="button" data-n="${n}" aria-pressed="${!n}" aria-label="Show ${e(x.label)}" title="${e(x.label)}"><img src="${x.src}" alt="" loading="lazy"></button></li>`).join("")}${own.length>6?`<li><button type="button" data-all aria-label="See everything on this account">+${own.length-5}</button></li>`:""}</ul>`:"")+
+ (own.length>1?`<ul class="pick-own">${own.slice(0,own.length>6?5:6).map((x,n)=>`<li><button type="button" data-n="${n}" aria-pressed="${!n}" aria-label="Show ${e(x.label)}" title="${e(x.label)}"><img src="${SM(x.src)}" alt="" loading="lazy" decoding="async"></button></li>`).join("")}${own.length>6?`<li><button type="button" data-all aria-label="See everything on this account">+${own.length-5}</button></li>`:""}</ul>`:"")+
  `<div class="pick-works">${acWorks(a)}</div><p class="lp-price">${money(a.price)}</p><div class="pick-buy"><button class="go" data-buy type="button">Buy account</button>${v?'<button class="go quiet" data-video type="button">Watch video</button>':""}<button class="go quiet" data-more type="button">Details</button></div></div>`;
  row.append(el);const q=s=>el.querySelector(s),p={a,L,el,v,own,cut:q(".lp-cut"),map:q(".lp-map"),leg:q(".lp-leg"),item:q(".lp-item"),low:q(".lp-low"),side:q(".lp-side"),dim:q(".lp-dim"),hit:q(".lp-hit"),tag:q(".lp-tag"),edge:q(".lp-edge"),info:q(".lp-info"),it:L.items[0],fan:fan.map((it,n)=>({it,im:el.querySelectorAll(".lp-fan")[n],v:it===L.items[0]?0:1})),o:i?0:.0001,vel:0,hov:0,q:1,s:0};
  p.hit.onclick=()=>{if(held){held=0;return}i===cur?openAccountDetails(a.id):choose(i)};
@@ -211,7 +213,7 @@ function wake(){if(!raf&&!still&&P.length){last=performance.now();raf=requestAni
 function reveal(p,first){p.wait=0;p.info.inert=false;p.info.classList.add("on");p.info.setAttribute("aria-hidden","false");if(!still)[...p.info.children].forEach((c,n)=>c.animate([{opacity:0,transform:mob?"translateY(18px)":"translateX(30px)"},{opacity:1,transform:"none"}],{duration:520,delay:(first?620:0)+n*38,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}
 function choose(i,first){
  if(i===cur||!P[i])return;const was=P[cur],p=P[i];cur=i;if(was){was.info.classList.remove("on");was.info.setAttribute("aria-hidden","true");was.info.inert=true;was.wait=0;was.hit.setAttribute("aria-expanded","false")}
- P.forEach((q,n)=>q.el.classList.toggle("on",n===i));p.hit.setAttribute("aria-expanded","true");charge=R.min(charge,.12);over=-1;if(G2)G2.preload(p.it.src);
+ P.forEach((q,n)=>q.el.classList.toggle("on",n===i));p.hit.setAttribute("aria-expanded","true");if(LITE&&!first){p.map.src=FX.mapSrc(p.L.world);p.item.src=p.it.src}charge=R.min(charge,.12);over=-1;if(G2)G2.preload(p.it.src);
  if(first||still)reveal(p,first);else p.wait=1;
  if(!still)setTimeout(()=>{if(cur===i)p.q=.001},first?700:240);
  if(still){P.forEach((q,n)=>q.o=n===i?1:0);paint(6e3)}
@@ -224,7 +226,7 @@ addEventListener("keydown",e=>{if(e.code!=="KeyQ"||e.repeat||e.ctrlKey||e.metaKe
 
 /* called before the rows are drawn, then once after. Dearest account first. The list with filters under it appears once there are more accounts than fit here */
 window.acBeforeLoad=l=>{document.body.classList.toggle("few",l.length<=MAX);APEX.load(l);assign(l)};
-window.AC={PW,arrive,ART,fit,isGun,look,money,lines,turn,box,still,FACE,legSrc,legName,face,go:id=>choose(P.findIndex(p=>Number(p.a.id)===Number(id)))};
+window.AC={PW,arrive,ART,fit,isGun,look,money,lines,turn,box,still,FACE,legSrc,LITE,SM,legName,face,go:id=>choose(P.findIndex(p=>Number(p.a.id)===Number(id)))};
 window.acAfterLoad=function(accounts){
  list=[...accounts].sort((a,b)=>Number(b.price)-Number(a.price)||b.id-a.id);row.replaceChildren();P=[];cur=-1;$("stockTitle").textContent=`All ${accounts.length} accounts`;if(window.acReady)window.acReady(list);
  if(!list.length){row.innerHTML='<div class="lu-none"><h2 class="wide">Next drop soon</h2><p>New accounts are posted on Discord first.</p><a class="go" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div>';return}
@@ -233,8 +235,9 @@ window.acAfterLoad=function(accounts){
 window.acFailed=()=>{document.body.classList.add("few");row.innerHTML='<div class="lu-none"><h2 class="wide">The shop did not load</h2><p>Refresh the page, or see the accounts on Discord.</p><a class="go" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div>'};
 document.querySelectorAll('a[href="#accounts"]').forEach(a=>a.addEventListener("click",e=>{if(!document.body.classList.contains("few"))return;e.preventDefault();scrollTo({top:0,behavior:still?"auto":"smooth"})}));
 /* ---------------------------------------------------------------- squad behind the custom build call */
-const wall=$("wall"),squad=[...document.querySelectorAll(".squad img")];let queued=0;
-function scrolled(){queued=0;const H=innerHeight;const b=wall.getBoundingClientRect();if(!still&&b.top<H&&b.bottom>0){const k=(H-b.top)/(H+b.height)-.5;squad.forEach((m,n)=>m.style.translate=`${[-1,0,1][n]*k*46}px ${-k*[26,60,26][n]}px`)}}
+/* the closing shot: the Legends rise into place as the page ends, the front ones less than the back ones */
+const crew=document.querySelector(".crew"),men=crew?[...crew.children]:[];let queued=0;
+function scrolled(){queued=0;if(!crew||still)return;const b=crew.getBoundingClientRect(),k=R.max(0,R.min(1,(b.bottom-innerHeight*.72)/(b.height+innerHeight*.28)));if(b.top<innerHeight&&b.bottom>0)men.forEach((m,n)=>m.style.translate=`0 ${(k*[34,46,24,12,20,40,50][n]).toFixed(1)}%`)}
 addEventListener("scroll",()=>{if(!queued)queued=requestAnimationFrame(scrolled)},{passive:true});scrolled();
 let rs=0,lw=innerWidth;addEventListener("resize",()=>{clearTimeout(rs);rs=setTimeout(()=>{luSize();if(innerWidth!==lw){lw=innerWidth;hang()}scrolled()},140)});
 

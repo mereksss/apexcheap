@@ -53,7 +53,7 @@ const SHOWN={
 "0023":"Suzaku|Raven's Bite|Energy Reader|Hope's Dawn|Hope's Dusk|Raptor's Claw|Garra de Alanza|Dead Man's Curve|Showstoppers|Shock Sticks|Problem Solver|Apex Voidshifter|Apex Icon|Winter Soul|Laser Eviscerator|Headliner|Fortune Hunter|Cosmic Cannon|Heat Sink"};
 /* owned, but there is no clean picture of exactly this version, so it is only named */
 const NAMED={"0035":["Power Sword (full set)","Serpent's Sting (full set)","5 Katar sets complete"],"0033":["Molten Katar","Cobalt Katar"],"0030":["Power Sword (full set)"],"0028":["Gladius Katar (full set)","Cobalt Katar","Frozen Claw","Fluorescent Claw"],"0027":["Power Sword (4/5 set)"],"0025":["Neon Claw","Fluorescent Claw"]};
-/* the text says Raptor's Claw, but it is another colour than the picture */
+/* the text says Raptor's Claw, but it is another color than the picture */
 const NOT={"0025":["raptor"]};
 /* the skins in the account's own video, as item pictures */
 const KIND={H:"mythic melee",R:"reactive skin",L:"legendary skin",M18:"mythic weapon, full 18 of 18 set",P3:"prestige skin, level 3"};
