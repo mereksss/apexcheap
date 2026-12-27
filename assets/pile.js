@@ -3,7 +3,7 @@
    Coins and Exotic Shards are drawn from 36 turned views of the game's own icon, Mythic Shards from the crystals of the game's own picture. */
 window.AC_PILE=(()=>{
 "use strict";
-const V="?v=260",A="./assets/build/",N=36,CELL=128;
+const V="?v=280",A="./assets/build/",N=36,CELL=128;
 const img=s=>{const i=new Image();i.decoding="async";i.src=A+s+V;i.decode&&i.decode().then(()=>{i.ok=true;all.forEach(p=>p.wake())}).catch(()=>{});i.onload=()=>{i.ok=true;all.forEach(p=>p.wake())};return i};
 const all=new Set();let art=null;
 const load=()=>art||(art={coin:img("coins.webp"),exo:img("exotics.webp"),shard:[3,2,4,1,5].map(k=>img(`shard-${k}.webp`))});
