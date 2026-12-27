@@ -172,7 +172,9 @@ new MutationObserver(()=>{if(!modal.classList.contains("open")&&openId){openId=0
 const step=d=>{const i=list.findIndex(a=>Number(a.id)===openId);if(i>=0){openAccountDetails(list[(i+d+list.length)%list.length].id);modal.scrollTop=0}};
 $("inspectLike").onclick=e=>{const b=e.target.closest("[data-like]");if(b){openAccountDetails(b.dataset.like);modal.scrollTop=0}};
 $("inspectPrev").onclick=()=>step(-1);$("inspectNext").onclick=()=>step(1);
-$("inspectLink").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
+/* the account's own link, which shows its picture where it is posted */
+const own1=()=>{const c=(location.hash.match(/^#(\d{2,6})$/)||[])[1];return c&&(window.AC_SHARE||[]).includes(c)?new URL(`./a/${c}.html`,location.href).href:location.href};
+$("inspectLink").onclick=async e=>{const b=e.currentTarget,u=own1();if(matchMedia("(pointer:coarse)").matches&&navigator.share){try{await navigator.share({title:$("accountModalTitle").textContent,url:u});return}catch(x){if(x.name==="AbortError")return}}try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!openId)return;const w=$("inspectTabs"),im=itemBox.querySelector(".sp-it:not([data-out])");w.__lay&&w.__lay();if(items[at]&&im){spot=base=place(items[at]);im.style.cssText=spot.css;sizeWord(word.textContent);const l=legBox.lastElementChild;if(l&&leg)leg.e=layLeg(l,l.dataset.l)}},120)});
 function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id)}
 addEventListener("hashchange",fromHash);

@@ -338,3 +338,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 }
 @media(max-width:360px){#dockWipe:not([hidden]){width:50px}.dock .go{padding:0 13px}}
 @media(min-width:761px) and (max-width:1020px){.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;overflow:visible;padding:0 var(--pad);-webkit-mask-image:none;mask-image:none}.tabs button{grid-column:auto;width:auto;height:56px}}
+
+/* ---- share the build ---- */
+.shr{position:absolute;z-index:4;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 17px 0 14px;border:0;background:oklch(.2 .018 258/.86);color:#fff;font-weight:750;font-size:15.5px;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:background-color .2s}.shr:hover{background:oklch(.3 .02 258/.94)}.shr svg{width:20px;height:20px}
+.snd{top:68px}
+.shot{margin:4px 0 14px}.shot img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;object-position:0 0}.shot .fine{min-height:200px}

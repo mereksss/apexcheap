@@ -21,3 +21,9 @@
 #checkoutSuccess #cryptoPaymentNetwork{margin:0}#checkoutSuccess .pk-h{color:#f4f1ea}#checkoutSuccess .payment-lobby{border-radius:0!important;margin-top:18px;padding:14px 16px}#checkoutSuccess .payment-lobby-title{font:750 17px/1.2 var(--f-body);text-transform:none}#checkoutSuccess .payment-lobby-copy{margin-top:4px}
 .checkout-summary{padding-right:56px!important;margin-bottom:14px}
 .pk-us{margin:0 0 12px;font-size:15.5px;line-height:1.45;color:oklch(.84 .012 262)}.pk-us b{color:#fff}
+ac-coin{display:grid;grid-template-columns:172px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 14px;padding:14px;background:oklch(.27 .022 262)}ac-coin[hidden]{display:none}
+.cn-q{display:grid;gap:6px;text-align:center;font-size:14px;font-weight:650;color:oklch(.86 .012 262)}.cn-q svg{display:block;width:100%;height:auto}
+.cn-a small{display:block;font-size:15px;color:oklch(.84 .012 262)}.cn-a>b{display:block;margin:2px 0 6px;font-weight:900;font-stretch:76%;font-size:30px;line-height:1.02;letter-spacing:-.01em;overflow-wrap:anywhere;color:#fff}.cn-a p{margin:0 0 10px;font-size:14.5px;line-height:1.4;color:oklch(.84 .012 262)}
+.cn-a>div{display:flex;flex-wrap:wrap;gap:6px}.cn-a .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:0;background:oklch(.38 .024 262);color:#fff;font:700 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.cn-a .chip:hover{background:oklch(.45 .026 262)}.cn-a .chip[hidden]{display:none}
+@media(hover:hover){.cn-a a.chip{display:none}}
+@media(max-width:480px){ac-coin{grid-template-columns:132px minmax(0,1fr);gap:12px;padding:12px}.cn-a>b{font-size:24px}}
