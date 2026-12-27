@@ -237,7 +237,8 @@ document.querySelectorAll('a[href="#accounts"]').forEach(a=>a.addEventListener("
 /* ---------------------------------------------------------------- squad behind the custom build call */
 /* the closing shot: the Legends rise into place as the page ends, the front ones less than the back ones */
 const crew=document.querySelector(".crew"),men=crew?[...crew.children]:[];let queued=0;
-function scrolled(){queued=0;if(!crew||still)return;const b=crew.getBoundingClientRect(),k=R.max(0,R.min(1,(b.bottom-innerHeight*.72)/(b.height+innerHeight*.28)));if(b.top<innerHeight&&b.bottom>0)men.forEach((m,n)=>m.style.translate=`0 ${(k*[34,46,24,12,20,40,50][n]).toFixed(1)}%`)}
+const thumbs=[...document.querySelectorAll('.thumb [data-at]')].map(a=>[a,$(a.dataset.at)]);
+function scrolled(){queued=0;if(LITE&&thumbs[0]){let on=thumbs[0][0];for(const[a,s]of thumbs)if(s&&s.getBoundingClientRect().top<innerHeight*.55)on=a;for(const[a]of thumbs)a.classList.toggle('on',a===on)}if(!crew||still)return;const b=crew.getBoundingClientRect(),k=R.max(0,R.min(1,(b.bottom-innerHeight*.72)/(b.height+innerHeight*.28)));if(b.top<innerHeight&&b.bottom>0)men.forEach((m,n)=>m.style.translate=`0 ${(k*[34,46,24,12,20,40,50][n]).toFixed(1)}%`)}
 addEventListener("scroll",()=>{if(!queued)queued=requestAnimationFrame(scrolled)},{passive:true});scrolled();
 let rs=0,lw=innerWidth;addEventListener("resize",()=>{clearTimeout(rs);rs=setTimeout(()=>{luSize();if(innerWidth!==lw){lw=innerWidth;hang()}scrolled()},140)});
 

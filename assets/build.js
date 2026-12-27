@@ -168,18 +168,22 @@ function katars(){const K=BY.get(KATAR);
   return`<section class="kat l${l}" data-fin="${f.toLowerCase()}"><div class="kat-art" aria-hidden="true">${["base","theme","power"].map((n,i)=>`<img class="kw w${i+1}" src="${kf(f,n)}" alt="" loading="lazy" decoding="async" draggable="false">`).join("")}<img class="k-crate" src="${kf(f,"box")}" alt="" loading="lazy" decoding="async" draggable="false"><h3>${f}</h3></div>
   <div class="k-slots" role="group" aria-label="${f} Katar">${PART.map((q,i)=>{const x=BY.get(kid(f,i+1));return`<button type="button" class="k-s s${i+1}${l>i?" on":""}" data-id="${x.id}" aria-pressed="${l>i}" aria-label="${f} ${q}" title="${q}"><span>${slotPic(f,i)}</span>${SLOT[i]}</button>`}).join("")}</div>
   <div class="k-foot"><p><b>${price}</b>${what}</p>${act}</div></section>`}).join("")}</div>`}
+/* a long shelf can be narrowed to one Legend, or to one gun */
+let by="";const on1=x=>!by||x.l===by||x.w===by;
+function strip(g,key){const L=[...new Set(ALL.filter(x=>x.g===g&&x[key]).map(x=>x[key]))];if(key==="l")L.sort((a,b)=>LEGENDS.indexOf(a)-LEGENDS.indexOf(b));else L.sort();if(by&&!L.includes(by))by="";
+ return`<div class="only ${key==="l"?"faces":"guns"}" role="group" aria-label="${key==="l"?"Show one Legend":"Show one gun"}"><button type="button" data-by="" aria-pressed="${!by}"><span>All</span></button>${L.map(v=>`<button type="button" data-by="${esc(v)}" aria-pressed="${by===v}">${key==="l"?`<img src="./assets/roster/${v}.webp" alt="" loading="lazy" decoding="async">`:""}<span>${esc(key==="l"?cap(v):v)}</span></button>`).join("")}</div>`}
 const VIEW={
  coin:()=>h("Coins and shards",SAY.coin)+Object.keys(QT).map(cash).join(""),
  heirloom:()=>h("Heirlooms",SAY.heirloom)+`<div class="grid wide">${ALL.filter(x=>x.g==="heirloom").sort((a,b)=>(b.id===SHARDS)-(a.id===SHARDS)).map(any).join("")}</div>`,
  uni:()=>h("Universal melee",SAY.uni)+`<div class="grid fam">${ALL.filter(x=>x.g==="uni"&&!x.base).map(family).join("")}</div>`,
- katar:katars,prestige:()=>h("Prestige skins",SAY.prestige)+`<div class="grid wide">${ALL.filter(x=>x.g==="prestige").map(card).join("")}</div>`,
+ katar:katars,prestige:()=>h("Prestige skins",SAY.prestige)+strip("prestige","l")+`<div class="grid wide">${ALL.filter(x=>x.g==="prestige"&&on1(x)).map(card).join("")}</div>`,
  gun:()=>h("Mythic guns",SAY.gun)+`<div class="grid fam">${ALL.filter(x=>x.g==="gun"&&!x.base).map(family).join("")}</div>`,
  rank:()=>h("Ranked seasons",SAY.rank)+range("rank",2,31)+ranks("rank",2,31)+`<p class="say">Season 31 is still running. Its rank rewards arrive when it ends.</p>`+h("Ranked Arenas","Arenas had its own ranks from season 10 to 15.")+ranks("arena",10,15),
- collab:()=>h("Collab skins",SAY.collab)+["Godzilla","Street Fighter 6","Cyberpunk","Gundam","Final Fantasy VII","Post Malone"].map(c=>`<h2 class="sub">${esc(c)}</h2><div class="grid wide">${ALL.filter(x=>x.c===c).map(card).join("")}</div>`).join(""),
- react:()=>h("Reactive skins",SAY.react)+`<div class="grid">${ALL.filter(x=>x.g==="react").sort((a,b)=>b.s-a.s).map(card).join("")}</div>`,
- rare:()=>h("Rare skins",SAY.rare)+`<div class="grid">${ALL.filter(x=>x.g==="rare"&&x.l).sort((a,b)=>b.p-a.p||a.n.localeCompare(b.n)).map(card).join("")}</div>`+h("On guns")+`<div class="grid">${ALL.filter(x=>x.g==="rare"&&!x.l).sort((a,b)=>b.p-a.p||a.n.localeCompare(b.n)).map(card).join("")}</div>`,
+ collab:()=>h("Collab skins",SAY.collab)+strip("collab","l")+["Godzilla","Street Fighter 6","Cyberpunk","Gundam","Final Fantasy VII","Post Malone"].map(c=>[c,ALL.filter(x=>x.c===c&&on1(x))]).filter(c=>c[1].length).map(([c,X])=>`<h2 class="sub">${esc(c)}</h2><div class="grid wide">${X.map(card).join("")}</div>`).join(""),
+ react:()=>h("Reactive skins",SAY.react)+strip("react","w")+`<div class="grid">${ALL.filter(x=>x.g==="react"&&on1(x)).sort((a,b)=>b.s-a.s).map(card).join("")}</div>`,
+ rare:()=>h("Rare skins",SAY.rare)+strip("rare","l")+`<div class="grid">${ALL.filter(x=>x.g==="rare"&&x.l&&on1(x)).sort((a,b)=>b.p-a.p||a.n.localeCompare(b.n)).map(card).join("")}</div>`+(by?"":h("On guns")+`<div class="grid">${ALL.filter(x=>x.g==="rare"&&!x.l).sort((a,b)=>b.p-a.p||a.n.localeCompare(b.n)).map(card).join("")}</div>`),
  pass:()=>h("Battle passes",SAY.pass)+range("pass",1,31)+passes(),badge:badges,
- prime:()=>h("Prime Gaming skins",SAY.prime)+`<div class="grid">${ALL.filter(x=>x.g==="prime").map(card).join("")}</div>`};
+ prime:()=>h("Prime Gaming skins",SAY.prime)+strip("prime","l")+`<div class="grid">${ALL.filter(x=>x.g==="prime"&&on1(x)).map(card).join("")}</div>`};
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();
 ALL.forEach(x=>x.q=norm([x.n,name(x),x.l||"",x.w||"",x.s?`s${x.s} season ${x.s} ${NAMES[x.s]}`:"",x.fin?`katar ${x.fin} artifact`:"",x.base?BY.get(x.base).n:"",x.c||"",{heirloom:"heirloom mythic",uni:"universal heirloom mythic melee",katar:"universal heirloom mythic",prestige:"prestige mythic skin",gun:"mythic weapon gun",collab:"iconic skin collab crossover event store",box:"death box deathbox",rank:"ranked badge "+(x.t==="predator"?"pred":""),arena:"arenas ranked badge",react:"reactive skin",pass:"battle pass",badge:"badge",feat:"badge 20 bomb 4k 20 kills 4000 damage",rare:"rare legendary skin event store",prime:"prime gaming twitch skin"}[x.g],({"raptor-claw":"karambit","universal-raptor":"karambit",[SHARDS]:"heirloom shards 150","apex-coins":"ac currency money coins","exotic-shards":"currency exotic katar"})[x.id]||""].join(" ")));
 function results(q,l){const w=norm(q).split(" ").filter(Boolean),R=ALL.filter(x=>(!l||x.l===l)&&w.every(t=>/^s?\d+$/.test(t)?(" "+x.q+" ").includes(" "+t+" "):x.q.includes(t)));
@@ -189,7 +193,14 @@ function results(q,l){const w=norm(q).split(" ").filter(Boolean),R=ALL.filter(x=
 function morph(a,b){if(a.nodeName==="CANVAS")return;for(const n of b.getAttributeNames())if(a.getAttribute(n)!==b.getAttribute(n))a.setAttribute(n,b.getAttribute(n));for(const n of a.getAttributeNames())if(!b.hasAttribute(n))a.removeAttribute(n);
  const A=[...a.childNodes],B=[...b.childNodes];B.forEach((y,i)=>{const x=A[i];if(!x)a.appendChild(y);else if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName)a.replaceChild(y,x);else if(x.nodeType===3){if(x.data!==y.data)x.data=y.data}else morph(x,y)});A.slice(B.length).forEach(x=>x.remove())}
 let shelfKey="";
-function shelf(){const q=$("search").value.trim(),l=$("legend").value,k=tab+"|"+q+"|"+l,html=q||l?results(q,l):VIEW[tab](),el=$("shelf");if(k!==shelfKey){el.innerHTML=html;shelfKey=k;cups(true);return}const t=el.cloneNode(false);t.innerHTML=html;morph(el,t);sync();cups()}
+/* phones: first all categories on one screen, then one category on its own. The phone's back button works too */
+const PH=matchMedia("(max-width:760px)");let nav="menu",menuY=0;
+const onward=()=>{const i=TABS.findIndex(t=>t[0]===tab),[g,t]=TABS[(i+1)%TABS.length];return`<nav class="onward" aria-label="More"><button type="button" data-tab="${g}"><img src="${esc(FACEOF[g]||"")}" alt="" loading="lazy" onerror="this.remove()"><small>Next</small><b>${t}</b></button><button type="button" data-menu="1"><small>Back to</small><b>All categories</b></button></nav>`};
+function setNav(n){const find=!!($("search").value.trim()||$("legend").value);nav=find?"find":n||(nav==="find"?"menu":nav);document.body.dataset.nav=nav;$("navTitle").textContent=(TABS.find(t=>t[0]===tab)||["",""])[1]}
+function goCat(g){if(nav==="menu")menuY=scrollY;const was=nav;tab=g;by="";$("search").value="";$("legend").value="";setNav("cat");tabs();shelf();scrollTo(0,0);try{history[was==="cat"?"replaceState":"pushState"]({cat:g},"")}catch(e){}}
+function goMenu(){$("search").value="";$("legend").value="";setNav("menu");tabs();shelf();scrollTo(0,menuY)}
+addEventListener("popstate",e=>{if(!PH.matches)return;if($("sheet").open)$("sheet").close();const c=e.state&&e.state.cat;if(c){tab=c;by="";setNav("cat");tabs();shelf();scrollTo(0,0)}else goMenu()});
+function shelf(){const q=$("search").value.trim(),l=$("legend").value,html=q||l?results(q,l):VIEW[tab]()+onward(),k=tab+"|"+q+"|"+l+"|"+by,el=$("shelf");if(k!==shelfKey){const o=el.querySelector(".only"),x=o&&shelfKey.startsWith(tab+"|")?o.scrollLeft:0;el.innerHTML=html;shelfKey=k;const n=el.querySelector(".only");if(n){n.scrollLeft=x;const p=n.querySelector("[aria-pressed=true]");if(p&&n.scrollWidth>n.clientWidth+4)n.scrollTo({left:p.offsetLeft-n.clientWidth/2+p.offsetWidth/2,behavior:"smooth"})}cups(true);return}const t=el.cloneNode(false);t.innerHTML=html;morph(el,t);sync();cups()}
 function sync(){document.querySelectorAll("[data-packs]").forEach(i=>{const id=i.dataset.packs;if(i!==document.activeElement)i.value=QT[id].packs?num(amt(id,qn(id))):qn(id)});document.querySelectorAll("[data-cash]").forEach(i=>{if(i!==dragging)i.value=toBar(i.dataset.cash,qn(i.dataset.cash))})}
 let dragging=null;
 /* ---------- the loose pieces ---------- */
@@ -205,8 +216,9 @@ function heapUp(){if(!window.AC_PILE)return;if(!heap){heap=AC_PILE.make($("stage
 const rolls=new Map();let rl=0;
 function rollTo(k,n){let r=rolls.get(k);if(!r||calm){rolls.set(k,{v:n,to:n,from:n,t:0});return}if(r.to!==n){r.from=r.v;r.to=n;r.t=performance.now()}if(!rl)rl=requestAnimationFrame(rolling)}
 function rolling(now){rl=0;let go=0;for(const[k,r]of rolls){const e=Math.min(1,Math.max(0,(now-r.t)/(dragging?200:520))),q=1-Math.pow(1-e,3);r.v=e<1?r.from+(r.to-r.from)*q:r.to;if(e<1)go=1;document.querySelectorAll(`[data-roll="${k}"]`).forEach(n=>{const t=num(r.v);if(n.textContent!==t)n.textContent=t})}if(go)rl=requestAnimationFrame(rolling)}
+const HOWMANY=Object.fromEntries(TABS.map(([g])=>[g,g==="coin"?"Any amount":g==="rank"||g==="pass"?new Set(ALL.filter(x=>x.g===g).map(x=>x.s)).size+" seasons":g==="katar"?"6 finishes":ALL.filter(x=>x.g===g&&!x.base).length+" items"]));
 function tabs(){const n={};picked.forEach(i=>{const x=BY.get(i);if(!(x.fin==="Cobalt"&&x.lv===1)){const g=grp(x);n[g]=(n[g]||0)+1}});const s=!$("search").value.trim()&&!$("legend").value;
- const t=$("tabs").cloneNode(false);t.innerHTML=TABS.map(([g,t])=>`<button type="button" role="tab" aria-selected="${s&&g===tab}" data-tab="${g}"><img src="${esc(FACEOF[g]||"")}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>${t}</span>${n[g]?`<em>${n[g]}</em>`:""}</button>`).join("");morph($("tabs"),t)}
+ const t=$("tabs").cloneNode(false);t.innerHTML=TABS.map(([g,t])=>`<button type="button" role="tab" aria-selected="${s&&g===tab&&!(PH.matches&&nav!=="cat")}" data-tab="${g}"><img src="${esc(FACEOF[g]||"")}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>${t}<small>${HOWMANY[g]}</small></span>${n[g]?`<em>${n[g]}</em>`:""}</button>`).join("");morph($("tabs"),t)}
 
 /* pay straight away once the server takes orders and every item has a price; until then the build is sent as a request */
 let payOn=false,stepsOn=false;
@@ -257,7 +269,7 @@ function till(L){
  const p=`${s.soft?"<small>about</small>":""}${usd(s.t)}`;roll(L.length?s.t:0,s.soft,L.length);
  $("priceNote").textContent=!L.length?"":[s.ask?`plus ${s.ask} item${s.ask>1?"s":""} we price for you.`:"",prices.failed&&!prices.ready?"Live prices didn't load, so this is a rough figure.":canPay(s)?"":"You see the final price before you pay."].filter(Boolean).join(" ");
  $("dockCount").textContent=L.length?`${L.length} item${L.length>1?"s":""}${s.ask?`, ${s.ask} priced by us`:""}`:"Nothing added yet";
- for(const b of["openSend","dockSend"])$(b).disabled=!L.length;$("openList").textContent=L.length?`Your list (${L.length})`:"Your list";$("openList").disabled=!L.length}
+ for(const b of["openSend","dockSend"])$(b).disabled=!L.length;$("wipe").hidden=$("dockWipe").hidden=!L.length;$("openList").textContent=L.length?`Your list (${L.length})`:"Your list";$("openList").disabled=!L.length}
 /* the price counts to its new value */
 let shown=0,rf=0;
 function roll(to,soft,any){cancelAnimationFrame(rf);const from=shown,t0=performance.now(),put=v=>{const p=`${soft?"<small>about</small>":""}${usd(v)}`;$("price").innerHTML=any?p:"";$("dockPrice").innerHTML=any?p:"Your build"};
@@ -360,7 +372,12 @@ const open=f=>{f();const s=$("sheet");if(!s.open)s.showModal();s.scrollTop=0};
 document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
  if(d.id){const a=(b.querySelector(".it-art,img")||b).getBoundingClientRect();toggle(d.id,{box:a,isConnected:true})}
  else if(d.pack){if(held){held=false;return}setQ(d.for,qn(d.for)+Number(d.pack));buzz()}else if(d.add)setQ(d.for,qn(d.for)+Number(d.add));
- else if(d.tab){const was=tab;tab=d.tab;$("search").value="";$("legend").value="";tabs();shelf();b.isConnected||[...$("tabs").children].find(n=>n.dataset.tab===tab).focus({preventScroll:true});$("tabs").querySelector("[aria-selected=true]").scrollIntoView({block:"nearest",inline:"center"});const y=$("rack").getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)}
+ else if(d.menu){if(history.state&&history.state.cat&&nav==="cat")history.back();else goMenu()}
+ else if(d.find){goMenu();scrollTo(0,0);$("search").focus()}
+ else if("by"in d){by=d.by;shelf();const o=$("shelf").getBoundingClientRect().top+scrollY-$("rack").querySelector(".tools").offsetHeight;if(scrollY>o)scrollTo(0,o)}
+ else if(d.wipe){if(e.detail===0)wipe()}
+ else if(d.tab&&PH.matches)goCat(d.tab);
+ else if(d.tab){by="";const was=tab;tab=d.tab;$("search").value="";$("legend").value="";tabs();shelf();b.isConnected||[...$("tabs").children].find(n=>n.dataset.tab===tab).focus({preventScroll:true});$("tabs").querySelector("[aria-selected=true]").scrollIntoView({block:"nearest",inline:"center"});const y=$("rack").getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)}
  else if(d.fill){const w=want[d.fill],lo=Math.min(w[1],w[2]),hi=Math.max(w[1],w[2]),add=ALL.filter(x=>x.g===d.fill&&x.s>=lo&&x.s<=hi&&(d.fill==="pass"||x.t===w[0]&&!ALL.some(y=>y.g==="rank"&&y.s===x.s&&picked.has(y.id)))&&offered(x)).map(x=>x.id);
   change(()=>{picked=settle([...all(),...add]);last=last||add[0]},d.fill==="rank"?!add.length?"Those seasons already have a rank. Tap another one to change it.":`${cap(w[0])} set for ${add.length} season${add.length>1?"s":""}.${w[0]==="master"&&lo<4?" Master began in S4.":""}`:lo===hi?`S${lo} pass added.`:`Passes S${lo} to S${hi} added.`)}
  else if(d.katar){const f=d.katar,x=BY.get(kid(f,5));if(d.to==="0"){if(f==="Cobalt")toggle(KATAR);else change(()=>{for(let l=1;l<=5;l++)picked.delete(kid(f,l))},`Removed the ${f} finish.`)}else katar(x,{box:b.closest(".kat").querySelector(".kat-art").getBoundingClientRect(),isConnected:true})}
@@ -385,12 +402,23 @@ for(const t of["pointerup","pointercancel","blur"])addEventListener(t,()=>{clear
 document.addEventListener("contextmenu",e=>{if(held||e.target.closest("[data-pack]"))e.preventDefault()});
 $("snd").addEventListener("click",()=>{const on=AC_PILE.sound.toggle(!AC_PILE.sound.on);$("snd").setAttribute("aria-pressed",String(on));$("snd").textContent=on?"Sound on":"Sound off"});
 let dragUndo=null;addEventListener("pointerup",()=>{dragUndo=null});
-let st=0;$("search").addEventListener("input",()=>{clearTimeout(st);st=setTimeout(()=>{tabs();shelf()},120)});$("legend").addEventListener("change",()=>{tabs();shelf()});
+let st=0;$("search").addEventListener("input",()=>{clearTimeout(st);st=setTimeout(()=>{setNav();tabs();shelf();if(PH.matches&&nav==="find")scrollTo(0,0)},120)});$("legend").addEventListener("change",()=>{setNav();tabs();shelf();if(PH.matches&&nav==="find")scrollTo(0,0)});
 $("tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const B=[...$("tabs").children],i=B.indexOf(document.activeElement);if(i<0)return;e.preventDefault();B[(i+d+B.length)%B.length].click()});
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&!i.closest(".scene-leg"))i.style.visibility="hidden"},true);
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>scene(lines()),150)});
+/* hold to clear, like holding a key in the game: the frame runs out while you hold, letting go early keeps everything */
+const HOLD=720;let wh=0,wt=0,wv=0,won=false,wn=0;
+const wset=v=>{wv=v;document.querySelectorAll("[data-wipe]").forEach(b=>b.style.setProperty("--w",v.toFixed(3)));$("scene").style.setProperty("--w",v.toFixed(3));$("scene").classList.toggle("wiping",v>0)};
+function wstep(now){wh=0;const dt=Math.min(60,now-wt);wt=now;let v=wv+(won?dt/HOLD:-dt/260);if(v>=1){won=false;wset(0);wipe();return}v=Math.max(0,v);wset(v);if(won||v>0)wh=requestAnimationFrame(wstep)}
+function whold(on){if(on&&!picked.size)return;if(won===on)return;won=on;if(on){wt=wn=performance.now();if(!wh)wh=requestAnimationFrame(wstep)}else if(performance.now()-wn<HOLD*.8&&wv>0){const t=["Hold to clear","Keep holding"];document.querySelectorAll("[data-wipe]").forEach(b=>{b.classList.add("tip")});$("wipe").querySelector("b").textContent=t[1];clearTimeout(whold.t);whold.t=setTimeout(()=>{$("wipe").querySelector("b").textContent=t[0];document.querySelectorAll("[data-wipe]").forEach(b=>b.classList.remove("tip"))},1500);if(small())toast("Hold the button to clear your build.",false)}}
+function wipe(){if(!picked.size)return;change(()=>{picked=new Set;last=null});buzz();if(GL)GL.wave();if($("sheet").open)$("sheet").close();toast("Build cleared.")}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-wipe]");if(b&&!e.button)whold(true)});
+for(const t of["pointerup","pointercancel","blur"])addEventListener(t,()=>whold(false));
+const typing=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||$("sheet").open||e.ctrlKey||e.metaKey||e.altKey;
+addEventListener("keydown",e=>{if(e.code==="KeyX"&&!e.repeat&&!typing(e))whold(true)});addEventListener("keyup",e=>{if(e.code==="KeyX")whold(false)});
+document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-wipe]"))e.preventDefault()});
 for(const l of LEGENDS)$("legend").add(new Option(cap(l),l));
-document.querySelector(".till .eta small").innerHTML=`After your payment is confirmed. <i data-when>${when()}</i>`;restore();draw();dueBar();getPrices();getPay();getStock();
+document.querySelector(".till .eta small").innerHTML=`After your payment is confirmed. <i data-when>${when()}</i>`;setNav("menu");if(history.state&&history.state.cat)try{history.replaceState(null,"")}catch(e){}restore();draw();dueBar();getPrices();getPay();getStock();
 /* the item turns with the pointer, like looking at it in your hand */
 if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){let at=null;$("shelf").addEventListener("pointermove",e=>{const a=e.target.closest&&e.target.closest(".it"),b=a&&a.querySelector(".it-art");if(at&&at!==b)at.style.cssText="";at=b;if(!b)return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));b.style.cssText=`--ry:${(x*34).toFixed(1)}deg;--rx:${(-y*24).toFixed(1)}deg;--lx:${((x+.5)*100).toFixed(0)}%;--ly:${((y+.5)*100).toFixed(0)}%`},{passive:true});$("shelf").addEventListener("pointerleave",()=>{if(at)at.style.cssText="";at=null})}
 window.BUILD={get picked(){return all()},stage:()=>GL&&GL.state(),heap:()=>heap,cups:()=>[...cupOf.values()],set(ids){picked=settle(ids);last=ids[ids.length-1];draw()},setQ,qn,amt,store,lines,sum,code,decode,settle,request,link,katarLv,ALL};

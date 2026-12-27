@@ -885,3 +885,7 @@ body::before{background:linear-gradient(oklch(.13 .014 258/.72),oklch(.13 .014 2
  .flow li,.flow li:first-child,.flow li:last-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);padding:18px 20px 20px 76px}.flow li::before{position:absolute;left:20px;top:20px;font-size:56px}.flow h3{margin-top:0;font-size:28px}}
 @media(max-width:760px){.crew{height:62vw}.foot::before{inset:61.8vw 0 0}.crew img{display:none}.crew [data-l=valkyrie],.crew [data-l=wraith],.crew [data-l=bloodhound]{display:block;height:calc(var(--h)*2.3vw);top:calc(var(--dy)*2vw);left:calc((var(--at) - 52)*2.5vw + 50vw - var(--h)*var(--f)*4.0889vw)}}
 @media(max-width:760px){.track{padding-bottom:26px!important}}
+.thumb{display:none}
+@media(max-width:760px){.thumb{position:fixed;z-index:35;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:0 6px env(safe-area-inset-bottom);background:oklch(.2 .018 262);box-shadow:0 -10px 26px oklch(.06 .01 262/.6)}
+ .thumb a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px;color:oklch(.84 .012 262);font-weight:700;font-size:13.5px;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent}.thumb svg{width:24px;height:24px}.thumb a.on{color:#fff;box-shadow:inset 0 3px var(--red)}
+ .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))!important}body.modal-open .thumb{display:none}#order-tracking,#accounts{scroll-margin-top:0}}

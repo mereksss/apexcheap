@@ -13,12 +13,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0f16">
-<meta name="ac-build" content="v300-custom-build">
+<meta name="ac-build" content="v320-custom-build">
 <link rel="icon" href="./assets/logo-112.webp">
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://apexcheap-backend-production.up.railway.app" crossorigin>
-<link rel="stylesheet" href="./assets/build.css?v=310">
-<link rel="stylesheet" href="./assets/pick.css?v=310">
+<link rel="stylesheet" href="./assets/build.css?v=320">
+<link rel="stylesheet" href="./assets/pick.css?v=320">
 </head>
 <body>
 <a class="skip" href="#rack">Skip to the items</a>
@@ -43,6 +43,7 @@
         <ul class="ranks" id="benchRanks"></ul>
       </div>
       <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+      <button class="wipe" id="wipe" type="button" data-wipe="1" hidden><i></i><span><kbd>X</kbd><b>Hold to clear</b></span></button>
       <i class="rim" aria-hidden="true"></i>
     </div>
     <div class="till">
@@ -57,20 +58,21 @@
     <div class="shared" id="dueBar" hidden></div>
     <div class="shared" id="shared" hidden></div>
     <div class="tools">
+      <div class="nav-bar"><button type="button" data-menu="1" aria-label="All categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><b id="navTitle"></b><button type="button" data-find="1" aria-label="Search every item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
       <div class="tabs" id="tabs" role="tablist" aria-label="What to add"></div>
       <div class="find"><input id="search" type="search" placeholder="Search every item" aria-label="Search every item" autocomplete="off"><select id="legend" aria-label="Legend"><option value="">Any Legend</option></select></div>
     </div>
     <div class="shelf" id="shelf" role="tabpanel" tabindex="-1"></div>
   </section>
 </main>
-<div class="dock" id="dock"><button class="dock-list" id="dockList" type="button"><b id="dockPrice"></b><span id="dockCount"></span></button><button class="go" id="dockSend" type="button">Send request</button></div>
+<div class="dock" id="dock"><button class="dock-list" id="dockList" type="button"><b id="dockPrice"></b><span id="dockCount"></span></button><button class="wipe" id="dockWipe" type="button" data-wipe="1" hidden aria-label="Clear build, hold"><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Clear</b></span></button><button class="go" id="dockSend" type="button">Send request</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><p></p><button type="button">Undo</button></div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-in" id="sheetIn"></div></dialog>
 <noscript><p class="nojs">This page needs JavaScript. You can also order on <a href="https://discord.gg/apexcheap">Discord</a>.</p></noscript>
-<script src="./assets/catalog.js?v=310"></script>
-<script src="./assets/apex.js?v=310"></script>
-<script src="./assets/pile.js?v=310"></script><script src="./assets/scene.js?v=310"></script>
-<script src="./assets/pick.js?v=310"></script>
-<script src="./assets/build.js?v=310"></script>
+<script src="./assets/catalog.js?v=320"></script>
+<script src="./assets/apex.js?v=320"></script>
+<script src="./assets/pile.js?v=320"></script><script src="./assets/scene.js?v=320"></script>
+<script src="./assets/pick.js?v=320"></script>
+<script src="./assets/build.js?v=320"></script>
 </body>
 </html>
