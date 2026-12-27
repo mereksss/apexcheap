@@ -343,3 +343,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .shr{position:absolute;z-index:4;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 17px 0 14px;border:0;background:oklch(.2 .018 258/.86);color:#fff;font-weight:750;font-size:15.5px;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:background-color .2s}.shr:hover{background:oklch(.3 .02 258/.94)}.shr svg{width:20px;height:20px}
 .snd{top:68px}
 .shot{margin:4px 0 14px}.shot img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;object-position:0 0}.shot .fine{min-height:200px}
+.scene.live.can{cursor:pointer}
+
+/* the room belongs to the items: small controls */
+.shr{left:12px;top:12px;width:44px;padding:0;justify-content:center;background:oklch(.17 .016 258/.62)}.shr b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#wipe{right:32px;top:12px;min-height:44px;padding:0 13px 0 12px;font-size:14px;background:oklch(.17 .016 258/.62)}#wipe>span{gap:7px}#wipe kbd{width:22px;height:22px;font-size:12.5px}
+.snd{top:12px;left:62px;min-height:44px;background:oklch(.17 .016 258/.62)}

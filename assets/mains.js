@@ -7,7 +7,7 @@ const D=window.AC_MAINS,{ART,PW,arrive,FACE,legSrc,legName,LITE,SM,fit,isGun,sti
 const API="https://apexcheap-backend-production.up.railway.app";
 const stage=$(".mn-stage"),legs=$(".mn-legs"),things=$(".mn-things"),slots=$(".mn-slots"),roster=$(".mn-roster"),bg=$(".mn-bg");
 const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=290`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
-let cur="",base=50,live=new Map(),shown=50,near=false,on={},leg=null,raf=0,last=0;
+let cur="",base=25,live=new Map(),shown=25,near=false,on={},leg=null,raf=0,last=0;
 try{const s=localStorage.getItem("ac_main");if(D[s])cur=s}catch(e){}
 const first=l=>{const i=D[l].items;return(i.find(x=>x[3]==="heirloom")||i.find(x=>x[3]==="uni")||i[0])[1]};
 const picks=l=>on[l]||(on[l]=[first(l)]);
