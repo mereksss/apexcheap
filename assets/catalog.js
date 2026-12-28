@@ -113,7 +113,7 @@ window.AC_CAT={guide:true,names:["", "Wild Frontier", "Battle Charge", "Meltdown
 {"id":"ash-prestige","n":"Apex Ascendant","g":"prestige","a":"b:p-ash.webp","p":80,"l":"ash"},
 {"id":"gibraltar-prestige","n":"Apex Bruddah","g":"prestige","a":"b:p-gibraltar.webp","p":80,"l":"gibraltar"},
 {"id":"r301-void-disruption","n":"Void Disruption","g":"gun","a":"b:m-void-disruption.webp","p":80,"w":"R-301"},
-{"id":"r301-void-disruption-hornet","n":"Hornet","g":"gun","a":"s:void-disruption-r-301.webp","p":18,"w":"R-301","base":"r301-void-disruption"},
+{"id":"r301-void-disruption-hornet","n":"Hornet","g":"gun","a":"b:m-hornet.webp","p":18,"w":"R-301","base":"r301-void-disruption"},
 {"id":"r301-void-disruption-vermillion","n":"Vermilion","g":"gun","a":"s:vermillion-r-301.webp","p":18,"w":"R-301","base":"r301-void-disruption"},
 {"id":"r301-void-disruption-limelight","n":"Limelight","g":"gun","a":"s:limelight-r-301.webp","p":18,"w":"R-301","base":"r301-void-disruption"},
 {"id":"flatline-road-rage","n":"Road Rage","g":"gun","a":"b:m-road-rage.webp","p":45,"w":"Flatline"},
