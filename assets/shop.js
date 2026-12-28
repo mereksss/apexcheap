@@ -56,8 +56,8 @@ function place(it){
  if(it.sort==="H")return fit(it,gx+g.width*(slim?.5:.3),gy+g.height*.5,g.width*(slim?.8:.5),g.height*(slim?1:.98),[it.ang||0],1.4);
  if(gun)return fit(it,gx+g.width*(slim?.5:.52),gy+g.height*(slim?.54:.5),g.width*(slim?.96:.93),g.height*(slim?.94:.92),[it.ang],1.5);
  if(tall(it))return fit(it,gx+g.width*(slim?.5:.55),gy+g.height*.52,g.width*.62,g.height*(slim?1.04:1.06),[0]);
- const wants=isGun(it)?[-12]:[-46,46],mw=g.width*(slim?.92:.52),mh=g.height*(slim?.86:.9);
- return fit(it,gx+g.width*(slim?.6:.36),gy+g.height*(slim?.56:.5),R.min(mw,760),mh,wants,1.5);
+ const wants=isGun(it)?[-12]:[-46,46],mw=g.width*(slim?.92:.52),mh=g.height*(slim?.76:.9);
+ return fit(it,gx+g.width*(slim?.52:.36),gy+g.height*(slim?.56:.5),R.min(mw,760),mh,wants,1.5);
 }
 /* the Legend in the scene: comes in with the ability on their Q, and can use it again */
 let leg=null,base=null,move=null,arf=0,alast=0,later=0;
@@ -94,7 +94,6 @@ function sizeWord(t){word.textContent=t;word.style.fontSize="100px";const g=$("s
 function loop(){for(const k of[0,1,9]){const l=items.map((x,i)=>rank(x)<=k?i:-1).filter(i=>i>=0);if(l.length>1)return l}return[]}
 const inLoop=it=>loop().includes(items.indexOf(it));
 /* the same item in a view of its own, with everything else on this account behind the arrows */
-if($("sp3d"))$("sp3d").onclick=()=>{const has=x=>AC_3D.has(x.src),L=items.map((x,i)=>i).filter(i=>has(items[i]));AC_TURN.open(L,L.indexOf(at),{info(i){const it=items[i],n=about(it);return{name:it.label||"",sub:cap1(n.kind),src:it.src,map:FX.mapSrc(look(openId).world,true),on:false,can:false,rgb:[1,.7,.36],tint:"rgb(255 178 92)"}},toggle(){},closed(i){if(i!==at&&items[i])put(i,1)}})};
 /* bring item i to the front; d is the way it travels */
 function put(i,d){
  const it=items[i];if(!it)return;at=i;const n=about(it),p=spot=base=place(it),v=itemBox.__view;
@@ -103,7 +102,7 @@ function put(i,d){
  if(!still){im.animate(tall(it)?[{opacity:0,translate:"0 16%"},{opacity:1,translate:"0 0"}]:[{opacity:0,translate:`${(d||1)*62}% -8%`,rotate:`${(d||1)*16}deg`},{opacity:1,offset:.45},{opacity:1,translate:"0 0",rotate:"0deg"}],{duration:820,delay:d?110:240,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"})}
  if(v){v.c=0;v.done=false;v.world=FX.pick(it);v.want=0;clearTimeout(v.lag);v.lag=setTimeout(()=>{v.want=calm(it);FX.kick()},still?0:620)}
  insp.classList.toggle("armory",gunny(it));insp.classList.toggle("solo",!inLoop(it));legend(n.leg);sizeWord(n.word);if(!still)word.animate([{opacity:0,translate:`${(d||1)*-7}% 0`},{opacity:1,translate:"0 0"}],{duration:900,easing:"cubic-bezier(.16,1,.3,1)"});
- $("spName").textContent=it.label;$("spKind").textContent=cap1(n.kind);if($("sp3d"))$("sp3d").hidden=!(window.AC_TURN&&window.AC_D3&&AC_3D.has(it.src));$("spCount").textContent=items.length>1?`${i+1} of ${items.length}`:"";
+ $("spName").textContent=it.label;$("spKind").textContent=cap1(n.kind);$("spCount").textContent=items.length>1?`${i+1} of ${items.length}`:"";
  if(!still&&d)["spName","spKind"].forEach((k,q)=>$(k).animate([{opacity:0,translate:`${d*26}px 0`},{opacity:1,translate:"0 0"}],{duration:520,delay:120+q*60,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
  strip.querySelectorAll("button").forEach((b,k)=>{b.setAttribute("aria-pressed",String(k===i));if(k===i){const l=b.offsetLeft-strip.clientWidth/2+b.offsetWidth/2;if(strip.scrollWidth>strip.clientWidth+4)strip.scrollTo({left:l,behavior:still||!d?"auto":"smooth"})}});
  $("inspectTabs").querySelectorAll("[data-i]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.i)===i)));

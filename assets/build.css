@@ -97,13 +97,13 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .chip .ic,.chip img{width:24px;height:24px;margin-right:8px;object-fit:contain}.chip.on .ic{background:#3a2606}
 /* katar: one box for each finish, with the five slots of the game */
 .kats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,372px),1fr));gap:12px;margin:0 0 24px}
-.kat{--a:#58d8ff;--b:#2f78e8;position:relative;display:flex;flex-direction:column;background:var(--panel);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
-.kat[data-fin=electrum]{--a:#f4ee2e;--b:#3fa92b}.kat[data-fin=gladius]{--a:#ffb04a;--b:#c05c14}.kat[data-fin=rhodium]{--a:#ecd772;--b:#97503a}.kat[data-fin=molten]{--a:#ff7a35;--b:#c61d1d}.kat[data-fin=nitride]{--a:#a98bff;--b:#6a3fd6}
+.kat{--a:#4a9cff;--b:#1f56e0;position:relative;display:flex;flex-direction:column;background:var(--panel);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.kat[data-fin=electrum]{--a:#4ff0c0;--b:#148a72}.kat[data-fin=gladius]{--a:#ffc850;--b:#b9801c}.kat[data-fin=rhodium]{--a:#f2f7b4;--b:#a08a52}.kat[data-fin=molten]{--a:#ff7a35;--b:#c61d1d}.kat[data-fin=nitride]{--a:#b46cff;--b:#6a2fd6}
 .kat-art{position:relative;aspect-ratio:16/10.4;overflow:hidden;background:radial-gradient(58% 60% at 46% 52%,color-mix(in oklab,var(--a) 44%,transparent),transparent 76%),radial-gradient(90% 95% at 50% 50%,transparent 30%,oklch(.11 .03 20/.86) 100%),url("./build/bg-mythic.webp?v=290") center/cover}
 .kat h3{position:absolute;left:16px;bottom:9px;font-weight:900;font-stretch:64%;text-transform:uppercase;font-size:40px;line-height:.86;text-shadow:0 2px 14px oklch(.1 .03 20/.9)}
 .kw{position:absolute;inset:3% 3% 3% 3%;width:94%;height:94%;object-fit:contain;opacity:0;transform:scale(.97);filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75));transition:opacity .5s var(--ease),transform .7s var(--ease)}
 .k-crate{position:absolute;right:10px;bottom:8px;width:27%;height:38%;object-fit:contain;object-position:100% 100%;opacity:0;transform:translateY(16px);filter:drop-shadow(0 8px 8px oklch(.09 .03 20/.8));transition:opacity .4s,transform .6s var(--ease)}
-.kat.l0 .w1,.kat.l1 .w1,.kat.l2 .w2,.kat.l3 .w3,.kat.l4 .w3,.kat.l5 .w3{opacity:1;transform:none}.kat.l0 .kw{filter:brightness(.42) drop-shadow(0 16px 14px oklch(.09 .03 20/.75))}
+.kat.l0 .w3,.kat.l1 .w1,.kat.l2 .w2,.kat.l3 .w3,.kat.l4 .w3,.kat.l5 .w3{opacity:1;transform:none}
 .kat.l5 .k-crate{opacity:1;transform:none}
 .k-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 15px;padding:12px 14px 4px}
 .k-s{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;font-weight:650;font-size:15px;line-height:1.2;color:var(--soft);text-align:center}
@@ -355,8 +355,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .snd{top:12px;left:62px;min-height:44px;background:oklch(.17 .016 258/.62)}
 
 /* real 3D: the object lies over its picture on a card, and gets a room of its own */
-.t3s{left:62px}.snd{left:112px}
-.kat-art>.t3{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75));transition:filter .35s}.kat-art>.t3.on{opacity:1}.kat.solid .kw{opacity:0!important}.kat.l0 .kat-art>.t3{filter:brightness(.5) drop-shadow(0 16px 14px oklch(.09 .03 20/.75))}@media(hover:hover){.kat.l0:hover .kat-art>.t3{filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75))}}
+.snd{left:62px}
+.kat-art>.t3{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75));transition:filter .35s}.kat-art>.t3.on{opacity:1}.kat.solid .kw{opacity:0!important}
 .it-art>.t3{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.it-art>.t3.on{opacity:1}.it-art>img.flat{opacity:0!important;filter:none!important}
 @media(hover:hover){.it-art>.t3{filter:drop-shadow(0 12px 10px oklch(.1 .02 40/.6))}}
-.t3-b{position:absolute;z-index:3;right:0;bottom:0;width:44px;height:44px;display:grid;place-items:center;color:#fff;cursor:pointer}.t3-b::before{content:"";position:absolute;inset:6px 6px 8px 8px;background:oklch(.14 .016 258/.66);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:background-color .2s}.t3-b svg{position:relative;width:18px;height:18px;margin:-2px 0 0 2px}.t3-b:hover::before{background:var(--red)}
