@@ -94,7 +94,7 @@ function sizeWord(t){word.textContent=t;word.style.fontSize="100px";const g=$("s
 function loop(){for(const k of[0,1,9]){const l=items.map((x,i)=>rank(x)<=k?i:-1).filter(i=>i>=0);if(l.length>1)return l}return[]}
 const inLoop=it=>loop().includes(items.indexOf(it));
 /* the same item in a view of its own, with everything else on this account behind the arrows */
-if($("sp3d"))$("sp3d").onclick=()=>{const has=x=>AC_3D.has(x.src),L=items.map((x,i)=>i).filter(i=>has(items[i]));AC_TURN.open(L,L.indexOf(at),{info(i){const it=items[i],n=about(it);return{name:it.label||"",sub:cap1(n.kind),src:it.src,map:FX.mapSrc(look(openId).world,true),on:false,can:false,rgb:[1,.7,.36],tint:"rgb(255 178 92)"}},toggle(){},closed(i){if(i!==at&&items[i])put(i,1)}})};
+if($("sp3d"))$("sp3d").onclick=()=>{const has=x=>AC_3D.has(x.src),L=items.map((x,i)=>i).filter(i=>has(items[i]));AC_TURN.open(L,L.indexOf(at),{info(i){const it=items[i],n=about(it);return{name:it.label||"",sub:cap1(n.kind),src:it.src,map:FX.mapSrc(look(openId).world,true),on:false,can:false,knocks:/react/i.test(n.kind),rgb:[1,.7,.36],tint:"rgb(255 178 92)"}},toggle(){},closed(i){if(i!==at&&items[i])put(i,1)}})};
 /* bring item i to the front; d is the way it travels */
 function put(i,d){
  const it=items[i];if(!it)return;at=i;const n=about(it),p=spot=base=place(it),v=itemBox.__view;

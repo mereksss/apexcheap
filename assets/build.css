@@ -352,6 +352,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 
 /* real 3D: the object lies over its picture on a card, and gets a room of its own */
 .t3s{left:62px}.snd{left:112px}
+.kat-art>.t3{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75));transition:filter .35s}.kat-art>.t3.on{opacity:1}.kat.solid .kw{opacity:0!important}.kat.l0 .kat-art>.t3{filter:brightness(.5) drop-shadow(0 16px 14px oklch(.09 .03 20/.75))}@media(hover:hover){.kat.l0:hover .kat-art>.t3{filter:drop-shadow(0 16px 14px oklch(.09 .03 20/.75))}}
 .it-art>.t3{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.it-art>.t3.on{opacity:1}.it-art>img.flat{opacity:0!important;filter:none!important}
 @media(hover:hover){.it-art>.t3{filter:drop-shadow(0 12px 10px oklch(.1 .02 40/.6))}}
 .t3-b{position:absolute;z-index:3;right:0;bottom:0;width:44px;height:44px;display:grid;place-items:center;color:#fff;cursor:pointer}.t3-b::before{content:"";position:absolute;inset:6px 6px 8px 8px;background:oklch(.14 .016 258/.66);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:background-color .2s}.t3-b svg{position:relative;width:18px;height:18px;margin:-2px 0 0 2px}.t3-b:hover::before{background:var(--red)}
