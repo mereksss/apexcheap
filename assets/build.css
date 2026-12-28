@@ -349,3 +349,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .shr{left:12px;top:12px;width:44px;padding:0;justify-content:center;background:oklch(.17 .016 258/.62)}.shr b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #wipe{right:32px;top:12px;min-height:44px;padding:0 13px 0 12px;font-size:14px;background:oklch(.17 .016 258/.62)}#wipe>span{gap:7px}#wipe kbd{width:22px;height:22px;font-size:12.5px}
 .snd{top:12px;left:62px;min-height:44px;background:oklch(.17 .016 258/.62)}
+
+/* real 3D: the object lies over its picture on a card, and gets a room of its own */
+.t3s{left:62px}.snd{left:112px}
+.it-art>.t3{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.it-art>.t3.on{opacity:1}.it-art>img.flat{opacity:0!important;filter:none!important}
+@media(hover:hover){.it-art>.t3{filter:drop-shadow(0 12px 10px oklch(.1 .02 40/.6))}}
+.t3-b{position:absolute;z-index:3;right:0;bottom:0;width:44px;height:44px;display:grid;place-items:center;color:#fff;cursor:pointer}.t3-b::before{content:"";position:absolute;inset:6px 6px 8px 8px;background:oklch(.14 .016 258/.66);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:background-color .2s}.t3-b svg{position:relative;width:18px;height:18px;margin:-2px 0 0 2px}.t3-b:hover::before{background:var(--red)}
