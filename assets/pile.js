@@ -1,14 +1,14 @@
 /* Loose coins and shards that fall, bounce, roll and pile up. Used on the custom build stage and inside each amount card.
    Every piece is real to the others: it lands on the headline, on the floor and on the pieces under it, and a pointer pushes it aside.
-   Coins and Exotic Shards are drawn from 36 turned views of the game's own icon, Mythic Shards from the crystals of the game's own picture. */
+   Coins and Exotic Shards are drawn from 36 turned views of their 3D models, Mythic Shards from the crystals of theirs. */
 window.AC_PILE=(()=>{
 "use strict";
-const V="?v=290",A="./assets/build/",N=36,CELL=128;
+const V="?v=370",A=matchMedia("(max-width:1020px)").matches?"./assets/build-m/":"./assets/build/",N=36,CELL=160;
 const img=s=>{const i=new Image();i.decoding="async";i.src=A+s+V;i.decode&&i.decode().then(()=>{i.ok=true;all.forEach(p=>p.wake())}).catch(()=>{});i.onload=()=>{i.ok=true;all.forEach(p=>p.wake())};return i};
 const all=new Set();let art=null;
-const load=()=>art||(art={coin:img("coins.webp"),exo:img("exotics.webp"),shard:[3,2,4,1,5].map(k=>img(`shard-${k}.webp`))});
+const load=()=>art||(art={coin:img("coins.webp"),exo:img("exotics.webp"),shard:[1,2,3,4,5].map(k=>img(`shard-${k}.webp`))});
 /* the crystals: length and half width for a piece of size 1 */
-const LEN=[4.6,3.7,4,2.7,2.5],HW=[.40,.43,.40,.36,.31];
+const LEN=[4.5,4.1,4.3,3.2,2.9],HW=[.36,.34,.36,.28,.28];
 const area=t=>t==="shard"?2.5:2,cl=(x,a,b)=>x<a?a:x>b?b:x,rnd=(a,b)=>a+Math.random()*(b-a);
 const dark=(()=>{let c;return()=>{if(c)return c;c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),r=g.createRadialGradient(32,32,8,32,32,32);r.addColorStop(0,"rgba(3,4,8,.62)");r.addColorStop(.6,"rgba(3,4,8,.34)");r.addColorStop(1,"rgba(3,4,8,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return c}})();
 

@@ -210,7 +210,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .scene-pile{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
 .cash-art{overflow:hidden}
 .cash-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cash.on .cash-art img{inset:7% 14% 21%}
+.cash.on .cash-art img{inset:6% 13% 22%}.cash-art>canvas.t3{opacity:0;pointer-events:none;filter:drop-shadow(0 18px 14px oklch(.08 .02 60/.7))}.cash-art>canvas.t3.on{opacity:1}.cash-art>img.flat,.packs .it-art>img.flat{opacity:0!important}
+.cash-art{background:radial-gradient(62% 52% at 50% 44%,oklch(.52 .11 78/.75),transparent 74%),radial-gradient(90% 60% at 50% 104%,oklch(.42 .09 70/.7),transparent 70%),oklch(.17 .018 66)}
+.cash[data-cash-id="exotic-shards"] .cash-art{background:radial-gradient(62% 52% at 50% 44%,oklch(.50 .14 138/.62),transparent 74%),radial-gradient(90% 60% at 50% 104%,oklch(.40 .11 142/.6),transparent 70%),oklch(.16 .022 150)}
+.cash[data-cash-id="heirloom-shards-150"] .cash-art{background:radial-gradient(62% 52% at 50% 44%,oklch(.46 .15 28/.7),transparent 74%),radial-gradient(90% 60% at 50% 104%,oklch(.40 .13 34/.65),transparent 70%),oklch(.15 .03 22)}
+.cash.on{background:linear-gradient(100deg,oklch(.30 .035 72),oklch(.22 .018 66) 60%)}.cash.on[data-cash-id="exotic-shards"]{background:linear-gradient(100deg,oklch(.29 .045 142),oklch(.21 .02 150) 60%)}.cash.on[data-cash-id="heirloom-shards-150"]{background:linear-gradient(100deg,oklch(.29 .055 28),oklch(.21 .026 24) 60%)}
 .cash-art img{transition:inset .5s cubic-bezier(.2,.8,.2,1)}
 [data-roll]{font-variant-numeric:tabular-nums}
 .step button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background-color .15s,transform .12s}
@@ -219,7 +223,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 .snd:hover{background:oklch(.24 .016 258/.9)}.snd[aria-pressed=true]{color:var(--gold)}
 .scene:not([data-loose="1"]) .snd{display:none}
 @media(prefers-reduced-motion:reduce){.cash-art img,.step button{transition:none}}
-.packs .it-art{position:relative;overflow:hidden}.packs .it-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.packs .it-art{position:relative;overflow:hidden}.packs .it-art>img{inset:1%;width:98%;height:98%}.packs .it-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* the light behind an item is the light of its rarity: the smoke of the game shop, red for mythic and amber for legendary */
 .it.r-m .it-art,.it.r-l .it-art,.it.r-i .it-art{background-color:#120305;background-position:50% 42%,50% 50%,50% 58%;background-size:auto,auto,125% auto;transition:background-position 1.4s var(--ease),background-size 1.4s var(--ease)}
@@ -234,8 +238,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px!important;back
 /* what is in the pile */
 .worth{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;font-size:15px;font-variant-numeric:tabular-nums}
 .worth li{display:flex;align-items:center;gap:6px;color:#fff;white-space:nowrap}.worth b{font-weight:850}
-.worth i{flex:none;width:20px;height:20px;background:url("./build/c-apex-coins.webp") center/contain no-repeat}.worth .m i{width:27px;height:27px}.worth .b i{width:35px;height:35px}.worth .s i{width:14px;height:14px}
-.worth .w-exo i{background-image:url("./build/c-exotic-shards.webp")}.worth .w-shard i{background-image:url("./build/shard-2.webp?v=290");height:30px;width:9px}
+.worth i{flex:none;width:20px;height:20px;background:url("./build/c-apex-coins.webp?v=370") center/contain no-repeat}.worth .m i{width:27px;height:27px}.worth .b i{width:35px;height:35px}.worth .s i{width:14px;height:14px}
+.worth .w-exo i{background-image:url("./build/c-exotic-shards.webp?v=370")}.worth .w-shard i{background-image:url("./build/shard-3.webp?v=370");height:32px;width:8px}
 @media(prefers-reduced-motion:reduce){.it.r-m .it-art,.it.r-l .it-art,.it.r-i .it-art{transition:none}}
 .worth{min-height:35px;align-items:center}
 @media(max-width:620px){.worth{gap:4px 14px;font-size:14px}}
