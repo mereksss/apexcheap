@@ -77,11 +77,12 @@ function legend(l){
  if(leg&&leg.l===l)return;const old=leg;leg=null;
  [...legBox.children].forEach(x=>{if(x.dataset.out)return;x.dataset.out=1;if(still){x.remove();return}x.animate([{opacity:getComputedStyle(x).opacity,translate:"0 0"},{opacity:0,translate:"-5% 0"}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>x.remove(),()=>x.remove())});
  const b=$("spQ");b.hidden=!l;if(!l)return;b.querySelector("span").textContent=PW[l][4];b.querySelector("i").style.setProperty("--ic",`url("${new URL(`./assets/abilities/${l}.svg`,location.href).href}")`);b.title=`${legName(l)}'s ability`;
- const im=new Image();im.alt="";im.dataset.l=l;im.onerror=()=>{im.remove();if(leg&&leg.im===im)leg.q=1};im.src=legSrc(l);const e=layLeg(im,l);legBox.append(im);leg={l,im,e,q:still?1:0,d:PW[l][3]>7?2.1:1.5};if(!still)im.style.opacity=0;run();
+ const im=new Image();im.alt="";im.dataset.l=l;im.onerror=()=>{im.remove();if(leg&&leg.im===im)leg.q=1};im.src=legSrc(l);const e=layLeg(im,l);legBox.append(im);leg={l,im,e,q:still||PH?1:0,d:PW[l][3]>7?2.1:1.5};if(!still&&!PH)im.style.opacity=0;run();
 }
 function useQ(){if(still||!leg||leg.q<1)return;leg.q=0;leg.again=true;run()}
 /* the item in front */
 function build(it,css){const el=document.createElement("div"),im=new Image();el.className="sp-it"+(/^p-/.test(it.id)?" bust":"");el.style.cssText=css;im.alt="";im.decoding="async";im.src=it.src;el.append(im);return el}
+const PH=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches;
 function run(){if(arf||still)return;alast=performance.now();arf=requestAnimationFrame(frame)}
 function frame(now){
  arf=0;const dt=R.min(.1,(now-alast)/1000);alast=now;if(!openId)return;let busy=false;
@@ -100,7 +101,7 @@ function put(i,d){
  [...itemBox.children].forEach(o=>{if(o.dataset.out)return;o.dataset.out=1;if(still||!d){o.remove();return}o.animate([{opacity:1,translate:"0 0"},{opacity:0,translate:`${-d*46}% 6%`,rotate:`${-d*10}deg`}],{duration:380,easing:"cubic-bezier(.55,0,.85,.4)",fill:"forwards"}).finished.then(()=>o.remove(),()=>o.remove())});
  const im=build(it,p.css);itemBox.prepend(im);
  if(!still){im.animate(tall(it)?[{opacity:0,translate:"0 16%"},{opacity:1,translate:"0 0"}]:[{opacity:0,translate:`${(d||1)*62}% -8%`,rotate:`${(d||1)*16}deg`},{opacity:1,offset:.45},{opacity:1,translate:"0 0",rotate:"0deg"}],{duration:820,delay:d?110:240,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"})}
- if(v){v.c=0;v.done=false;v.world=FX.pick(it);v.want=0;clearTimeout(v.lag);v.lag=setTimeout(()=>{v.want=calm(it);FX.kick()},still?0:620)}
+ if(v){v.c=0;v.done=false;v.world=FX.pick(it);v.want=0;clearTimeout(v.lag);v.lag=setTimeout(()=>{v.want=PH?0:calm(it);if(!PH)FX.kick()},still?0:620)}
  insp.classList.toggle("armory",gunny(it));insp.classList.toggle("solo",!inLoop(it));legend(n.leg);sizeWord(n.word);if(!still)word.animate([{opacity:0,translate:`${(d||1)*-7}% 0`},{opacity:1,translate:"0 0"}],{duration:900,easing:"cubic-bezier(.16,1,.3,1)"});
  $("spName").textContent=it.label;$("spKind").textContent=cap1(n.kind);$("spCount").textContent=items.length>1?`${i+1} of ${items.length}`:"";
  if(!still&&d)["spName","spKind"].forEach((k,q)=>$(k).animate([{opacity:0,translate:`${d*26}px 0`},{opacity:1,translate:"0 0"}],{duration:520,delay:120+q*60,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
@@ -115,8 +116,8 @@ const turnTo=(i,stop)=>{if(i===at)return;const n=items.length;if(stop)pause(true
 strip.addEventListener("animationend",e=>{if(e.animationName!=="sp-run"||!openId||!inLoop(items[at]))return;const l=loop(),i=l[(l.indexOf(at)+1)%l.length];if(i!==at)put(i,1)});
 strip.onclick=e=>{const b=e.target.closest("button");if(b)turnTo(Number(b.dataset.i),true)};
 $("spPlay").onclick=()=>pause(!insp.classList.contains("paused"));
-insp.addEventListener("pointerdown",e=>{if(e.target.closest("button,a,.sp-bar"))return;hold=performance.now();insp.classList.add("held");const v=itemBox.__view;if(v&&calm(items[at])){v.want=.8;FX.kick()}});
-["pointerup","pointercancel","pointerleave"].forEach(n=>insp.addEventListener(n,()=>{if(!hold)return;hold=false;insp.classList.remove("held");const v=itemBox.__view;if(v)v.want=calm(items[at])}));
+insp.addEventListener("pointerdown",e=>{if(e.target.closest("button,a,.sp-bar"))return;hold=performance.now();insp.classList.add("held");const v=itemBox.__view;if(v&&!PH&&calm(items[at])){v.want=.8;FX.kick()}});
+["pointerup","pointercancel","pointerleave"].forEach(n=>insp.addEventListener(n,()=>{if(!hold)return;hold=false;insp.classList.remove("held");const v=itemBox.__view;if(v)v.want=PH?0:calm(items[at])}));
 $("spQ").onclick=useQ;
 if(!still&&matchMedia("(hover:hover)").matches)insp.addEventListener("pointermove",e=>{const r=insp.getBoundingClientRect();insp.style.setProperty("--mx",((e.clientX-r.left)/r.width*2-1).toFixed(3));insp.style.setProperty("--my",((e.clientY-r.top)/r.height*2-1).toFixed(3))});
 new IntersectionObserver(es=>insp.classList.toggle("off",!es[0].isIntersecting),{threshold:.35}).observe(insp);
@@ -139,7 +140,7 @@ function show(a){
  const wallEl=$("inspectTabs");
  wallEl.innerHTML=(known&&items.length>1?names.map((t,g)=>{const l=items.filter(x=>kind(x)===g);return l.length?`<h3>${t}</h3><div class="mw${g>1?" low":""}">${l.map(x=>`<button type="button" data-i="${items.indexOf(x)}"><i></i><span>${E(x.label)}</span></button>`).join("")}</div>`:""}).join(""):"")+also;
  strip.innerHTML=items.length>1?items.map((x,i)=>`<button type="button" data-i="${i}"${i&&(rank(x)>0)!==(rank(items[i-1])>0)?' class="cut"':""} title="${E(x.label)}" aria-label="${E(x.label)}"><img src="${SM(x.src)}" alt="" decoding="async"><i></i></button>`).join(""):"";$("spPlay").hidden=items.length<2;
- FX.drop(scene);FX.drop(itemBox.__view);FX.drop(glowQ);clearTimeout(later);move=null;leg=null;base=null;itemBox.replaceChildren();legBox.replaceChildren();spot=null;pause(still);insp.classList.remove("held");
+ FX.drop(scene);FX.drop(itemBox.__view);FX.drop(glowQ);clearTimeout(later);move=null;leg=null;base=null;itemBox.replaceChildren();legBox.replaceChildren();spot=null;pause(still||PH);insp.classList.remove("held");
  scene=FX.view(insp,{world:L.world,modal:true});scene.on=true;
  glowQ=FX.view($("spLight"),{world:L.world,bare:true,modal:true,q:()=>leg&&leg.q<1&&leg.gate||null});glowQ.on=true;
  {const v=itemBox.__view=FX.view(itemBox,{world:L.world,bare:true,modal:true,over:$("spGlow"),items:()=>spot?[spot]:[]});v.on=true}
@@ -147,7 +148,7 @@ function show(a){
  let hot=null;FX.drop(wallEl.__view);wallEl.__view=null;wallEl.__lay=null;
  if(wallEl.querySelector("[data-i]")){const lay=()=>{wallEl.querySelectorAll("[data-i]").forEach(b=>{const it=items[b.dataset.i],h=b.firstChild,W=h.clientWidth,H=h.clientHeight,g=gunny(it)||isGun(it),p=fit(it,W/2,H/2,W*(g?.92:.8),H*.86,it.shot?[it.ang||0]:gunny(it)?[it.ang]:g?[-12]:[-56,56]);h.innerHTML="";const im=new Image();im.loading="lazy";im.src=LITE?SM(it.src):it.src;im.alt="";im.decoding="async";im.style.cssText=p.css;h.append(im);b.__p=p;b.__it=it})};requestAnimationFrame(lay);
   const v=wallEl.__view=FX.view(wallEl,{world:L.world,bare:true,modal:true,items:()=>{if(!hot||!hot.__p)return[];const h=hot.firstChild,r=h.getBoundingClientRect(),o=wallEl.getBoundingClientRect();return[{...hot.__p,x:hot.__p.x+r.left-o.left,y:hot.__p.y+r.top-o.top,world:FX.pick(hot.__it)}]}});v.on=true;
-  wallEl.onpointerover=e=>{const b=e.target.closest("[data-i]");if(b&&b!==hot){hot=b;v.c=Math.min(v.c,.15);v.want=.8;FX.kick()}};wallEl.onpointerleave=()=>{v.want=0};wallEl.onfocusin=wallEl.onpointerover;wallEl.__lay=lay}
+  wallEl.onpointerover=e=>{const b=e.target.closest("[data-i]");if(b&&b!==hot&&!PH){hot=b;v.c=Math.min(v.c,.15);v.want=.8;FX.kick()}};wallEl.onpointerleave=()=>{v.want=0};wallEl.onfocusin=wallEl.onpointerover;wallEl.__lay=lay}
  wallEl.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;turnTo(Number(b.dataset.i),true);insp.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})};
  const c=code(a);if(c)history.replaceState(null,"","#"+c);
 }
@@ -176,7 +177,7 @@ $("inspectPrev").onclick=()=>step(-1);$("inspectNext").onclick=()=>step(1);
 /* the account's own link, which shows its picture where it is posted */
 const own1=()=>{const c=(location.hash.match(/^#(\d{2,6})$/)||[])[1];return c&&(window.AC_SHARE||[]).includes(c)?new URL(`./a/${c}.html`,location.href).href:location.href};
 $("inspectLink").onclick=async e=>{const b=e.currentTarget,u=own1();if(matchMedia("(pointer:coarse)").matches&&navigator.share){try{await navigator.share({title:$("accountModalTitle").textContent,url:u});return}catch(x){if(x.name==="AbortError")return}}try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
-let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!openId)return;const w=$("inspectTabs"),im=itemBox.querySelector(".sp-it:not([data-out])");w.__lay&&w.__lay();if(items[at]&&im){spot=base=place(items[at]);im.style.cssText=spot.css;sizeWord(word.textContent);const l=legBox.lastElementChild;if(l&&leg)leg.e=layLeg(l,l.dataset.l)}},120)});
+let rz=0,lw=innerWidth;addEventListener("resize",()=>{if(PH&&innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(!openId)return;const w=$("inspectTabs"),im=itemBox.querySelector(".sp-it:not([data-out])");w.__lay&&w.__lay();if(items[at]&&im){spot=base=place(items[at]);im.style.cssText=spot.css;sizeWord(word.textContent);const l=legBox.lastElementChild;if(l&&leg)leg.e=layLeg(l,l.dataset.l)}},120)});
 function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id)}
 addEventListener("hashchange",fromHash);
 document.querySelectorAll(".cat[data-world]").forEach(c=>FX.view(c,{world:c.dataset.world}));

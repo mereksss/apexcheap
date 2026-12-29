@@ -6,8 +6,8 @@ const box=document.getElementById("mains");if(!box||!window.AC_MAINS)return;
 const D=window.AC_MAINS,{ART,PW,arrive,FACE,legSrc,legName,LITE,SM,fit,isGun,still}=AC,$=s=>box.querySelector(s),R=Math,ALL=Object.keys(D),usd=n=>"$"+R.round(n).toLocaleString("en-US");
 const API="https://apexcheap-backend-production.up.railway.app";
 const stage=$(".mn-stage"),legs=$(".mn-legs"),things=$(".mn-things"),slots=$(".mn-slots"),roster=$(".mn-roster"),bg=$(".mn-bg");
-const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=410`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
-let cur="",base=25,live=new Map(),shown=25,near=false,on={},leg=null,raf=0,last=0;
+const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=430`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
+const PH=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches;let cur="",base=25,live=new Map(),shown=25,near=false,on={},leg=null,raf=0,last=0;
 try{const s=localStorage.getItem("ac_main");if(D[s])cur=s}catch(e){}
 const first=l=>{const i=D[l].items;return(i.find(x=>x[3]==="heirloom")||i.find(x=>x[3]==="uni")||i[0])[1]};
 const picks=l=>on[l]||(on[l]=[first(l)]);
@@ -48,7 +48,7 @@ function list(){const p=picks(cur);slots.innerHTML=D[cur].items.map(x=>{const c=
 function mark(){slots.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(picks(cur).includes(b.dataset.id))))}
 function show(l,say){if(l===cur&&leg)return;const from=ALL.indexOf(cur),d=ALL.indexOf(l)>=from?1:-1;cur=l;
  [...legs.children].forEach(x=>{if(x.dataset.out)return;x.dataset.out=1;if(still){x.remove();return}x.animate([{opacity:getComputedStyle(x).opacity,translate:"0 0"},{opacity:0,translate:`${-d*6}% 0`}],{duration:360,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>x.remove(),()=>x.remove())});
- const im=new Image();im.alt="";im.onerror=()=>{im.remove();if(leg&&leg.im===im)leg.q=1};const e=layLeg(im,l);im.src=legSrc(l);legs.append(im);leg={l,im,e,q:still?1:0,d:PW[l][3]>7?2.1:1.5};if(!still)im.style.opacity=0;run();
+ const im=new Image();im.alt="";im.onerror=()=>{im.remove();if(leg&&leg.im===im)leg.q=1};const e=layLeg(im,l);const quick=still||PH&&!say;im.src=legSrc(l);legs.append(im);leg={l,im,e,q:quick?1:0,d:PW[l][3]>7?2.1:1.5};if(!quick)im.style.opacity=0;run();
  world(D[l].map);list();stock();total();
  const n=$(".mn-name");n.textContent=legName(l);n.style.setProperty("--n",1);n.style.setProperty("--n",R.min(1,(tall()?box.clientWidth-36:box.clientWidth*.42)/(n.scrollWidth||1)).toFixed(3));$(".mn-q span").textContent=PW[l][4];$(".mn-q i").style.setProperty("--ic",`url("${new URL(`./assets/abilities/${l}.svg`,location.href).href}")`);$(".mn-go").textContent=`Build your ${legName(l)} account`;
  if(!still&&near)[n,$(".mn-q"),slots].forEach((x,i)=>x.animate([{opacity:0,translate:`${d*(34-i*8)}px 0`},{opacity:1,translate:"0 0"}],{duration:640,delay:i*70,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
@@ -61,7 +61,7 @@ roster.addEventListener("pointerover",e=>{const b=e.target.closest("button");if(
 slots.onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=picks(cur),i=p.indexOf(b.dataset.id);i<0?p.push(b.dataset.id):p.splice(i,1);mark();stock();total()};
 $(".mn-q").onclick=useQ;
 if(!still&&matchMedia("(hover:hover)").matches)box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();box.style.setProperty("--mx",((e.clientX-r.left)/r.width*2-1).toFixed(3));box.style.setProperty("--my",((e.clientY-r.top)/r.height*2-1).toFixed(3))});
-let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!leg)return;leg.e=layLeg(leg.im,leg.l);if(leg.q>=1){leg.im.style.opacity=1}[...things.children].forEach(e=>{delete e.__w});if(!still){}picks(cur).slice().reverse().forEach((id,n)=>{const e=[...things.children].find(c=>c.dataset.id===id&&!c.dataset.out);if(e)spot(e,n,D[cur].items.find(x=>x[1]===id))})},160)});
+let rz=0,lw=innerWidth;addEventListener("resize",()=>{if(PH&&innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(!leg)return;leg.e=layLeg(leg.im,leg.l);if(leg.q>=1){leg.im.style.opacity=1}[...things.children].forEach(e=>{delete e.__w});if(!still){}picks(cur).slice().reverse().forEach((id,n)=>{const e=[...things.children].find(c=>c.dataset.id===id&&!c.dataset.out);if(e)spot(e,n,D[cur].items.find(x=>x[1]===id))})},160)});
 /* nothing loads until the visitor is close to it */
 const go=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;go.disconnect();if(FX.ok)glow=FX.view($(".mn-light"),{world:"rift",bare:true,q:()=>leg&&leg.q<1&&leg.gate||null});const l=cur||"wraith";cur="";leg=null;show(l,false);
  fetch(API+"/api/builder/pricing",{cache:"no-store"}).then(r=>r.ok?r.json():0).then(d=>{if(!d||!Array.isArray(d.items))return;live=new Map(d.items.filter(i=>i&&i.id).map(i=>[i.id,i]));if(Number(d.base_price)>=0)base=Number(d.base_price);for(const l in on)on[l]=on[l].filter(id=>cost(D[l].items.find(x=>x[1]===id))!==null);list();total()}).catch(()=>{});

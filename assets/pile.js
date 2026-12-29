@@ -3,7 +3,7 @@
    Coins and Exotic Shards are drawn from 36 turned views of their 3D models, Mythic Shards from the crystals of theirs. */
 window.AC_PILE=(()=>{
 "use strict";
-const V="?v=410",A=matchMedia("(max-width:1020px)").matches?"./assets/build-m/":"./assets/build/",N=36,CELL=160;
+const V="?v=430",A=matchMedia("(max-width:1020px)").matches?"./assets/build-m/":"./assets/build/",N=36,CELL=160;
 const img=s=>{const i=new Image();i.decoding="async";i.src=A+s+V;i.decode&&i.decode().then(()=>{i.ok=true;all.forEach(p=>p.wake())}).catch(()=>{});i.onload=()=>{i.ok=true;all.forEach(p=>p.wake())};return i};
 const all=new Set();let art=null;
 const load=()=>art||(art={coin:img("coins.webp"),exo:img("exotics.webp"),shard:[1,2,3,4,5].map(k=>img(`shard-${k}.webp`))});
@@ -61,7 +61,7 @@ function make(cv,{still=false,host=cv.parentElement,cup=false,origin=null,floors
   if(ptr&&ptr.on){const R=U*2.6;for(const b of bodies)if(!b.out)for(const p of b.p){const dx=p.x-ptr.x,dy=p.y-ptr.y,d=Math.hypot(dx,dy);if(d<R&&ptr.v>30){quiet=0;const k=(1-d/R);p.vx+=(ptr.vx*.55+dx/(d||1)*ptr.v*.35-p.vx*.3)*k*dt*22;p.vy+=(ptr.vy*.55+dy/(d||1)*ptr.v*.35-p.vy*.3)*k*dt*22;busy=1}}ptr.vx*=Math.exp(-dt*14);ptr.vy*=Math.exp(-dt*14);ptr.v=Math.hypot(ptr.vx,ptr.vy);if(ptr.v>5)act=1}
   quiet=act?0:quiet+dt;if(quiet>4.5)busy=0;if(act||busy>0){acc+=dt;const L=P();let live=0,k=0;while(acc>=1/60&&k<3){acc-=1/60;k++;for(let s=0;s<4;s++)live=step(1/240,L)}if(k===3)acc=0;if((live||act)&&quiet<4.5)busy=.5;else busy-=dt}
   let mv=0;for(const b of bodies)if(!b.out)mv+=turn(b,dt);
-  const glow=bodies.some(b=>b.t==="shard")&&!still;odd^=1;if(act||busy>0||mv||glow&&odd)paint();return act||busy>0||mv||glow}
+  const glow=!PH&&bodies.some(b=>b.t==="shard")&&!still;odd^=1;if(act||busy>0||mv||glow&&odd)paint();return act||busy>0||mv||glow}
  /* ten small pieces close up into one bigger piece, or a bigger one breaks into ten: the pile always adds up */
  function trade(){for(const lo of kinds.values()){const hi=[...kinds.values()].find(k=>k.of===lo.of&&k.tier===lo.tier+1&&lo.tier<2);if(!hi)continue;const up=hi.n-hi.was,dn=lo.n-lo.was;if(up>0&&dn<0){const A=bodies.filter(b=>b.k===lo&&!b.out),L=A.sort((a,b)=>a.p[0].y-b.p[0].y).slice(0,Math.max(0,Math.min(-dn,A.length-lo.n)));if(L.length<6)continue;const x=L.reduce((t,b)=>t+b.p[0].x,0)/L.length,y=Math.min(...L.map(b=>b.p[0].y))-U*3;L.forEach(b=>{b.out=1e-3;b.side=rnd(-1,1);b.to=[x,y]});hi.at=Array.from({length:Math.min(up,4)},()=>[x,y,0]);if(!(hi.hold>0))hi.hold=.34}
    else if(up<0&&dn>0){const L=bodies.filter(b=>b.k===hi&&!b.out).sort((a,b)=>a.p[0].y-b.p[0].y).slice(0,-up);if(!L.length)continue;lo.at=[];for(const b of L){b.out=.45;b.side=0;b.to=[b.p[0].x,b.p[0].y];for(let i=0;i<10;i++)lo.at.push([b.p[0].x,b.p[0].y,1])}lo.at.length=Math.min(lo.at.length,30);if(!(lo.hold>0))lo.hold=.12}}}
@@ -77,6 +77,7 @@ function make(cv,{still=false,host=cv.parentElement,cup=false,origin=null,floors
  function settle(){U=Ut;bodies=bodies.filter(b=>!b.out);for(const k of kinds.values()){k.at=null;k.hold=0;const live=bodies.filter(b=>b.k===k);live.slice(k.n).forEach(b=>bodies.splice(bodies.indexOf(b),1));for(let i=live.length;i<k.n;i++){const b=born(k,[rnd(.12,.88)*W,H*.55-bodies.length*U*.9/Math.max(1,W/U/2.6)*2,0,0]);b.g=1;b.hit=1;b.th=b.rest;b.tv=0}if(!k.n)kinds.delete(k.key)}const L=P();for(let i=0;i<620;i++)if(!step(1/240,L)&&i>200)break;busy=.2;paint();me.wake()}
  const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)me.wake()});io.observe(cv);const ro=new ResizeObserver(()=>{if(size())fit();me.wake()});ro.observe(cv);
  all.add(me);return me}
+const PH=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches;
 let raf=0,last=0;
 function loop(now){raf=0;const dt=Math.min(.05,(now-last)/1000||.016);last=now;let go=0;if(!document.hidden)for(const p of all)if(p.seen&&p.frame(dt))go=1;if(go)raf=requestAnimationFrame(loop)}
 function tick(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}

@@ -57,6 +57,7 @@ window.AC_CAT={guide:true,names:["", "Wild Frontier", "Battle Charge", "Meltdown
 {"id":"beam-saber-solar","n":"Solar Saber","g":"uni","a":"b:u-saber-solar.webp","p":15,"base":"beam-saber"},
 {"id":"beam-saber-spectral","n":"Spectral Saber","g":"uni","a":"b:u-saber-spectral.webp","p":15,"base":"beam-saber"},
 {"id":"epyon-heat-rod","n":"Epyon Heat Rod","g":"uni","a":"b:u-heat-rod.webp","p":60},
+{"id":"metallic-banshee","n":"Metallic Banshee","g":"uni","a":"b:u-metallic-banshee.webp","p":60},
 {"id":"twin-razors","n":"Twin Razors","g":"uni","a":"b:u-twin-razors.webp","p":60},
 {"id":"twin-razors-prismatic","n":"Prismatic Edge","g":"uni","a":"b:u-twin-prismatic.webp","p":15,"base":"twin-razors"},
 {"id":"twin-razors-venomous","n":"Venomous Fangs","g":"uni","a":"b:u-twin-venomous.webp","p":15,"base":"twin-razors"},

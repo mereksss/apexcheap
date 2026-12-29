@@ -897,3 +897,15 @@ body::before{background:linear-gradient(oklch(.13 .014 258/.72),oklch(.13 .014 2
 .lp-item.t3l{filter:drop-shadow(0 16px 16px oklch(.06 .01 258/.7))}.lp-fan.t3l{filter:none}
 .mn-thing>canvas.t3l,.mn-legs>canvas.t3l,.sp-it>canvas.t3l{position:absolute}.mn-thing>canvas.t3l,.sp-it>canvas.t3l{left:0;top:0}
 .sp-count{display:flex;align-items:center;gap:14px}
+
+/* ---- phones: no shadows, blurs or blends that have to be worked out again for every picture on the way down the page ---- */
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+ .lp-leg,.lp-item,.lp-fan,.lp-item.t3l,.lp-leg.t3l,.mn-legs img,.mn-thing,.mn-thing.back,.crew img,.ac-chain,.band-art img,.acard .band-art img,.bn-leg,.bn .band-art img,.bn-fan img,.squad img,.legends img,.cat img,.inspect img,.inspect img:not(.fx-world),.inspect-tabs .mw img,.sp-legs img,.sp-item img,.sp-it,.sp.armory .sp-it,.mn-roster img,.rail button i{filter:none!important}
+ .mn-roster button:not([aria-checked=true]) img{opacity:.72}
+ .lp-fan{opacity:.92}
+ .fx-energy,.sp-glow,.mn-light,.sp-word{mix-blend-mode:normal!important}.sp-word{opacity:.16!important}
+ .sp-shade{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .sp-item,.sp-it,.sp-it img{animation:none!important}
+ .lp-cut,.lp-cut>img,.lp-tag,.lp-edge,.wall-row,.mn-legs img,.sp-it,.stage-items img{will-change:auto!important}
+ .lp-tag,.sp-cap{text-shadow:0 1px 3px oklch(.08 .02 258/.9)}
+}
