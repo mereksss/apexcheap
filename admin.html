@@ -9,8 +9,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://apexcheap-backend-production.up.railway.app; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#0c0f16">
 <link rel="icon" href="./assets/logo-112.webp">
-<link rel="stylesheet" href="./assets/build.css?v=470">
-<link rel="stylesheet" href="./assets/admin.css?v=470">
+<link rel="stylesheet" href="./assets/build.css?v=490">
+<link rel="stylesheet" href="./assets/admin.css?v=490">
 </head>
 <body>
 <header class="top"><a class="brand" href="./index.html" aria-label="APEXCHEAP home"><img src="./assets/logo-cut.webp" alt="" width="58" height="44"><span>APEXCHEAP</span></a><button class="go quiet" id="out" type="button" hidden>Log out</button></header>
@@ -35,7 +35,7 @@
       <div id="codeList" class="stocklist"></div>
       <div class="codes2">
         <form class="f" id="codeSale" novalidate><h3>Sale on Discord with a code</h3><div class="three"><label>Code<input name="code" maxlength="18" autocomplete="off"></label><label>Price in USD<input name="amount" inputmode="decimal" maxlength="9"></label><label>Account<input name="what" maxlength="100" placeholder="#0037"></label></div><button class="go quiet" type="submit">Add the 10%</button></form>
-        <form class="f" id="codeCount" novalidate><h3>Custom orders delivered</h3><label><span>Delivered outside the site <small id="countNow"></small></span><input name="n" inputmode="numeric" maxlength="6"></label><button class="go quiet" type="submit">Save</button></form>
+        <form class="f" id="codeCount" novalidate><h3>Custom orders delivered</h3><label><span>Delivered outside the site <small id="countNow"></small></span><input name="n" inputmode="numeric" maxlength="6"></label><div class="acts"><button class="go" type="button" id="plusOne">+1 delivered</button><button class="go quiet" type="submit">Save</button></div></form>
       </div>
     </section>
     <h2 class="title sm">Orders and prices</h2>
@@ -45,6 +45,6 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><p></p></div>
 <dialog class="sheet wide" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-in" id="sheetIn"></div></dialog>
-<script src="./assets/admin.js?v=470"></script>
+<script src="./assets/admin.js?v=490"></script>
 </body>
 </html>

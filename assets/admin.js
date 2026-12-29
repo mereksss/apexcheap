@@ -43,10 +43,11 @@ async function codes(){try{promo=await call("GET","/api/admin/promo")}catch(e){$
  $("codeCount").elements.n.value=promo.custom_before;$("countNow").textContent=`the site shows ${promo.custom_delivered}+, it adds every custom order you mark as delivered`}
 async function codesDo(b,work){b.disabled=true;try{await work();await codes()}catch(x){x.auth?leave(x.message):toast(x.message)}finally{b.disabled=false}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.copyv)navigator.clipboard.writeText(d.copyv).then(()=>toast("Copied."),()=>toast(d.copyv));
+ if(b.id==="plusOne")codesDo(b,async()=>{await call("PUT","/api/admin/promo/custom-before",{custom:promo.custom_before+1});toast(`Counted. The site shows ${promo.custom_delivered+1}+ now.`)});
+ else if(d.copyv)navigator.clipboard.writeText(d.copyv).then(()=>toast("Copied."),()=>toast(d.copyv));
  else if(d.paid){const p=promo.people.find(x=>x.id===+d.paid);if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=`Yes, ${cash(p.ready)} is sent`;return}codesDo(b,async()=>{await call("POST","/api/admin/promo/paid",{ids:promo.sales.filter(s=>s.partner_id===p.id&&s.state==="ready").map(s=>s.id)});toast(`${p.code}: marked as paid.`)})}
  else if(d.dropsale){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sure?";return}codesDo(b,()=>call("DELETE","/api/admin/promo/sale/"+d.dropsale))}});
-document.addEventListener("submit",e=>{const f=e.target,E=f.elements,b=f.querySelector&&f.querySelector("button");
+document.addEventListener("submit",e=>{const f=e.target,E=f.elements,b=f.querySelector&&f.querySelector("button[type=submit]");
  if(f.id==="codeSale"){e.preventDefault();const a=Number(E.amount.value.replace(/[$,\s]/g,""));if(!E.code.value.trim()||!(a>0))return toast("Write the code and the price.");codesDo(b,async()=>{const r=await call("POST","/api/admin/promo/sale",{code:E.code.value,amount:a,what:E.what.value});f.reset();toast(`${r.code} gets ${cash(r.share)}.`)})}
  if(f.id==="codeCount"){e.preventDefault();const n=E.n.value.trim();if(!/^\d+$/.test(n))return toast("Use only digits.");codesDo(b,async()=>{await call("PUT","/api/admin/promo/custom-before",{custom:Number(n)});toast("Saved.")})}});
 

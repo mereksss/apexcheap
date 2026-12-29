@@ -1,3 +1,13 @@
+/* puts a picture on the graphics chip. An iPhone sometimes hands over an empty picture, and an empty texture is drawn as a black card.
+   So a new texture is see-through from the start, every picture is looked at first, and an empty one is asked for again. Resolves to true once it is really there */
+window.AC_TEX=(()=>{let c=null;const own=matchMedia("(hover:none) and (pointer:coarse)").matches||/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent),wait=t=>new Promise(r=>setTimeout(r,t));
+const blank=(gl,id)=>{gl.bindTexture(gl.TEXTURE_2D,id);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)};
+function pixels(im){const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;if(!W||!H)return null;const k=Math.min(1,2048/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));c=c||document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});if(!g)return null;g.clearRect(0,0,w,h);g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h).data;c.width=c.height=1;let n=0;for(let i=3;i<d.length;i+=68)if(d[i]>8&&++n>12)return{w,h,d};return null}
+async function put(gl,id,im,pre=true){for(let i=0;i<7;i++){if(gl.isContextLost())return false;try{const p=own?pixels(im):null;if(!own||p){let e=0;while(gl.getError()&&e++<8);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,id);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,pre);
+   if(p)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,p.w,p.h,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(p.d.buffer,p.d.byteOffset,p.d.byteLength));else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+   if(!gl.getError()){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.getError()?gl.LINEAR:gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return true}blank(gl,id)}}catch(e){}
+  await wait(90*(i+1));if(i>0&&im.src){const n=new Image();n.src=im.src;try{await n.decode();im=n}catch(e){}}}return false}
+return{put,blank}})();
 /* How the page moves on a computer: the wheel glides, heavy light effects rest while you scroll, and a slow computer gets the light version by itself. */
 (()=>{"use strict";
 const W=window,D=document,R=Math,mq=q=>matchMedia(q).matches,PH=mq("(max-width:760px),(hover:none) and (pointer:coarse)"),calm=mq("(prefers-reduced-motion:reduce)");
