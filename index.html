@@ -47,22 +47,22 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=490">
+<link rel="stylesheet" href="./assets/site.css?v=500">
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>for(const n of["pagereveal","pageswap"])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of[v.ready,v.finished])p.catch(()=>{})})</script>
 <link rel="preconnect" href="https://apexcheap-backend-production.up.railway.app" crossorigin>
-<link rel="stylesheet" href="./assets/store.css?v=490">
-<link rel="stylesheet" href="./assets/pick.css?v=490">
+<link rel="stylesheet" href="./assets/store.css?v=500">
+<link rel="stylesheet" href="./assets/pick.css?v=500">
 </head>
 <body>
 <a class="sr-only" href="#accounts">Skip to accounts</a>
 <header class="ac-header">
   <div class="ac-wrap ac-nav-frame">
     <a aria-label="APEXCHEAP home" class="ac-brand" href="#top"><span aria-hidden="true" class="ac-brand-mark"><img alt="" src="./assets/logo-cut.webp" width="58" height="44"></span><span class="ac-brand-name">APEXCHEAP</span></a>
-    <nav aria-label="Main" class="ac-nav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#promo">Earn 10%</a><a href="#order-tracking">Track order</a></nav>
+    <nav aria-label="Main" class="ac-nav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#promo">Earn $</a><a href="#order-tracking">Track order</a></nav>
     <a class="go quiet" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a>
     <button aria-controls="acMobileNav" aria-expanded="false" aria-label="Open menu" class="ac-menu" id="acMenu" type="button"><span></span><span></span></button>
   </div>
-  <nav aria-label="Menu" class="ac-mobile-nav" hidden id="acMobileNav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#promo">Earn 10%</a><a href="#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav>
+  <nav aria-label="Menu" class="ac-mobile-nav" hidden id="acMobileNav"><a href="#accounts">Accounts</a><a href="./custom-build.html">Custom build</a><a href="#promo">Earn $</a><a href="#order-tracking">Track order</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">Discord</a></nav>
 </header>
 
 <main>
@@ -106,33 +106,6 @@
   <div class="mn-roster" role="radiogroup" aria-label="Legend"></div>
 </section>
 
-<section aria-labelledby="promoTitle" class="promo" id="promo"><div class="pc-in">
-<div class="pc-copy">
-<h2 id="promoTitle">Be the jumpmaster. Take 10%. 🪂</h2>
-<p class="pc-lead">Get your own promo code and share it. When someone buys an account with it, you get 10% of the price.</p>
-<ol class="pc-steps"><li><i aria-hidden="true">🎙️</i><b>Call the drop</b><span>Pick your Legend and your code.</span></li><li><i aria-hidden="true">🎯</i><b>Squad lands</b><span>A friend buys an account with your code.</span></li><li><i aria-hidden="true">💰</i><b>Loot the 10%</b><span>We send it to your PayPal, Cash App or crypto.</span></li></ol>
-<form class="pc-f" id="pcForm" novalidate>
-<fieldset><legend>Your Legend</legend><div class="pc-legs" role="radiogroup" aria-label="Your Legend"></div></fieldset>
-<label><span>Your code <small>leave it empty and we make one</small></span><input id="pcWish" name="wish" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-<fieldset><legend>Send my 10% to</legend><div class="pc-ways"><label><input type="radio" name="way" value="paypal" checked><span><img src="./assets/pay/paypal.svg" alt="">PayPal</span></label><label><input type="radio" name="way" value="cashapp"><span><img src="./assets/pay/cashapp.svg" alt="">Cash App</span></label><label><input type="radio" name="way" value="crypto"><span><img src="./assets/pay/btc.svg" alt="">Crypto</span></label></div></fieldset>
-<div class="pc-two"><label><span id="pcToT"></span><span class="pc-to"><select id="pcCoin" name="coin" aria-label="Coin" hidden><option value="BTC">Bitcoin</option><option value="ETH">Ethereum</option><option value="LTC">Litecoin</option><option value="SOL">Solana</option><option value="USDT">USDT (Tron)</option></select><input id="pcTo" name="to" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false"></span></label><label><span>Your email</span><input name="email" type="email" inputmode="email" maxlength="200" autocomplete="email" placeholder="you@example.com"></label></div>
-<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<p class="pc-err" id="pcErr" role="alert"></p>
-<div class="pc-acts"><button class="go" id="pcGo" type="submit">Get my code 🪂</button><button class="pc-text" id="pcHave" type="button">I already have a code</button></div>
-<p class="pc-fine">Works on the accounts for sale here. We pay you after the buyer has paid and has the account. Your own purchases don't count. We use your email and payment details only to pay you.</p>
-</form>
-<form class="pc-f" id="pcBack" novalidate hidden><h3>See what you earned</h3>
-<div class="pc-two"><label><span>Your code</span><input name="code" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label><span>Your email</span><input name="email" type="email" inputmode="email" maxlength="200" autocomplete="email"></label></div>
-<p class="pc-err" id="pcBackErr" role="alert"></p>
-<div class="pc-acts"><button class="go" type="submit">Show my code</button><button class="pc-text" id="pcNew" type="button">Get a new code</button></div></form>
-<div class="pc-f" id="pcDone" tabindex="-1" hidden><h3 id="pcDoneT"></h3><p class="pc-lead" style="margin:0">Send this link to your squad. Your code is filled in for them at the checkout.</p><b class="pc-url" id="pcLink"></b>
-<div class="pc-acts"><button class="go" type="button" data-cp="link">Copy link</button><button class="go quiet" type="button" data-cp="code">Copy code</button><button class="go quiet" id="pcShare" type="button">Share</button></div>
-<p class="pc-fine">Come back with your code and email to see your sales. To change where we pay you, write to us on Discord.</p></div>
-</div>
-<div class="pc-side"><div class="pc-card"><div><div class="pc-art" aria-hidden="true"></div><i class="pc-shade"></i><div class="pc-top"><span id="pcWho"></span><img src="./assets/logo-cut.webp" alt="" width="58" height="44"></div><div class="pc-low"><p>Promo code</p><b class="pc-code" id="pcCode"></b><dl><div><dt>Sales</dt><dd id="pcN">0</dd></div><div><dt>Coming</dt><dd id="pcOwed">$0</dd></div><div><dt>Paid out</dt><dd id="pcPaid">$0</dd></div></dl></div></div></div>
-<div class="pc-pays" hidden><h3>What you get right now 🏆</h3><ul id="pcBoard"></ul></div></div>
-</div></section>
-
 <section aria-labelledby="flowTitle" class="flow"><h2 class="wide" id="flowTitle">Pay, then log in</h2>
 <ol><li><h3>Pay</h3><p>Crypto and Skrill are instant: you get the address and the exact amount right here. PayPal goes through a ticket on our Discord.</p><div class="flow-pay"><img src="./assets/pay/btc.svg" alt="Bitcoin" width="34" height="34" loading="lazy"><img src="./assets/pay/eth.svg" alt="Ethereum" width="34" height="34" loading="lazy"><img src="./assets/pay/ltc.svg" alt="Litecoin" width="34" height="34" loading="lazy"><img src="./assets/pay/sol.svg" alt="Solana" width="34" height="34" loading="lazy"><img src="./assets/pay/usdc.svg" alt="USDC" width="34" height="34" loading="lazy"><img src="./assets/pay/usdt.svg" alt="USDT" width="34" height="34" loading="lazy"><img src="./assets/pay/skrill.webp" alt="Skrill" width="34" height="34" loading="lazy"><img src="./assets/pay/paypal.svg" alt="PayPal" width="34" height="34" loading="lazy"></div></li>
 <li><h3>We check it</h3><p>Your order number shows where it is, any time.</p></li>
@@ -161,6 +134,31 @@
 <div class="ac-track-saved"><h4>Orders from this device</h4><div class="ac-track-saved-list" id="acTrackSaved"></div></div>
 </div></div></section>
 </main>
+<dialog aria-labelledby="promoTitle" class="promo" id="promo"><button class="pc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="pc-in">
+<div class="pc-copy">
+<h2 id="promoTitle">Be the jumpmaster. Take 10%. 🪂</h2>
+<ol class="pc-steps"><li><i aria-hidden="true">🎙️</i><b>Call the drop</b><span>Get your own promo code and share it.</span></li><li><i aria-hidden="true">🎯</i><b>Squad lands</b><span>A friend buys an account with your code.</span></li><li><i aria-hidden="true">💰</i><b>Loot the 10%</b><span>We send it to your PayPal, Cash App or crypto.</span></li></ol>
+<form class="pc-f" id="pcForm" novalidate>
+<fieldset><legend>Your Legend</legend><div class="pc-legs" role="radiogroup" aria-label="Your Legend"></div></fieldset>
+<label><span>Your code <small>leave it empty and we make one</small></span><input id="pcWish" name="wish" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<fieldset><legend>Send my 10% to</legend><div class="pc-ways"><label><input type="radio" name="way" value="paypal" checked><span><img src="./assets/pay/paypal.svg" alt="">PayPal</span></label><label><input type="radio" name="way" value="cashapp"><span><img src="./assets/pay/cashapp.svg" alt="">Cash App</span></label><label><input type="radio" name="way" value="crypto"><span><img src="./assets/pay/btc.svg" alt="">Crypto</span></label></div></fieldset>
+<div class="pc-two"><label><span id="pcToT"></span><span class="pc-to"><select id="pcCoin" name="coin" aria-label="Coin" hidden><option value="BTC">Bitcoin</option><option value="ETH">Ethereum</option><option value="LTC">Litecoin</option><option value="SOL">Solana</option><option value="USDT">USDT (Tron)</option></select><input id="pcTo" name="to" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false"></span></label><label><span>Your email</span><input name="email" type="email" inputmode="email" maxlength="200" autocomplete="email" placeholder="you@example.com"></label></div>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="pc-err" id="pcErr" role="alert"></p>
+<div class="pc-acts"><button class="go" id="pcGo" type="submit">Get my code 🪂</button><button class="pc-text" id="pcHave" type="button">I already have a code</button></div>
+<p class="pc-fine">Works on the accounts for sale here. We pay you after the buyer has paid and has the account. Your own purchases don't count. We use your email and payment details only to pay you.</p>
+</form>
+<form class="pc-f" id="pcBack" novalidate hidden><h3>See what you earned</h3>
+<div class="pc-two"><label><span>Your code</span><input name="code" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label><span>Your email</span><input name="email" type="email" inputmode="email" maxlength="200" autocomplete="email"></label></div>
+<p class="pc-err" id="pcBackErr" role="alert"></p>
+<div class="pc-acts"><button class="go" type="submit">Show my code</button><button class="pc-text" id="pcNew" type="button">Get a new code</button></div></form>
+<div class="pc-f" id="pcDone" tabindex="-1" hidden><h3 id="pcDoneT"></h3><p class="pc-lead" style="margin:0">Send this link to your squad. Your code is filled in for them at the checkout.</p><b class="pc-url" id="pcLink"></b>
+<div class="pc-acts"><button class="go" type="button" data-cp="link">Copy link</button><button class="go quiet" type="button" data-cp="code">Copy code</button><button class="go quiet" id="pcShare" type="button">Share</button></div>
+<p class="pc-fine">Come back with your code and email to see your sales. To change where we pay you, write to us on Discord.</p></div>
+</div>
+<div class="pc-side"><div class="pc-card"><div><div class="pc-art" aria-hidden="true"></div><i class="pc-shade"></i><div class="pc-top"><span id="pcWho"></span><img src="./assets/logo-cut.webp" alt="" width="58" height="44"></div><div class="pc-low"><p>Promo code</p><b class="pc-code" id="pcCode"></b><dl><div><dt>Sales</dt><dd id="pcN">0</dd></div><div><dt>Coming</dt><dd id="pcOwed">$0</dd></div><div><dt>Paid out</dt><dd id="pcPaid">$0</dd></div></dl></div></div></div>
+<div class="pc-pays" hidden><h3>What you get right now 🏆</h3><ul id="pcBoard"></ul></div></div>
+</div></dialog>
 <footer class="foot"><div class="crew" aria-hidden="true"><img src="./assets/legends/loba-s.webp" alt="" loading="lazy" decoding="async" data-l="loba" style="--at:9.8;--h:35;--dy:2;--f:0.4848;z-index:5" onerror="this.remove()"><img src="./assets/legends/crypto-s.webp" alt="" loading="lazy" decoding="async" data-l="crypto" style="--at:25.8;--h:39;--dy:-3.4;--f:0.4600;z-index:4" onerror="this.remove()"><img src="./assets/legends/valkyrie-s.webp" alt="" loading="lazy" decoding="async" data-l="valkyrie" style="--at:39.6;--h:35;--dy:1.6;--f:0.5348;z-index:3" onerror="this.remove()"><img src="./assets/legends/wraith-s.webp" alt="" loading="lazy" decoding="async" data-l="wraith" style="--at:53.0;--h:38;--dy:0;--f:0.5330;z-index:5" onerror="this.remove()"><img src="./assets/legends/bloodhound-s.webp" alt="" loading="lazy" decoding="async" data-l="bloodhound" style="--at:66.4;--h:36;--dy:1.4;--f:0.4813;z-index:4" onerror="this.remove()"><img src="./assets/legends/octane-s.webp" alt="" loading="lazy" decoding="async" data-l="octane" style="--at:78.6;--h:35;--dy:2.6;--f:0.5098;z-index:2" onerror="this.remove()"><img src="./assets/legends/fuse-s.webp" alt="" loading="lazy" decoding="async" data-l="fuse" style="--at:91.6;--h:36;--dy:.6;--f:0.4800;z-index:1" onerror="this.remove()"></div><a class="foot-d" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">discord.gg/apexcheap</a><p>APEXCHEAP is an independent shop and is not affiliated with Electronic Arts or Respawn Entertainment.</p></footer>
 <nav class="thumb" aria-label="Quick menu"><a href="#accounts" data-at="accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM14 5h6v6h-6zM14 14h6v5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accounts</a><a href="./custom-build.html" data-at="mains"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Build</a><a href="#order-tracking" data-at="order-tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Track</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Discord</a></nav>
 
@@ -251,13 +249,13 @@
   </div>
 </div>
 
-<script src="./assets/flow.js?v=490"></script>
-<script src="./assets/pick.js?v=490"></script>
-<script src="./assets/art.js?v=490"></script>
-<script src="./assets/moves.js?v=490"></script>
+<script src="./assets/flow.js?v=500"></script>
+<script src="./assets/pick.js?v=500"></script>
+<script src="./assets/art.js?v=500"></script>
+<script src="./assets/moves.js?v=500"></script>
 <script>document.write('<script src="./assets/videos.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/skins.js?v=490"></script>
-<script src="./assets/apex.js?v=490"></script>
+<script src="./assets/skins.js?v=500"></script>
+<script src="./assets/apex.js?v=500"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -861,12 +859,12 @@ async function apexcheapCheckOrderStatus(orderNumber){
  },true);
 })();
 </script>
-<script src="./assets/fx.js?v=490"></script>
-<script src="./assets/store.js?v=490"></script>
+<script src="./assets/fx.js?v=500"></script>
+<script src="./assets/store.js?v=500"></script>
 <script>document.write('<script src="./assets/share.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/shop.js?v=490"></script>
-<script src="./assets/mains-data.js?v=490"></script>
-<script src="./assets/mains.js?v=490"></script>
-<script defer src="./assets/d3.js?v=490"></script><script defer src="./assets/mesh.js?v=490"></script><script defer src="./assets/rx.js?v=490"></script><script defer src="./assets/real.js?v=490"></script><script defer src="./assets/act.js?v=490"></script><script defer src="./assets/turn.js?v=490"></script><script defer src="./assets/solid.js?v=490"></script><script defer src="./assets/chain.js?v=490"></script><script defer src="./assets/live.js?v=490"></script><script defer src="./assets/promo.js?v=490"></script>
+<script src="./assets/shop.js?v=500"></script>
+<script src="./assets/mains-data.js?v=500"></script>
+<script src="./assets/mains.js?v=500"></script>
+<script defer src="./assets/d3.js?v=500"></script><script defer src="./assets/mesh.js?v=500"></script><script defer src="./assets/rx.js?v=500"></script><script defer src="./assets/real.js?v=500"></script><script defer src="./assets/act.js?v=500"></script><script defer src="./assets/turn.js?v=500"></script><script defer src="./assets/solid.js?v=500"></script><script defer src="./assets/chain.js?v=500"></script><script defer src="./assets/live.js?v=500"></script><script defer src="./assets/promo.js?v=500"></script>
 </body>
 </html>
