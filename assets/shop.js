@@ -151,6 +151,8 @@ function show(a){
   const v=wallEl.__view=FX.view(wallEl,{world:L.world,bare:true,modal:true,items:()=>{if(!hot||!hot.__p)return[];const h=hot.firstChild,r=h.getBoundingClientRect(),o=wallEl.getBoundingClientRect();return[{...hot.__p,x:hot.__p.x+r.left-o.left,y:hot.__p.y+r.top-o.top,world:FX.pick(hot.__it)}]}});v.on=true;
   wallEl.onpointerover=e=>{const b=e.target.closest("[data-i]");if(b&&b!==hot&&!PH){hot=b;v.c=Math.min(v.c,.15);v.want=.8;FX.kick()}};wallEl.onpointerleave=()=>{v.want=0};wallEl.onfocusin=wallEl.onpointerover;wallEl.__lay=lay}
  wallEl.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;turnTo(Number(b.dataset.i),true);insp.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})};
+ /* a sold one can't be bought: its button leads to building one like it */
+ {const b=$("accountModalBuy"),o=$("pastGo"),n=document.querySelector(".account-buy-note");document.querySelectorAll(".gone-note").forEach(x=>x.remove());if(a.sold){b.hidden=true;$("accountModalPrice").innerHTML=`<small class="past-p">Sold<span class="lg">${a.when?" "+a.when:""}</span> for</small>${money(a.price)}`;if(n)n.hidden=true;if(!o){const l=document.createElement("a");l.id="pastGo";l.className="go";l.href="./custom-build.html";l.innerHTML='<span class="lg">Build one like it</span><span class="sm">Build similar</span>';b.after(l)}else o.hidden=false}else{b.hidden=false;if(n)n.hidden=false;if(o)o.hidden=true}modal.classList.toggle("past",!!a.sold)}
  const c=code(a);if(c)history.replaceState(null,"","#"+c);
 }
 /* video window: the account's own video, or the item in the game */
@@ -172,14 +174,14 @@ addEventListener("keydown",e=>{
 const fill=window.ac15PopulateModal;window.ac15PopulateModal=a=>{fill&&fill(a);show(a)};
 const shut=()=>{if(location.hash&&/^#\d+$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)};
 new MutationObserver(()=>{if(!modal.classList.contains("open")&&openId){openId=0;FX.drop(scene);scene=null;FX.drop(itemBox.__view);itemBox.__view=null;FX.drop(glowQ);glowQ=null;leg=null;strip.replaceChildren();stop();FX.drop($("inspectTabs").__view);$("inspectTabs").__view=null;shut();FX.kick()}}).observe(modal,{attributes:true,attributeFilter:["class"]});
-const step=d=>{const i=list.findIndex(a=>Number(a.id)===openId);if(i>=0){openAccountDetails(list[(i+d+list.length)%list.length].id);modal.scrollTop=0}};
+const step=d=>{const S=openId>=1e6?window.AC_SOLD||[]:list,i=S.findIndex(a=>Number(a.id)===openId);if(i>=0){openAccountDetails(S[(i+d+S.length)%S.length].id);modal.scrollTop=0}};
 $("inspectLike").onclick=e=>{const b=e.target.closest("[data-like]");if(b){openAccountDetails(b.dataset.like);modal.scrollTop=0}};
 $("inspectPrev").onclick=()=>step(-1);$("inspectNext").onclick=()=>step(1);
 /* the account's own link, which shows its picture where it is posted */
 const own1=()=>{const c=(location.hash.match(/^#(\d{2,6})$/)||[])[1];return c&&(window.AC_SHARE||[]).includes(c)?new URL(`./a/${c}.html`,location.href).href:location.href};
 $("inspectLink").onclick=async e=>{const b=e.currentTarget,u=own1();if(matchMedia("(pointer:coarse)").matches&&navigator.share){try{await navigator.share({title:$("accountModalTitle").textContent,url:u});return}catch(x){if(x.name==="AbortError")return}}try{await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(x){b.textContent=location.hash}setTimeout(()=>b.textContent="Copy link",1800)};
 let rz=0,lw=innerWidth;addEventListener("resize",()=>{if(PH&&innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(!openId)return;const w=$("inspectTabs"),im=itemBox.querySelector(".sp-it:not([data-out])");w.__lay&&w.__lay();if(items[at]&&im){spot=base=place(items[at]);im.style.cssText=spot.css;sizeWord(word.textContent);const l=legBox.lastElementChild;if(l&&leg)leg.e=layLeg(l,l.dataset.l)}},120)});
-function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id)}
+function fromHash(){const m=location.hash.match(/^#(\d{2,6})$/);if(!m)return;const a=list.find(x=>code(x)===m[1]);if(a)openAccountDetails(a.id);else if(window.AC_PAST)AC_PAST.open(m[1]).catch(()=>{})}
 addEventListener("hashchange",fromHash);
 document.querySelectorAll(".cat[data-world]").forEach(c=>FX.view(c,{world:c.dataset.world}));
 window.acReady=l=>{const first=!list.length;list=l;if(!l.length)return;setup();window.acCount(document.querySelectorAll(".acard").length);if(first)fromHash()};
