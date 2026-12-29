@@ -43,7 +43,7 @@ function assign(list){
   /* the item in front is the one this Legend would hold */
   const at=f=>items.findIndex(x=>!FACE[x.group]&&f(x)),big=x=>x.group||/void disruption/i.test(x.label),k=[items.findIndex(x=>x.group===leg),at(x=>big(x)&&!used.has(x.label||x.src)),at(big),at(x=>!used.has(x.label||x.src)),at(()=>true)].find(n=>n>=0);
   if(k>0)items=[items[k],...items.filter((_,i)=>i!==k)];
-  if(!items.length){const r=ac8Rank(a);items=[RANK[r]||{src:(ac19ImageList(a)[0]||"./assets/logo-112.webp"),h:345,w:1120,hh:630,ang:null}]}
+  if(!items.length){const r=ac8Rank(a);items=[RANK[r]||{src:(ac19ImageList(a)[0]||"./assets/icon-512.png"),h:345,w:1120,hh:630,ang:null}]}
   used.add(items[0].label||items[0].src);
   const preds=Object.values(APEX.seasons(a)).filter(x=>x.kind==="predator").length;
   const world=[FX.pick(items[0]),...(preds>2?["predator"]:[]),...items.slice(1).map(FX.pick),...spare].find(w=>!worlds.has(w))||FX.pick(items[0]);worlds.add(world);
@@ -51,7 +51,7 @@ function assign(list){
  }
 }
 /* a sold account has the same view as one for sale. Its id is its number plus a million */
-const past=new Map();function pastLook(id){let L=past.get(id);if(L)return L;const a=(window.AC_SOLD||[]).find(x=>Number(x.id)===id);if(!a)return null;let items=find(a);const leg=cast(a,items,new Set()),k=[items.findIndex(x=>x.group===leg),items.findIndex(x=>!FACE[x.group]&&(x.group||/void disruption/i.test(x.label)))].find(n=>n>=0);if(k>0)items=[items[k],...items.filter((_,i)=>i!==k)];if(!items.length)items=[RANK[ac8Rank(a)]||{src:"./assets/logo-112.webp",h:345,w:112,hh:112,ang:null}];
+const past=new Map();function pastLook(id){let L=past.get(id);if(L)return L;const a=(window.AC_SOLD||[]).find(x=>Number(x.id)===id);if(!a)return null;let items=find(a);const leg=cast(a,items,new Set()),k=[items.findIndex(x=>x.group===leg),items.findIndex(x=>!FACE[x.group]&&(x.group||/void disruption/i.test(x.label)))].find(n=>n>=0);if(k>0)items=[items[k],...items.filter((_,i)=>i!==k)];if(!items.length)items=[RANK[ac8Rank(a)]||{src:"./assets/icon-512.png",h:345,w:112,hh:112,ang:null}];
  L={all:items,items,world:FX.pick(items[0]),leg,gold:false,also:APEX.not(a),melee:items.filter(x=>x.group&&x.group!=="shards")};past.set(id,L);return L}
 const look=id=>looks.get(Number(id))||Number(id)>=1e6&&pastLook(Number(id))||{items:[],all:[],world:"predator",leg:"wraith"};
 window.acHue=()=>258;

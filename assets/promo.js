@@ -1,7 +1,7 @@
 /* Promo codes: pick a Legend, get a code, and 10% of every account a friend buys with it.
    The shop's server keeps the codes and works out every share. This file only shows them and puts a friend's code on an order. */
 (()=>{"use strict";
-const API="https://apexcheap-backend-production.up.railway.app",HOME="https://mereksss.github.io/apexcheap/",$=x=>document.getElementById(x),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),clean=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,14);
+const API="https://apexcheap-backend-production.up.railway.app",HOME=/(^|\.)apexcheap\.com$/.test(location.hostname)?"https://apexcheap.com/":"https://mereksss.github.io/apexcheap/",$=x=>document.getElementById(x),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),clean=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,14);
 const usd=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2}),save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 async function call(path,body){let r;const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{r=await fetch(API+path,{method:body?"POST":"GET",cache:"no-store",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,signal:c.signal})}catch(e){throw Error("The shop didn't answer. Check your connection and try again.")}finally{clearTimeout(t)}
  let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Object.assign(Error(typeof d.detail==="string"?d.detail:"That didn't work. Try again in a minute."),{status:r.status});return d}
