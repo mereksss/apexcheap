@@ -26,7 +26,7 @@ function of(p={}){const k=p.type==="skrill",coin=String(p.currency||""),c=COIN.f
 const US={BTC:"Cash App and Venmo both sell Bitcoin and can send it to the address below.",ETH:"Venmo sells Ethereum and can send it to the address below.",LTC:"Venmo sells Litecoin and can send it to the address below."};
 /* the amount in the coin itself, at the price of this minute, with a code to scan. Without a live price the dollar amount stays as it was */
 const DIG={BTC:6,ETH:5,LTC:4,SOL:4,USDC:2,USDT:2},URI={BTC:"bitcoin",LTC:"litecoin"};let qrJs=null;
-const qr=()=>qrJs||(qrJs=new Promise((ok,no)=>{if(window.AC_QR)return ok();const s=document.createElement("script");s.src="./assets/qr.js?v=400";s.onload=()=>ok();s.onerror=()=>{qrJs=null;no()};document.head.append(s)}));
+const qr=()=>qrJs||(qrJs=new Promise((ok,no)=>{if(window.AC_QR)return ok();const s=document.createElement("script");s.src="./assets/qr.js?v=410";s.onload=()=>ok();s.onerror=()=>{qrJs=null;no()};document.head.append(s)}));
 if(window.customElements&&!customElements.get("ac-coin"))customElements.define("ac-coin",class extends HTMLElement{
  connectedCallback(){if(this.t)return;this.usd=Number(this.getAttribute("usd"));this.coin=this.getAttribute("coin");this.to=this.getAttribute("to");if(!(this.usd>0)||!DIG[this.coin]||!this.to)return;
   this.innerHTML=`<div class="cn-q" role="img" aria-label="Code to scan with your wallet app"></div><div class="cn-a"><small>Send this amount</small><b></b><p></p><div><button type="button" class="chip">Copy amount</button><a class="chip" hidden>Open in your wallet</a></div></div>`;

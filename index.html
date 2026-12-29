@@ -47,13 +47,30 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=400">
+<link rel="stylesheet" href="./assets/site.css?v=410">
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>for(const n of["pagereveal","pageswap"])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of[v.ready,v.finished])p.catch(()=>{})})</script>
 <link rel="preconnect" href="https://apexcheap-backend-production.up.railway.app" crossorigin>
-<link rel="stylesheet" href="./assets/store.css?v=400">
-<link rel="stylesheet" href="./assets/pick.css?v=400">
+<link rel="stylesheet" href="./assets/store.css?v=410">
+<link rel="stylesheet" href="./assets/pick.css?v=410">
+<style>/* the opening film, and the line it leaves behind */
+#open{position:fixed;inset:0;z-index:2147483000;background:#07090e;pointer-events:auto}#open[hidden]{display:none}#open video{width:100%;height:100%;object-fit:cover;display:block}
+.lu-line{position:absolute;z-index:6;pointer-events:none;left:0;top:-20vh;width:3px;height:calc(100% + 40vh);margin-left:-1.5px;background:#fff1e2;box-shadow:0 0 10px 1px #ff9a72aa,0 0 60px 6px #e3242f55;transform:skewX(-8.53deg);will-change:transform,opacity}
+.lu.tall .lu-line{left:-4%;top:0;width:108%;height:3px;margin:-1.5px 0 0;transform:skewY(-4.86deg)}
+.lu-line.wait{animation:lu-wait 1.7s ease-in-out infinite alternate}@keyframes lu-wait{from{opacity:1}to{opacity:.55}}
+.opened .lu-wait{visibility:hidden}
+</style>
 </head>
 <body>
+<div id="open" aria-hidden="true" hidden></div><script>
+/* the opening: every heirloom stands edge-on, turns to face you, and folds back into one line. The shop opens out of that line (store.js) */
+(()=>{const o={busy:false};window.AC_OPEN=o;const n=(performance.getEntriesByType("navigation")[0]||{}).type,m=q=>matchMedia(q).matches;let seen=false,own=false;try{seen=!!sessionStorage.acOpen;sessionStorage.acOpen="1"}catch(e){}try{own=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+if(m("(prefers-reduced-motion:reduce)")||document.hidden||location.hash||/[?&](account|order|token)=/.test(location.search)||n==="back_forward"||n!=="reload"&&own||(navigator.connection||{}).saveData)return;
+const b=document.getElementById("open"),v=document.createElement("video"),t=m("(max-aspect-ratio:1/1)");o.busy=true;o.used=true;v.muted=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.disablePictureInPicture=true;v.src=`./assets/open${t?"-m":""}.mp4?v=410`;b.append(v);b.hidden=false;
+let ok=false,end=false;const L=[];o.then=f=>end?f():L.push(f);const fin=k=>{if(end)return;end=true;o.busy=false;o.cut=!!k;for(const f of L)f();const a=b.animate([{opacity:1},{opacity:0}],{duration:k?320:200,easing:"linear",fill:"forwards"});a.onfinish=()=>{b.remove();v.removeAttribute("src");v.load()};for(const e of E)removeEventListener(e,skip)};
+const skip=e=>{if(e.type!=="keydown"||!/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key))fin(1)},E=["pointerdown","keydown","wheel","touchmove"];for(const e of E)addEventListener(e,skip,{passive:true});
+v.onplaying=()=>{ok=true};v.onended=()=>fin();v.onerror=()=>fin(1);const p=v.play();if(p)p.catch(()=>fin(1));setTimeout(()=>{if(!ok)fin(1)},2600);setTimeout(()=>fin(1),8500)})();
+</script>
+
 <a class="sr-only" href="#accounts">Skip to accounts</a>
 <header class="ac-header">
   <div class="ac-wrap ac-nav-frame">
@@ -222,12 +239,12 @@
   </div>
 </div>
 
-<script src="./assets/pick.js?v=400"></script>
-<script src="./assets/art.js?v=400"></script>
-<script src="./assets/moves.js?v=400"></script>
+<script src="./assets/pick.js?v=410"></script>
+<script src="./assets/art.js?v=410"></script>
+<script src="./assets/moves.js?v=410"></script>
 <script>document.write('<script src="./assets/videos.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/skins.js?v=400"></script>
-<script src="./assets/apex.js?v=400"></script>
+<script src="./assets/skins.js?v=410"></script>
+<script src="./assets/apex.js?v=410"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -830,12 +847,12 @@ async function apexcheapCheckOrderStatus(orderNumber){
  },true);
 })();
 </script>
-<script src="./assets/fx.js?v=400"></script>
-<script src="./assets/store.js?v=400"></script>
+<script src="./assets/fx.js?v=410"></script>
+<script src="./assets/store.js?v=410"></script>
 <script>document.write('<script src="./assets/share.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/shop.js?v=400"></script>
-<script src="./assets/mains-data.js?v=400"></script>
-<script src="./assets/mains.js?v=400"></script>
-<script defer src="./assets/d3.js?v=400"></script><script defer src="./assets/mesh.js?v=400"></script><script defer src="./assets/rx.js?v=400"></script><script defer src="./assets/real.js?v=400"></script><script defer src="./assets/act.js?v=400"></script><script defer src="./assets/turn.js?v=400"></script><script defer src="./assets/solid.js?v=400"></script><script defer src="./assets/chain.js?v=400"></script>
+<script src="./assets/shop.js?v=410"></script>
+<script src="./assets/mains-data.js?v=410"></script>
+<script src="./assets/mains.js?v=410"></script>
+<script defer src="./assets/d3.js?v=410"></script><script defer src="./assets/mesh.js?v=410"></script><script defer src="./assets/rx.js?v=410"></script><script defer src="./assets/real.js?v=410"></script><script defer src="./assets/act.js?v=410"></script><script defer src="./assets/turn.js?v=410"></script><script defer src="./assets/solid.js?v=410"></script><script defer src="./assets/chain.js?v=410"></script>
 </body>
 </html>

@@ -59,7 +59,7 @@ function box(it,deg){if(!it.s)return[it.w,it.hh,0,0];const r=reach(it.s,-deg),l=
 const FLIP=/wraith-(kunai|hope-dawn)|fuse-razor/;
 /* puts an item in a space: where its picture goes, and where the energy has to follow it */
 function fit(it,X,Y,rw,rh,wants,max=9){const deg=turn(it.ang,wants),[bw,bh,ox,oy]=box(it,deg),k=R.min(rw/bw,rh/bh,max),w=it.w*k,h=it.hh*k,x=X-ox*k,y=Y-oy*k;return{src:it.src,ang:it.ang,deg,w,h,x,y,css:`width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;left:${(x-w/2).toFixed(1)}px;top:${(y-h/2).toFixed(1)}px;transform:rotate(${deg.toFixed(2)}deg)`}}
-const isGun=it=>it.ang!=null&&R.abs(it.ang)<=30&&it.w>it.hh*1.8;
+const isGun=it=>it.ang!=null&&!FACE[it.group]&&R.abs(it.ang)<=30&&it.w>it.hh*1.8;
 /* heirlooms spread behind the Legend like a hand of cards: angle from straight up, size, turn */
 function spread(items,arc,len,wide){const n=items.length;return items.map((it,i)=>{const th=n<2?0:arc[0]+(arc[1]-arc[0])*i/(n-1),up=it.ang==null?0:turn(it.ang,[-90])+(FLIP.test(it.id)?180:0),[bw,bh]=box(it,up),k=R.min(len/bh,wide/bw);return{it,th,deg:up+(it.ang==null?th*.45:th),w:it.w*k,h:it.hh*k}})}
 const money=n=>"$"+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
@@ -140,6 +140,9 @@ function arrive(e,q,W,H){
 const lu=$("stage"),row=$("lineup"),light=$("luLight"),G2=FX.ok?FX.engine(light):null,MAX=6;
 if(G2){G2.warm("item");G2.warm("air");G2.warm("gate");G2.warm("gate2");if(still)G2.onload=()=>paint(6e3)}
 let list=[],P=[],cur=-1,W=1,H=1,S=0,ss=0,big=0,top0=0,mob=false,raf=0,last=0,seen=true,mx=0,my=0,tx=0,ty=0,boot=still?9:0,press=0,charge=.16,held=0,over=-1;
+/* after the opening film the slices do not slide in: they open out of the one line the film ends on. unf runs from 0 to 1 */
+const OP=window.AC_OPEN||{};let unf=1,held0=false,lines2=null;
+function theLine(){if(lines2||!OP.used||OP.cut&&!P.length)return;lines2=[0,1].map(()=>{const i=document.createElement("i");i.className="lu-line";lu.append(i);return i});const v=innerHeight,y=lu.getBoundingClientRect().top,m=mq("(max-width:760px),(max-aspect-ratio:1/1)"),H0=lu.clientHeight;lu.classList.toggle("tall",m);for(const i of lines2){i.classList.add("wait");i.style.translate=m?`0 ${v/2-y}px`:`${lu.clientWidth/2+.15*(v/2-y-H0/2)}px 0`}}
 const mix=(a,b,k)=>a+(b-a)*k,sm=x=>x*x*(3-2*x),px=v=>v.toFixed(1)+"px";
 function make(a,i){
  const L=look(a.id),l=lines(a),e=marketEscape,kinds=Object.values(APEX.seasons(a)).map(s=>s.kind),v=APEX.video(a),code=(String(a.title).match(/#(\d{2,6})/)||[])[1],lead=APEX.leads(a.id)[0],own=L.all.filter(x=>x.label),el=document.createElement("article");
@@ -179,12 +182,12 @@ function luPose(p){
  if(p.fan.length){const sp=spread(p.fan.map(f=>f.it),mob?[-92,92]:[-74,82],mob?big*.2:H*.29,mob?W*.2:H*.17);p.fd=mob?R.min(big*.23,W*.36):R.min(H*.35,big*.27);p.fx=mob?W*.5:bigW*.665-bigW/2;p.fy=mob?big*.3-big/2:H*.5;p.fan.forEach((f,n)=>{Object.assign(f,{w:sp[n].w,h:sp[n].h,deg:sp[n].deg,th:sp[n].th*R.PI/180});f.im.style.width=px(f.w);f.im.style.height=px(f.h)})}}
 const tf=(el,x,y,w,h,r,s,more="")=>{el.style.transform=`translate3d(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px,0) ${more}rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)})`};
 function paint(now){
- const n=P.length;if(!n)return;const t=now/1000,sum=P.reduce((v,p)=>v+p.o,0)||1,free=(mob?H-top0:W)-n*ss,th=R.atan2(S,mob?W:H)*180/R.PI;let at=0;
+ const n=P.length;if(!n)return;const U=unf<1?(unf<=0?0:1-R.pow(1-unf,4)):1,ly=unf<1?innerHeight/2-lu.getBoundingClientRect().top:0,C0=unf<1?(mob?ly:W/2+.15*(ly-H/2)):0;const t=now/1000,sum=P.reduce((v,p)=>v+p.o,0)||1,free=(mob?H-top0:W)-n*ss,th=R.atan2(S,mob?W:H)*180/R.PI;let at=0;
  P.forEach((p,i)=>{
   const len=ss+free*p.o/sum,k=sm(cl((len-ss)/R.max(1,big-ss))),a=at+(mob?top0:0),b=a+len,m=(a+b)/2,cx=mob?0:m,cy=mob?m:0;at+=len;
-  const A=i?a:-S*2,B=i<n-1?b:(mob?H:W)+S*2,h=S/2,poly=mob?`polygon(0 ${px(A+h)},${px(W)} ${px(A-h)},${px(W)} ${px(B-h)},0 ${px(B+h)})`:`polygon(${px(A+h)} 0,${px(B+h)} 0,${px(B-h)} ${px(H)},${px(A-h)} ${px(H)})`,e=still?1:eo(cl((boot-i*.11)/.75)),go=(1-e)*(i%2?-1:1);
+  let A=i?a:-S*2,B=i<n-1?b:(mob?H:W)+S*2;if(U<1){A=C0+(A-C0)*U;B=C0+(B-C0)*U;if(lines2&&(!i||i===n-1)){const l=lines2[i?1:0],q=i?B:A;l.style.translate=mob?`0 ${px(q)}`:`${px(q)} 0`;l.style.opacity=cl(1.35-U*1.1)}if(n<2&&lines2)lines2[1].style.translate=mob?`0 ${px(B)}`:`${px(B)} 0`}const h=S/2,poly=mob?`polygon(0 ${px(A+h)},${px(W)} ${px(A-h)},${px(W)} ${px(B-h)},0 ${px(B+h)})`:`polygon(${px(A+h)} 0,${px(B+h)} 0,${px(B-h)} ${px(H)},${px(A-h)} ${px(H)})`,e=still||OP.used?1:eo(cl((boot-i*.11)/.75)),go=(1-e)*(i%2?-1:1);
   if(p.poly!==poly)p.cut.style.clipPath=p.poly=poly;p.cut.style.transform=e<1?(mob?`translateX(${px(go*W)})`:`translateY(${px(go*H)})`):"none";p.k=k;
-  p.edge.style.transform=mob?`translate3d(${px(go*W)},${px(a-1.5)},0) skewY(${-th}deg)`:`translate3d(${px(a-2)},${px(go*H)},0) skewX(${-th}deg)`;
+  {const ea=U<1?C0+(a-C0)*U:a;p.edge.style.transform=mob?`translate3d(${px(go*W)},${px(ea-1.5)},0) skewY(${-th}deg)`:`translate3d(${px(ea-2)},${px(go*H)},0) skewX(${-th}deg)`}
   const X=i===cur?tx:0,Y=i===cur?ty:0;
   if(mob)tf(p.map,W/2,m*.96+(top0+i*ss+big/2)*.04-(i?0:top0*.3),W*1.06,big+top0+S,0,1);else tf(p.map,m*.9+W*.05-X*10,H/2-Y*6,W*1.07,H*1.05,0,1);
   /* the Legend, and what its ability does to it */
@@ -206,11 +209,11 @@ function shine(t){
  G2.item(p.it.src,(sx,sy)=>{const lx=sx*p.iw*T.s,ly=sy*p.ih*T.s,x1=lx*ca-ly*sa,y1=lx*sa+ly*ca,y2=y1*cc,z2=y1*sc,x3=x1*cb+z2*sb;return[(T.x+x3)/W*2-1,1-(T.y+y2)/H*2,1]},{t,c:charge*p.k,k:C[0],l:C[1],ang:p.it.ang,id:cur})}
 function tick(now){
  raf=0;const dt=R.min(.034,(now-last)/1000||.016);last=now;if(document.body.classList.contains("modal-open")){raf=requestAnimationFrame(tick);return}
- boot+=dt;const pw=press&&now-press>140;charge+=((pw?1:over===cur?.42:.17+.06*R.sin(now/1500))-charge)*R.min(1,dt*(pw?1.7:2.2));tx+=(mx-tx)*R.min(1,dt*5);ty+=(my-ty)*R.min(1,dt*5);
+ if(!held0){boot+=dt;if(unf<1){unf=R.min(1,unf+dt/1.25);if(unf>=1&&lines2){lines2.forEach(l=>l.remove());lines2=null}}}const pw=press&&now-press>140;charge+=((pw?1:over===cur?.42:.17+.06*R.sin(now/1500))-charge)*R.min(1,dt*(pw?1.7:2.2));tx+=(mx-tx)*R.min(1,dt*5);ty+=(my-ty)*R.min(1,dt*5);
  P.forEach((p,i)=>{const want=i===cur?1:over===i&&!mob?.055:0;for(let q=0,m=R.max(1,R.round(dt/.008)),h=dt/m;q<m;q++){p.vel+=((want-p.o)*92-p.vel*18.6)*h;p.o=R.max(0,p.o+p.vel*h)}p.hov+=((over===i&&i!==cur?1:0)-p.hov)*R.min(1,dt*8);if(p.q<1)p.q=R.min(1,p.q+dt/((PW[p.L.leg]||[])[3]>7?2.1:1.5));p.s=R.max(0,p.s-dt*2.4*(p.s+.12));p.fan.forEach(f=>f.v+=((f.it===p.it?0:1)-f.v)*R.min(1,dt*6))});
  paint(now);{const p=P[cur];if(p&&p.wait&&p.k>.62)reveal(p)}if(seen&&!document.hidden)raf=requestAnimationFrame(tick)}
 function wake(){if(!raf&&!still&&P.length){last=performance.now();raf=requestAnimationFrame(tick)}}
-function reveal(p,first){p.wait=0;p.info.inert=false;p.info.classList.add("on");p.info.setAttribute("aria-hidden","false");if(!still)[...p.info.children].forEach((c,n)=>c.animate([{opacity:0,transform:mob?"translateY(18px)":"translateX(30px)"},{opacity:1,transform:"none"}],{duration:520,delay:(first?620:0)+n*38,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}
+function reveal(p,first){p.wait=0;p.info.inert=false;p.info.classList.add("on");p.info.setAttribute("aria-hidden","false");if(!still)[...p.info.children].forEach((c,n)=>c.animate([{opacity:0,transform:mob?"translateY(18px)":"translateX(30px)"},{opacity:1,transform:"none"}],{duration:520,delay:(first?760:0)+n*38,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}
 function choose(i,first){
  if(i===cur||!P[i])return;const was=P[cur],p=P[i];cur=i;if(was){was.info.classList.remove("on");was.info.setAttribute("aria-hidden","true");was.info.inert=true;was.wait=0;was.hit.setAttribute("aria-expanded","false")}
  P.forEach((q,n)=>q.el.classList.toggle("on",n===i));p.hit.setAttribute("aria-expanded","true");if(LITE&&!first){p.map.src=FX.mapSrc(p.L.world);p.item.src=p.it.src}charge=R.min(charge,.12);over=-1;if(G2)G2.preload(p.it.src);
@@ -230,9 +233,10 @@ window.AC={PW,arrive,ART,fit,isGun,look,money,lines,turn,box,still,FACE,legSrc,L
 window.acAfterLoad=function(accounts){
  list=[...accounts].sort((a,b)=>Number(b.price)-Number(a.price)||b.id-a.id);row.replaceChildren();P=[];cur=-1;$("stockTitle").textContent=`All ${accounts.length} accounts`;if(window.acReady)window.acReady(list);
  if(!list.length){row.innerHTML='<div class="lu-none"><h2 class="wide">Next drop soon</h2><p>New accounts are posted on Discord first.</p><a class="go" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div>';return}
- P=list.slice(0,MAX).map(make);P.forEach(p=>{p.info.inert=true});luSize();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(luSize);boot=still?9:0;choose(0,true);P.forEach((p,i)=>p.o=i?0:1);paint(performance.now());
+ P=list.slice(0,MAX).map(make);P.forEach(p=>{p.info.inert=true});luSize();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(luSize);boot=still?9:0;const go1=()=>{held0=false;document.body.classList.add("opened");theLine();if(lines2)lines2.forEach(l=>l.classList.remove("wait"));if(lines2)unf=0;last=performance.now();choose(0,true);P.forEach((p,i)=>p.o=i?0:1);paint(performance.now())};if(OP.busy&&!still){held0=true;P.forEach((p,i)=>p.o=i?0:1);row.style.visibility="hidden";OP.then(()=>{row.style.visibility="";go1()})}else go1();
  if(location.hash==="#accounts"&&document.body.classList.contains("few"))scrollTo(0,0)};
-window.acFailed=()=>{document.body.classList.add("few");row.innerHTML='<div class="lu-none"><h2 class="wide">The shop did not load</h2><p>Refresh the page, or see the accounts on Discord.</p><a class="go" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div>'};
+if(OP.busy)OP.then(()=>{if(!P.length&&!OP.cut){document.body.classList.add("opened");theLine()}});else if(OP.used&&!OP.cut)theLine();
+window.acFailed=()=>{if(lines2){lines2.forEach(l=>l.remove());lines2=null}document.body.classList.add("few");row.innerHTML='<div class="lu-none"><h2 class="wide">The shop did not load</h2><p>Refresh the page, or see the accounts on Discord.</p><a class="go" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div>'};
 document.querySelectorAll('a[href="#accounts"]').forEach(a=>a.addEventListener("click",e=>{if(!document.body.classList.contains("few"))return;e.preventDefault();scrollTo({top:0,behavior:still?"auto":"smooth"})}));
 /* ---------------------------------------------------------------- squad behind the custom build call */
 /* the closing shot: the Legends rise into place as the page ends, the front ones less than the back ones */
