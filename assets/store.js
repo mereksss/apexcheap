@@ -172,7 +172,7 @@ function luSize(){
  P.forEach((p,i)=>{luPose(p);const s=p.info.style;if(mob){p.ix=18;p.iy=top0+i*ss+big-p.info.offsetHeight-24;return}
   const lead=i?S*.24+26:R.max(24,parseFloat(getComputedStyle(lu).getPropertyValue("--lead"))||56);p.ix=i*ss+lead;s.width=R.min(big*.54,640)+"px";for(let f=100;f>50;f-=5){s.setProperty("--fs",f/100);if(p.info.offsetHeight<H-124&&p.info.querySelector(".pick-title").scrollWidth<=p.info.clientWidth+2)break}p.iy=H-p.info.offsetHeight-R.max(30,H*.055)});
  P.forEach(p=>{p.info.style.transform=`translate(${px(p.ix)},${px(p.iy)})`;p.map.style.width=px(mob?W*1.06:W*1.07);p.map.style.height=px(mob?big+top0+S:H*1.05);p.map.style.objectPosition=FX.mapPos(p.L.world,mob);p.side.style.width=px(mob?W:big*.72);p.side.style.height=px(mob?big:H);p.low.style.height=px(mob?big:H);
-  p.tag.style.width=mob?px(W*.46):px(R.max(90,ss-18))});
+  p.tag.style.width=mob?px(W*.46):px(R.max(84,ss-40))});
  if(still||cur<0)P.forEach((p,i)=>p.o=i===cur?1:0);paint(performance.now())}
 /* two poses for the Legend, the item and the weapons behind: closed (c) and open (d). Positions count from the middle of the slice */
 function luPose(p){
@@ -201,7 +201,7 @@ function paint(now){
   p.item.style.opacity=1-p.s*p.s;tf(p.item,ix,iy,p.iw,p.ih,rz,is,`rotateY(${(X*14).toFixed(1)}deg) rotateX(${(-Y*9).toFixed(1)}deg) `);p.T={x:ix,y:iy,rz,s:is,ry:X*14,rx:-Y*9};
   p.fan.forEach((f,j)=>{const g=cl(k*1.5-.5),r=p.fd*(.3+.7*g)*(1+lift*.05),sw=amb&&R.sin(t/2.3+j*.9)*.9,vis=g*f.v;f.im.style.opacity=vis;f.im.style.visibility=vis<.01?"hidden":"visible";if(vis>=.01)tf(f.im,cx+p.fx+R.sin(f.th*g)*r+X*13,cy+p.fy-R.cos(f.th*g)*r+Y*7,f.w,f.h,f.deg-(1-g)*f.th*57.3+sw,.55+.45*g)});
   p.side.style.opacity=k;p.side.style.transform=mob?`translate3d(0,${px(i?a:0)},0)`:`translate3d(${px(a-S/2)},0,0)`;p.low.style.transform=mob?`translate3d(0,${px(b-big)},0)`:"none";p.low.style.opacity=mob?k:1;p.dim.style.opacity=(1-k)*(.36-.34*p.hov);
-  const o2=cl(1-k*2.4);p.tag.style.opacity=o2;p.tag.style.visibility=o2<.02?"hidden":"visible";p.tag.style.transform=mob?`translate3d(18px,${px(m)},0) translateY(-50%)`:`translate3d(${px(m-S*(i&&i<n-1?.42:.2)-(ss-18)/2)},${px(H-26-p.hov*8)},0) translateY(-100%)`;
+  const o2=cl(1-k*2.4);p.tag.style.opacity=o2;p.tag.style.visibility=o2<.02?"hidden":"visible";p.tag.style.transform=mob?`translate3d(18px,${px(m)},0) translateY(-50%)`:`translate3d(${px(m-S*(i&&i<n-1?.505:.2)-(ss-40)/2)},${px(H-26-p.hov*8)},0) translateY(-100%)`;
   if(i===cur&&light.__p!==poly)light.style.clipPath=light.__p=poly});
  shine(t)}
 /* the light of the open slice: air, the ability, and the glow that runs over the item */
@@ -246,7 +246,7 @@ document.querySelectorAll('a[href="#accounts"]').forEach(a=>a.addEventListener("
 /* the closing shot: the Legends rise into place as the page ends, the front ones less than the back ones */
 const crew=document.querySelector(".crew"),men=crew?[...crew.querySelectorAll('img')]:[];let queued=0;
 const thumbs=[...document.querySelectorAll('.thumb [data-at]')].map(a=>[a,$(a.dataset.at)]);
-function scrolled(){queued=0;if(PH){if(crew&&!still)men.forEach((m,n)=>m.style.translate=`0 ${[34,46,24,12,20,40,50][n]}%`);if(window.AC_CHAIN)AC_CHAIN.place();return}if(LITE&&thumbs[0]){let on=thumbs[0][0];for(const[a,s]of thumbs)if(s&&s.getBoundingClientRect().top<innerHeight*.55)on=a;for(const[a]of thumbs)a.classList.toggle('on',a===on)}if(!crew||still)return;const b=crew.getBoundingClientRect(),k=R.max(0,R.min(1,(b.bottom-innerHeight*.72)/(b.height+innerHeight*.28)));if(b.top<innerHeight&&b.bottom>0)men.forEach((m,n)=>m.style.translate=`0 ${(k*[34,46,24,12,20,40,50][n]).toFixed(1)}%`);if(window.AC_CHAIN)AC_CHAIN.place()}
+function scrolled(){queued=0;if(PH){if(crew&&!still)men.forEach(m=>m.style.translate='0 0%');if(window.AC_CHAIN)AC_CHAIN.place();return}if(LITE&&thumbs[0]){let on=thumbs[0][0];for(const[a,s]of thumbs)if(s&&s.getBoundingClientRect().top<innerHeight*.55)on=a;for(const[a]of thumbs)a.classList.toggle('on',a===on)}if(!crew||still)return;const b=crew.getBoundingClientRect(),k=R.max(0,R.min(1,(b.bottom-innerHeight*.72)/(b.height+innerHeight*.28)));if(b.top<innerHeight&&b.bottom>0)men.forEach((m,n)=>m.style.translate=`0 ${(k*[34,46,24,12,20,40,50][n]).toFixed(1)}%`);if(window.AC_CHAIN)AC_CHAIN.place()}
 if(PH){let w=0;const mark=()=>{let on=thumbs[0]&&thumbs[0][0];for(const[a,s]of thumbs)if(s&&s.getBoundingClientRect().top<innerHeight*.55)on=a;for(const[a]of thumbs)a.classList.toggle("on",a===on)};addEventListener("scroll",()=>{clearTimeout(w);w=setTimeout(mark,110)},{passive:true});mark()}else addEventListener("scroll",()=>{if(!queued)queued=requestAnimationFrame(scrolled)},{passive:true});scrolled();
 let rs=0,lw=innerWidth;addEventListener("resize",()=>{clearTimeout(rs);/* the bar of the phone browser comes and goes while you scroll: that is not a new size */rs=setTimeout(()=>{if(PH&&innerWidth===lw)return;luSize();if(innerWidth!==lw){lw=innerWidth;hang()}scrolled()},140)});
 

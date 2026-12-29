@@ -47,11 +47,11 @@
 }
 </script>
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/site.css?v=430">
+<link rel="stylesheet" href="./assets/site.css?v=440">
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>for(const n of["pagereveal","pageswap"])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of[v.ready,v.finished])p.catch(()=>{})})</script>
 <link rel="preconnect" href="https://apexcheap-backend-production.up.railway.app" crossorigin>
-<link rel="stylesheet" href="./assets/store.css?v=430">
-<link rel="stylesheet" href="./assets/pick.css?v=430">
+<link rel="stylesheet" href="./assets/store.css?v=440">
+<link rel="stylesheet" href="./assets/pick.css?v=440">
 <style>/* the opening film, and the line it leaves behind */
 #open{position:fixed;inset:0;z-index:2147483000;background:#07090e;pointer-events:auto}#open[hidden]{display:none}#open video{width:100%;height:100%;object-fit:cover;display:block}
 .lu-line{position:absolute;z-index:6;pointer-events:none;left:0;top:-20vh;width:3px;height:calc(100% + 40vh);margin-left:-1.5px;background:#fff1e2;box-shadow:0 0 10px 1px #ff9a72aa,0 0 60px 6px #e3242f55;transform:skewX(-8.53deg);will-change:transform,opacity}
@@ -65,7 +65,7 @@
 /* the opening: every heirloom stands edge-on, turns to face you, and folds back into one line. The shop opens out of that line (store.js) */
 (()=>{const o={busy:false};window.AC_OPEN=o;const n=(performance.getEntriesByType("navigation")[0]||{}).type,m=q=>matchMedia(q).matches;let seen=false,own=false;try{seen=!!sessionStorage.acOpen;sessionStorage.acOpen="1"}catch(e){}try{own=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
 if(m("(prefers-reduced-motion:reduce)")||document.hidden||location.hash||/[?&](account|order|token)=/.test(location.search)||n==="back_forward"||n!=="reload"&&own||seen&&m("(max-width:760px),(hover:none) and (pointer:coarse)")||(navigator.connection||{}).saveData)return;
-const b=document.getElementById("open"),v=document.createElement("video"),t=m("(max-aspect-ratio:1/1)");o.busy=true;o.used=true;v.muted=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.disablePictureInPicture=true;v.src=`./assets/open${t?"-m":""}.mp4?v=430`;b.append(v);b.hidden=false;
+const b=document.getElementById("open"),v=document.createElement("video"),t=m("(max-aspect-ratio:1/1)");o.busy=true;o.used=true;v.muted=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.disablePictureInPicture=true;v.src=`./assets/open${t?"-m":""}.mp4?v=440`;b.append(v);b.hidden=false;
 let ok=false,end=false;const L=[];o.then=f=>end?f():L.push(f);const fin=k=>{if(end)return;end=true;o.busy=false;o.cut=!!k;for(const f of L)f();const a=b.animate([{opacity:1},{opacity:0}],{duration:k?320:200,easing:"linear",fill:"forwards"});a.onfinish=()=>{b.remove();v.removeAttribute("src");v.load()};for(const e of E)removeEventListener(e,skip)};
 const skip=e=>{if(e.type!=="keydown"||!/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key))fin(1)},E=["pointerdown","keydown","wheel","touchmove"];for(const e of E)addEventListener(e,skip,{passive:true});
 v.onplaying=()=>{ok=true};v.onended=()=>fin();v.onerror=()=>fin(1);const p=v.play();if(p)p.catch(()=>fin(1));setTimeout(()=>{if(!ok)fin(1)},2600);setTimeout(()=>fin(1),8500)})();
@@ -150,7 +150,7 @@ v.onplaying=()=>{ok=true};v.onended=()=>fin();v.onerror=()=>fin(1);const p=v.pla
 <div class="ac-track-saved"><h4>Orders from this device</h4><div class="ac-track-saved-list" id="acTrackSaved"></div></div>
 </div></div></section>
 </main>
-<footer class="foot"><div class="crew" aria-hidden="true"><img src="./assets/legends/loba-s.webp" alt="" loading="lazy" decoding="async" data-l="loba" style="--at:10.8;--h:34;--dy:2;--f:0.4848;z-index:2" onerror="this.remove()"><img src="./assets/legends/gibraltar-s.webp" alt="" loading="lazy" decoding="async" data-l="gibraltar" style="--at:28.4;--h:35;--dy:2.4;--f:0.4688;z-index:1" onerror="this.remove()"><img src="./assets/legends/valkyrie-s.webp" alt="" loading="lazy" decoding="async" data-l="valkyrie" style="--at:42.1;--h:34;--dy:1.2;--f:0.5348;z-index:3" onerror="this.remove()"><img src="./assets/legends/wraith-s.webp" alt="" loading="lazy" decoding="async" data-l="wraith" style="--at:53.7;--h:38;--dy:0;--f:0.5330;z-index:5" onerror="this.remove()"><img src="./assets/legends/bloodhound-s.webp" alt="" loading="lazy" decoding="async" data-l="bloodhound" style="--at:66;--h:36;--dy:1.4;--f:0.4813;z-index:4" onerror="this.remove()"><img src="./assets/legends/octane-s.webp" alt="" loading="lazy" decoding="async" data-l="octane" style="--at:78;--h:34;--dy:2.2;--f:0.5098;z-index:2" onerror="this.remove()"><img src="./assets/legends/horizon-s.webp" alt="" loading="lazy" decoding="async" data-l="horizon" style="--at:89.6;--h:34.5;--dy:2;--f:0.4286;z-index:1" onerror="this.remove()"></div><a class="foot-d" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">discord.gg/apexcheap</a><p>APEXCHEAP is an independent shop and is not affiliated with Electronic Arts or Respawn Entertainment.</p></footer>
+<footer class="foot"><div class="crew" aria-hidden="true"><img src="./assets/legends/loba-s.webp" alt="" loading="lazy" decoding="async" data-l="loba" style="--at:9.8;--h:35;--dy:2;--f:0.4848;z-index:5" onerror="this.remove()"><img src="./assets/legends/crypto-s.webp" alt="" loading="lazy" decoding="async" data-l="crypto" style="--at:25.8;--h:39;--dy:-3.4;--f:0.4600;z-index:4" onerror="this.remove()"><img src="./assets/legends/valkyrie-s.webp" alt="" loading="lazy" decoding="async" data-l="valkyrie" style="--at:39.6;--h:35;--dy:1.6;--f:0.5348;z-index:3" onerror="this.remove()"><img src="./assets/legends/wraith-s.webp" alt="" loading="lazy" decoding="async" data-l="wraith" style="--at:53.0;--h:38;--dy:0;--f:0.5330;z-index:5" onerror="this.remove()"><img src="./assets/legends/bloodhound-s.webp" alt="" loading="lazy" decoding="async" data-l="bloodhound" style="--at:66.4;--h:36;--dy:1.4;--f:0.4813;z-index:4" onerror="this.remove()"><img src="./assets/legends/octane-s.webp" alt="" loading="lazy" decoding="async" data-l="octane" style="--at:78.6;--h:35;--dy:2.6;--f:0.5098;z-index:2" onerror="this.remove()"><img src="./assets/legends/fuse-s.webp" alt="" loading="lazy" decoding="async" data-l="fuse" style="--at:91.6;--h:36;--dy:.6;--f:0.4800;z-index:1" onerror="this.remove()"></div><a class="foot-d" href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank">discord.gg/apexcheap</a><p>APEXCHEAP is an independent shop and is not affiliated with Electronic Arts or Respawn Entertainment.</p></footer>
 <nav class="thumb" aria-label="Quick menu"><a href="#accounts" data-at="accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM14 5h6v6h-6zM14 14h6v5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Accounts</a><a href="./custom-build.html" data-at="mains"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Build</a><a href="#order-tracking" data-at="order-tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Track</a><a href="https://discord.gg/apexcheap" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Discord</a></nav>
 
 <!-- ============ ACCOUNT DETAILS ============ -->
@@ -239,12 +239,12 @@ v.onplaying=()=>{ok=true};v.onended=()=>fin();v.onerror=()=>fin(1);const p=v.pla
   </div>
 </div>
 
-<script src="./assets/pick.js?v=430"></script>
-<script src="./assets/art.js?v=430"></script>
-<script src="./assets/moves.js?v=430"></script>
+<script src="./assets/pick.js?v=440"></script>
+<script src="./assets/art.js?v=440"></script>
+<script src="./assets/moves.js?v=440"></script>
 <script>document.write('<script src="./assets/videos.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/skins.js?v=430"></script>
-<script src="./assets/apex.js?v=430"></script>
+<script src="./assets/skins.js?v=440"></script>
+<script src="./assets/apex.js?v=440"></script>
 <script>
 function acToast(message){
  let box=document.getElementById("acToast");
@@ -847,12 +847,12 @@ async function apexcheapCheckOrderStatus(orderNumber){
  },true);
 })();
 </script>
-<script src="./assets/fx.js?v=430"></script>
-<script src="./assets/store.js?v=430"></script>
+<script src="./assets/fx.js?v=440"></script>
+<script src="./assets/store.js?v=440"></script>
 <script>document.write('<script src="./assets/share.js?t='+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
-<script src="./assets/shop.js?v=430"></script>
-<script src="./assets/mains-data.js?v=430"></script>
-<script src="./assets/mains.js?v=430"></script>
-<script defer src="./assets/d3.js?v=430"></script><script defer src="./assets/mesh.js?v=430"></script><script defer src="./assets/rx.js?v=430"></script><script defer src="./assets/real.js?v=430"></script><script defer src="./assets/act.js?v=430"></script><script defer src="./assets/turn.js?v=430"></script><script defer src="./assets/solid.js?v=430"></script><script defer src="./assets/chain.js?v=430"></script>
+<script src="./assets/shop.js?v=440"></script>
+<script src="./assets/mains-data.js?v=440"></script>
+<script src="./assets/mains.js?v=440"></script>
+<script defer src="./assets/d3.js?v=440"></script><script defer src="./assets/mesh.js?v=440"></script><script defer src="./assets/rx.js?v=440"></script><script defer src="./assets/real.js?v=440"></script><script defer src="./assets/act.js?v=440"></script><script defer src="./assets/turn.js?v=440"></script><script defer src="./assets/solid.js?v=440"></script><script defer src="./assets/chain.js?v=440"></script>
 </body>
 </html>
