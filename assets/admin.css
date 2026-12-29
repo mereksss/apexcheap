@@ -18,3 +18,8 @@
 @media(max-width:760px){.acc{grid-template-columns:96px minmax(0,1fr) auto}.acc img,.acc .noimg{width:96px;height:60px}.acc .do{grid-column:1/-1}.acc .do .chip{flex:1}.pic{grid-template-columns:1fr}.f .three{grid-template-columns:1fr 1fr}}
 .top #out:not([hidden]){display:inline-flex}.acc .do .chip{white-space:nowrap}
 @media(max-width:760px){.acc .do .chip{padding:0 6px}.acc b{font-size:16px}.acc .cost{font-size:25px}}
+
+/* promo codes */
+.acc.pcode{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto auto;padding:14px 18px}.acc.pcode.due{box-shadow:inset 3px 0 #dcb974}.pcode .sel{user-select:all;overflow-wrap:anywhere}.pcode details{grid-column:1/-1}.pcode summary{min-height:32px;cursor:pointer;color:var(--soft);font-size:15.5px}.pcode ul{margin:6px 0 0;padding:0;list-style:none}.pcode li{display:grid;grid-template-columns:minmax(0,1fr) 80px 80px 150px 90px;gap:12px;align-items:center;padding:6px 0;border-top:1px solid oklch(1 0 0/.1);font-size:16px}.pcode li i,.pcode li em{font-style:normal;color:var(--soft)}.pcode li b{font-size:16px}
+.codes2{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;margin-top:26px}.codes2 h3{margin:0;font-size:20px;font-weight:650}.codes2 .go{justify-self:start}
+@media(max-width:760px){.acc.pcode{grid-template-columns:minmax(0,1fr) auto}.pcode>div:nth-child(2){grid-column:1/-1;grid-row:2}.pcode li{grid-template-columns:minmax(0,1fr) auto auto}.codes2{grid-template-columns:1fr}}

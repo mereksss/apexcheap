@@ -12,7 +12,7 @@ async function call(method,path,body){const h={Authorization:"Basic "+key};let b
  let d={};try{d=await r.json()}catch(e){}if(r.status===401)throw Object.assign(Error("Wrong username or password."),{auth:true});
  if(!r.ok)throw Error(typeof d.detail==="string"?d.detail:r.status===422?"One of the fields is not right. Check the number fields.":"The server refused this ("+r.status+").");return d}
 const body=(a,over)=>{const o={title:a.title,price:Number(a.price)||0,level:a.level??null,mythics:Number(a.mythics)||0,ranks:a.ranks||"",platform:a.platform||"",details:a.details||"",image_url:a.image_url||"",showcase_url:a.showcase_url||"",status:a.status||"available",...over};return o};
-async function load(){const d=await call("GET","/api/admin/accounts");all=(Array.isArray(d)?d:d.accounts||[]).sort((a,b)=>(b.status==="available")-(a.status==="available")||Number(code(b))-Number(code(a))||b.id-a.id);draw()}
+async function load(){const d=await call("GET","/api/admin/accounts");all=(Array.isArray(d)?d:d.accounts||[]).sort((a,b)=>(b.status==="available")-(a.status==="available")||Number(code(b))-Number(code(a))||b.id-a.id);draw();codes()}
 
 /* ---------- what differs from the Discord shop, read on 26 December 2026. Each line shows only while the shop still has the old value ---------- */
 const V={"0024":"PHthLgC1wuE","0028":"MDmG21rIdok"},SOLD=["0023","0025","0027","0030","0031","0032","0033","0034"],PRICE={"0024":[500,250],"0028":[385,204]};
@@ -34,6 +34,21 @@ async function runPlan(b){const on=[...$("plan").querySelectorAll("input:checked
 
 /* ---------- list ---------- */
 function draw(){drawPlan();$("list").innerHTML=all.length?all.map(a=>`<article class="acc${a.status==="available"?"":" off"}">${a.image_url?`<img src="${esc(pic(a.image_url))}" alt="" loading="lazy">`:'<span class="noimg"></span>'}<div><b>${esc(a.title)}</b><p>${[a.showcase_url?"Has a video":"No video",a.level?"level "+Number(a.level).toLocaleString("en-US"):"",a.platform].filter(Boolean).map(esc).join(", ")}</p></div><span class="cost">${usd(a.price)}</span><div class="do">${Object.keys(STATE).map(s=>`<button type="button" class="chip${a.status===s?" on":""}" data-state="${s}" data-id="${a.id}" aria-pressed="${a.status===s}">${STATE[s]}</button>`).join("")}<button type="button" class="chip" data-edit="${a.id}">Edit</button></div></article>`).join(""):'<p class="none">No accounts yet. Press Add account.</p>'}
+
+/* ---------- promo codes: who gets what ---------- */
+let promo=null;const cash=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
+async function codes(){try{promo=await call("GET","/api/admin/promo")}catch(e){$("codes").hidden=true;return}
+ $("codes").hidden=false;const P=[...promo.people].sort((a,b)=>b.ready-a.ready||b.waiting-a.waiting),m=n=>cash(n);
+ $("codeList").innerHTML=P.length?P.map(p=>{const S=promo.sales.filter(s=>s.partner_id===p.id&&s.state!=="off");return`<article class="acc pcode${p.ready>0?" due":""}"><div><b>${esc(p.code)}</b><p>${esc(p.email)}</p></div><div><b>${esc(p.method)}</b><p class="sel">${esc(p.payout)}</p></div><span class="cost">${m(p.ready)}</span><div class="do"><button type="button" class="chip" data-copyv="${esc(p.payout)}">Copy</button>${p.ready>0?`<button type="button" class="chip on" data-paid="${p.id}">I paid it</button>`:""}</div>${S.length?`<details><summary>${S.length} sale${S.length>1?"s":""}${p.waiting?`, ${m(p.waiting)} still waiting`:""}${p.paid?`, ${m(p.paid)} paid`:""}</summary><ul>${S.map(s=>`<li><span>${esc(s.what||"Account")}</span><i>${usd(s.amount)}</i><b>${m(s.share)}</b><em>${{ready:"To pay",waiting:"Order not finished",paid:"Paid"}[s.state]}</em>${s.state==="paid"?"<span></span>":`<button type="button" class="chip" data-dropsale="${s.id}">Remove</button>`}</li>`).join("")}</ul></details>`:""}</article>`}).join(""):'<p class="fine">Nobody has a code yet.</p>';
+ $("codeCount").elements.n.value=promo.custom_before;$("countNow").textContent=`the site shows ${promo.custom_delivered}+, it adds every custom order you mark as delivered`}
+async function codesDo(b,work){b.disabled=true;try{await work();await codes()}catch(x){x.auth?leave(x.message):toast(x.message)}finally{b.disabled=false}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.copyv)navigator.clipboard.writeText(d.copyv).then(()=>toast("Copied."),()=>toast(d.copyv));
+ else if(d.paid){const p=promo.people.find(x=>x.id===+d.paid);if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=`Yes, ${cash(p.ready)} is sent`;return}codesDo(b,async()=>{await call("POST","/api/admin/promo/paid",{ids:promo.sales.filter(s=>s.partner_id===p.id&&s.state==="ready").map(s=>s.id)});toast(`${p.code}: marked as paid.`)})}
+ else if(d.dropsale){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sure?";return}codesDo(b,()=>call("DELETE","/api/admin/promo/sale/"+d.dropsale))}});
+document.addEventListener("submit",e=>{const f=e.target,E=f.elements,b=f.querySelector&&f.querySelector("button");
+ if(f.id==="codeSale"){e.preventDefault();const a=Number(E.amount.value.replace(/[$,\s]/g,""));if(!E.code.value.trim()||!(a>0))return toast("Write the code and the price.");codesDo(b,async()=>{const r=await call("POST","/api/admin/promo/sale",{code:E.code.value,amount:a,what:E.what.value});f.reset();toast(`${r.code} gets ${cash(r.share)}.`)})}
+ if(f.id==="codeCount"){e.preventDefault();const n=E.n.value.trim();if(!/^\d+$/.test(n))return toast("Use only digits.");codesDo(b,async()=>{await call("PUT","/api/admin/promo/custom-before",{custom:Number(n)});toast("Saved.")})}});
 
 /* ---------- add or edit ---------- */
 const vid=l=>(String(l).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/|v\/))([\w-]{11})/i)||[])[1]||"";
