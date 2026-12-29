@@ -6,13 +6,13 @@ const box=document.getElementById("mains");if(!box||!window.AC_MAINS)return;
 const D=window.AC_MAINS,{ART,PW,arrive,FACE,legSrc,legName,LITE,SM,fit,isGun,still}=AC,$=s=>box.querySelector(s),R=Math,ALL=Object.keys(D),usd=n=>"$"+R.round(n).toLocaleString("en-US");
 const API="https://apexcheap-backend-production.up.railway.app";
 const stage=$(".mn-stage"),legs=$(".mn-legs"),things=$(".mn-things"),slots=$(".mn-slots"),roster=$(".mn-roster"),bg=$(".mn-bg");
-const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=440`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
+const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=450`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
 const PH=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches;let cur="",base=25,live=new Map(),shown=25,near=false,on={},leg=null,raf=0,last=0;
 try{const s=localStorage.getItem("ac_main");if(D[s])cur=s}catch(e){}
 const first=l=>{const i=D[l].items;return(i.find(x=>x[3]==="heirloom")||i.find(x=>x[3]==="uni")||i[0])[1]};
 const picks=l=>on[l]||(on[l]=[first(l)]);
 /* the shop's own price when it has one, the same rule as the custom build */
-function cost(x){let p=null;for(const id of[x[1],...x[6]])if(live.has(id)){const y=live.get(id);if(y.available===false)return null;if(Number(y.price)>0){p=Number(y.price);break}}p=p===null?x[5]:p;return x[3]==="heirloom"?R.max(70,p):p}
+function cost(x){let p=null;for(const id of[x[1],...x[6]])if(live.has(id)){const y=live.get(id);if(y.available===false)return null;if(Number(y.price)>0){p=Number(y.price);break}}p=p===null?x[5]:p;return R.max({heirloom:70,uni:60,prestige:60}[x[3]]||0,p)}
 const KIND={heirloom:"Heirloom",prestige:"Prestige skin",uni:"Universal melee",collab:"Collab skin",rare:"Skin"},skin=x=>x[3]!=="heirloom"&&x[3]!=="uni";
 const code=l=>"a"+D[l].items.filter(x=>picks(l).includes(x[1])&&cost(x)!==null).map(x=>x[0]).sort((a,b)=>a-b).map(i=>i.toString(36).padStart(2,"0")).join("");
 /* ---- the stage ---- */

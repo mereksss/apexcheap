@@ -93,14 +93,14 @@ function view(host,o){const v={host,c:0,want:0,on:false,seed:views.size*7.7+3,..
 function drop(v){if(!v)return;views.delete(v);eye.unobserve(v.host);v.cv.remove();v.fx&&v.fx.remove()}
 function tidy(){views.forEach(v=>v.host.isConnected||drop(v))}
 function sizeOf(v){if(!v.w||v.stale){v.w=v.host.clientWidth;v.h=v.host.clientHeight;v.stale=false}return v.w>0}
-function render(v,now){if(!v.fx)return true;if(!sizeOf(v))return false;const t=now/1000+v.seed,s=Math.min(1,(calmer?460:v.q?1200:900)/Math.max(v.w,v.h)),W=Math.round(v.w*s),H=Math.round(v.h*s);
+function render(v,now){if(!v.fx)return true;if(!sizeOf(v))return false;const t=now/1000+v.seed,s=Math.min(1,(calmer?460:v.q?1000:760)/Math.max(v.w,v.h)),W=Math.round(v.w*s),H=Math.round(v.h*s);
  if(shc.width<W||shc.height<H){shc.width=Math.max(shc.width,W);shc.height=Math.max(shc.height,H)}
  if(v.q){const g=v.q(),c=v.fx.getContext("2d");if(v.fx.width!==W||v.fx.height!==H){v.fx.width=W;v.fx.height=H}c.clearRect(0,0,W,H);if(!g)return true;sh.clear(W,H,false);const ok=sh.gate({...g,w:W,h:H,t});c.drawImage(shc,0,shc.height-H,W,H,0,0,W,H);return ok}
  sh.clear(W,H,true);let done=true;(v.items()||[]).forEach((it,i)=>{const L=LOOK[it.world||v.world];const r=it.deg*Math.PI/180,C=Math.cos(r),S=Math.sin(r),e=(it.ry||0)*Math.PI/180,k=(it.rx||0)*Math.PI/180,ce=Math.cos(e),se=Math.sin(e),ck=Math.cos(k),sk=Math.sin(k);if(!sh.item(it.src,(a,b)=>{const x=a*it.w,y=b*it.h,x1=x*C-y*S,y1=x*S+y*C,y2=y1*ck,z2=y1*sk,x3=x1*ce+z2*se,z3=-x1*se+z2*ce,f=1400/(1400-z3),w=1/f;return[((it.x+x3*f)/v.w*2-1)*w,(1-(it.y+y2*f)/v.h*2)*w,w]},{t,c:v.c,k:L[0],l:L[1],ang:it.ang,id:i*3.1}))done=false});
  if(v.fx.width!==W||v.fx.height!==H){v.fx.width=W;v.fx.height=H}v.fx.getContext("2d").drawImage(shc,0,shc.height-H,W,H,0,0,W,H);return done}
 let lt=0;
 function loop(now){rq=0;const dt=Math.min(.05,(now-lt)/1000||.016);lt=now;const over=document.body.classList.contains("modal-open"),live=[...views].filter(v=>v.fx&&v.on&&(!over||v.modal)&&(v.want>0||v.c>.004));
- if(document.hidden||!live.length)return;live.forEach(v=>{v.c+=(v.want-v.c)*Math.min(1,dt*(v.want>v.c?2.6:3.4));if(!v.want&&v.c<.006)v.c=0;render(v,now)});rq=requestAnimationFrame(loop)}
+ if(document.hidden||!live.length||window.AC_SLOW)return;live.forEach(v=>{v.c+=(v.want-v.c)*Math.min(1,dt*(v.want>v.c?2.6:3.4));if(!v.want&&v.c<.006)v.c=0;const q=!v.q&&Math.abs(v.want-v.c)<.02;if(q&&(window.AC_BUSY||(v.odd^=1)))return;render(v,now)});rq=requestAnimationFrame(loop)}
 function kick(){if(calm){views.forEach(v=>{if(v.fx&&v.on&&start()&&!v.done){v.c=v.want;v.done=render(v,9e3);if(!v.done)setTimeout(kick,160)}});return}if(ok&&!rq&&start()){lt=performance.now();rq=requestAnimationFrame(loop)}}
 function start(){if(!ok)return false;if(sh)return true;if(!views.size)return false;shc=document.createElement("canvas");shc.width=520;shc.height=400;sh=engine(shc);if(sh){sh.warm("item");sh.warm("gate");sh.warm("gate2")}if(sh)sh.onload=()=>calm&&(views.forEach(v=>v.done=false),kick());return!!sh}
 document.addEventListener("visibilitychange",()=>document.hidden||kick());let lw=innerWidth;addEventListener("resize",()=>{if(calmer&&innerWidth===lw)return;lw=innerWidth;views.forEach(v=>{v.stale=true;v.done=false});kick()});

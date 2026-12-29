@@ -194,7 +194,7 @@ function paint(now){
   if(mob)tf(p.map,W/2,m*.96+(top0+i*ss+big/2)*.04-(i?0:top0*.3),W*1.06,big+top0+S,0,1);else tf(p.map,m*.9+W*.05-X*10,H/2-Y*6,W*1.07,H*1.05,0,1);
   /* the Legend, and what its ability does to it */
   let dx=0,dy=0,op=1,sc=1;const M=PW[p.L.leg]||PW.wraith,lx=cx+mix(p.lc[0],p.ld[0],k),ly=cy+mix(p.lc[1],p.ld[1],k),ls=mix(p.lc[2],p.ld[2],k),lh=p.lh*ls;p.gate=null;
-  if(p.q<1&&p.q>0){const q=p.q,g=arrive({leg:p.L.leg,x:lx,y:ly,w:p.lw*ls,h:lh},q,mob?W:big,H),s=R.sin(q*R.PI);if(M[3]<=7){g.gate.x-=g.dx/H;if(M[3]!==3)g.gate.y+=g.dy/H}p.gate=g.gate;
+  if(p.q<1&&p.q>0){const q=p.q,g=arrive({leg:p.L.leg,x:lx,y:ly,w:p.lw*ls,h:lh},q,mob?W:big,H),s=R.sin(q*R.PI);if(M[3]<=7){g.gate.x-=g.dx/H;if(M[3]!==3)g.gate.y+=g.dy/H}/* her snare lands at her feet, never on the price */if(!mob&&M[3]===9)g.gate.x+=.43;p.gate=g.gate;
    if(M[0]===2)dy=-.07*lh*R.sin(R.pow(q,.7)*R.PI);else if(M[0]===3)dy=-.07*lh*s;else if(M[0]===8)op=1-.6*R.pow(s,.6);else if(M[0]===6){dx=.03*lh*s;dy=-.06*lh*s}else if(M[0]===7)dy=-.05*lh*s;else sc=1+.02*s}
   const br=amb&&R.sin(t/1.5+i);p.leg.style.opacity=op;tf(p.leg,lx+dx-X*8,ly+dy-Y*4,p.lw,p.lh,0,ls*sc*(1+br*.003));
   const lift=i===cur?charge*charge:p.hov*.2,sway=amb&&R.sin(t/1.7+i*2)*1.6,bob=amb&&R.cos(t/2.1+i*2)*(mob?3:6),ix=cx+mix(p.ic[0],p.id[0],k)+X*22+p.s*W*.12,iy=cy+mix(p.ic[1],p.id[1],k)+bob*mix(.6,1,k)+Y*14-lift*16,is=mix(p.ic[2],p.id[2],k)*(1+lift*.05+p.hov*.06),rz=p.deg+sway+p.s*40;
@@ -205,15 +205,16 @@ function paint(now){
   if(i===cur&&light.__p!==poly)light.style.clipPath=light.__p=poly});
  shine(t)}
 /* the light of the open slice: air, the ability, and the glow that runs over the item */
+let odd=0;
 function shine(t){
- const p=P[cur];if(!G2||!p||!p.T)return;if(PH){const y=p.gate?"":"none";if(light.style.display!==y)light.style.display=y;if(y)return}const k=PH?.6:R.min(1,1500/R.max(W,H)),w=R.round(W*k),h=R.round(H*k);if(light.width!==w||light.height!==h){light.width=w;light.height=h}G2.clear(w,h);const ok=!PH&&G2.ready("item");if(PH);else if(!still)G2.air(p.L.world,{w,h,t});else if(!ok)setTimeout(()=>paint(6e3),160);
+ const p=P[cur];if(!G2||!p||!p.T)return;/* the light rests while the page moves, and draws every second time when nothing happens */if(!PH&&!still&&!p.gate&&p.k>.98&&unf>=1&&light.width>1&&(window.AC_BUSY||odd||window.AC_SLOW&&performance.now()%200>40))return;if(PH){const y=p.gate?"":"none";if(light.style.display!==y)light.style.display=y;if(y)return}const k=PH?.6:R.min(1,1080/R.max(W,H)),w=R.round(W*k),h=R.round(H*k);if(light.width!==w||light.height!==h){light.width=w;light.height=h}G2.clear(w,h);const ok=!PH&&G2.ready("item");if(PH);else if(!still)G2.air(p.L.world,{w,h,t});else if(!ok)setTimeout(()=>paint(6e3),160);
  if(p.gate)G2.gate({...p.gate,w,h,t});const C=FX.LOOK[p.L.world],T=p.T,a=T.rz*R.PI/180,ca=R.cos(a),sa=R.sin(a),b=T.ry*R.PI/180,cb=R.cos(b),sb=R.sin(b),c=T.rx*R.PI/180,cc=R.cos(c),sc=R.sin(c);if(p.s>.05||PH)return;
  G2.item(p.it.src,(sx,sy)=>{const lx=sx*p.iw*T.s,ly=sy*p.ih*T.s,x1=lx*ca-ly*sa,y1=lx*sa+ly*ca,y2=y1*cc,z2=y1*sc,x3=x1*cb+z2*sb;return[(T.x+x3)/W*2-1,1-(T.y+y2)/H*2,1]},{t,c:charge*p.k,k:C[0],l:C[1],ang:p.it.ang,id:cur})}
 function tick(now){
  raf=0;const dt=R.min(.034,(now-last)/1000||.016);last=now;if(document.body.classList.contains("modal-open")){if(PH)setTimeout(wake,400);else raf=requestAnimationFrame(tick);return}
  if(!held0){boot+=dt;if(unf<1){unf=R.min(1,unf+dt/1.25);if(unf>=1&&lines2){lines2.forEach(l=>l.remove());lines2=null}}}const pw=press&&now-press>140;if(!PH)charge+=((pw?1:over===cur?.42:.17+.06*R.sin(now/1500))-charge)*R.min(1,dt*(pw?1.7:2.2));tx+=(mx-tx)*R.min(1,dt*5);ty+=(my-ty)*R.min(1,dt*5);
  P.forEach((p,i)=>{const want=i===cur?1:over===i&&!mob?.055:0;for(let q=0,m=R.max(1,R.round(dt/.008)),h=dt/m;q<m;q++){p.vel+=((want-p.o)*92-p.vel*18.6)*h;p.o=R.max(0,p.o+p.vel*h)}p.hov+=((over===i&&i!==cur?1:0)-p.hov)*R.min(1,dt*8);if(p.q<1)p.q=R.min(1,p.q+dt/((PW[p.L.leg]||[])[3]>7?2.1:1.5));p.s=R.max(0,p.s-dt*2.4*(p.s+.12));p.fan.forEach(f=>f.v+=((f.it===p.it?0:1)-f.v)*R.min(1,dt*6))});
- paint(now);{const p=P[cur];if(p&&p.wait&&p.k>.62)reveal(p)}
+ odd^=1;paint(now);{const p=P[cur];if(p&&p.wait&&p.k>.62)reveal(p)}
  if(PH&&!held0&&unf>=1&&boot>2&&P.every((p,i)=>{const w=i===cur?1:0;if(R.abs(p.o-w)>.0015||R.abs(p.vel)>.01||p.q<1||p.s>0||p.wait||p.fan.some(f=>R.abs(f.v-(f.it===p.it?0:1))>.004))return false;p.o=w;p.vel=0;return true})){paint(now);return}
  if(seen&&!document.hidden)raf=requestAnimationFrame(tick)}
 function wake(){if(!raf&&!still&&P.length){last=performance.now();raf=requestAnimationFrame(tick)}}

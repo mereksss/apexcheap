@@ -3,7 +3,7 @@
    Coins and Exotic Shards are drawn from 36 turned views of their 3D models, Mythic Shards from the crystals of theirs. */
 window.AC_PILE=(()=>{
 "use strict";
-const V="?v=440",A=matchMedia("(max-width:1020px)").matches?"./assets/build-m/":"./assets/build/",N=36,CELL=160;
+const V="?v=450",A=matchMedia("(max-width:1020px)").matches?"./assets/build-m/":"./assets/build/",N=36,CELL=160;
 const img=s=>{const i=new Image();i.decoding="async";i.src=A+s+V;i.decode&&i.decode().then(()=>{i.ok=true;all.forEach(p=>p.wake())}).catch(()=>{});i.onload=()=>{i.ok=true;all.forEach(p=>p.wake())};return i};
 const all=new Set();let art=null;
 const load=()=>art||(art={coin:img("coins.webp"),exo:img("exotics.webp"),shard:[1,2,3,4,5].map(k=>img(`shard-${k}.webp`))});
