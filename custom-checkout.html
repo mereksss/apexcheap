@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#0c0f16">
 <title>Pay for your custom build | APEXCHEAP</title>
 <link rel="icon" href="./assets/logo-112.webp">
-<link rel="stylesheet" href="./assets/build.css?v=450">
-<link rel="stylesheet" href="./assets/pay.css?v=450">
-<link rel="stylesheet" href="./assets/pick.css?v=450">
+<link rel="stylesheet" href="./assets/build.css?v=460">
+<link rel="stylesheet" href="./assets/pay.css?v=460">
+<link rel="stylesheet" href="./assets/pick.css?v=460">
 </head>
 <body>
 <header class="top">
@@ -24,7 +24,7 @@
   <section class="pay-price">
     <h1 class="title" id="head">Your custom build</h1>
     <p class="lead" id="state" role="status">Opening your quote.</p>
-    <div id="quote" hidden><p class="price" id="quotePrice"></p><dl class="facts"><div><dt>Quote</dt><dd id="quoteRef"></dd></div><div><dt>Platform</dt><dd id="quotePlatform"></dd></div><div><dt>Expected delivery</dt><dd>Within 1 day after payment</dd></div><div id="untilBox" hidden><dt>Price holds until</dt><dd id="until"></dd></div></dl></div>
+    <div id="quote" hidden><p class="price" id="quotePrice"></p><dl class="facts"><div><dt>Quote</dt><dd id="quoteRef"></dd></div><div><dt>Platform</dt><dd id="quotePlatform"></dd></div><div><dt>Expected delivery</dt><dd>Within 8 hours after payment</dd></div><div id="untilBox" hidden><dt>Price holds until</dt><dd id="until"></dd></div></dl></div>
   </section>
   <section class="pay-box" id="box" hidden>
     <form class="f" id="orderForm" novalidate>
@@ -50,7 +50,7 @@
     </div>
   </section>
 </main>
-<script src="./assets/pick.js?v=450"></script>
+<script src="./assets/pick.js?v=460"></script>
 <script>
 (()=>{"use strict";
 const API="https://apexcheap-backend-production.up.railway.app",$=x=>document.getElementById(x),token=new URLSearchParams(location.hash.slice(1)).get("token")||"";

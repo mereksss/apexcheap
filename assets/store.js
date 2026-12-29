@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),R=Math,mq=q=>matchMedia(q).matches;
 const still=mq("(prefers-reduced-motion: reduce)");
 /* a phone: nothing moves by itself, a picture that stands still costs no battery and never holds up your finger */
 const PH=mq("(max-width:760px),(hover:none) and (pointer:coarse)"),amb=still||PH?0:1;
-const ART=(window.AC_ART||[]).map(a=>({src:"./"+a[0],name:new RegExp(a[1],"i"),legend:a[2]?new RegExp(a[2],"i"):null,h:a[3],w:a[4],hh:a[5],ang:a[6],s:a[7],label:a[8],id:a[0].split("/").pop().replace(/\.webp.*/,""),group:/^assets\/(?!skins|build\/p-)/.test(a[0])?a[0].split("/")[2].split("-")[0]:""}));
+const ART=(window.AC_ART||[]).map(a=>({src:"./"+a[0],name:new RegExp(a[1],"i"),legend:a[2]?new RegExp(a[2],"i"):null,h:a[3],w:a[4],hh:a[5],ang:a[6],s:a[7],label:a[8],note:a[9]||"",id:a[0].split("/").pop().replace(/\.webp.*/,""),group:/^assets\/(?!skins|build\/[pmxs]-)/.test(a[0])?a[0].split("/")[2].split("-")[0]:""}));
 const RANK={predator:{label:"Predator badge",src:"./studio-art/ranked-tier7-apex-predator.webp",h:22,w:400,hh:400,ang:null},master:{label:"Master badge",src:"./studio-art/ranked-tier6-master.webp",h:300,w:400,hh:400,ang:null}};
 const looks=new Map();
 function find(a){
@@ -17,8 +17,8 @@ function find(a){
  const byLegend=ART.filter(x=>x.legend&&!groups.has(x.group)).map(x=>({x,at:myth.search(x.legend)})).filter(o=>o.at>=0).sort((p,q)=>p.at-q.at).map(o=>o.x);
  const heir=named.filter(x=>x.group),rest=named.filter(x=>!x.group);
  const text=(title+"\n"+details).toLowerCase(),own=APEX.skins(a).map((x,i)=>[x,text.includes(x.label.toLowerCase())?i-99:i]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);
- const top=x=>x.group?0:x.sort==="M"||x.sort==="P"||/^(void-disruption|apex-|p-)/.test(x.id)?1:2;
- return [...heir,...byLegend,...own,...rest.filter(x=>!own.some(o=>o.label.toLowerCase().includes(x.label.toLowerCase())))].filter(x=>!no.includes(x.group)).filter((x,i,l)=>l.findIndex(y=>y.src===x.src)===i).map((x,i)=>[x,i]).sort((p,q)=>top(p[0])-top(q[0])||p[1]-q[1]).map(p=>p[0]);
+ const top=x=>x.group?0:x.sort==="M"||x.sort==="P"||/^(void-disruption|apex-|p-|m-)/.test(x.id)?1:2;
+ return [...heir,...byLegend,...own,...rest.filter(x=>!own.some(o=>o.label.toLowerCase().includes(x.label.toLowerCase())))].filter(x=>!no.includes(x.group)).filter((x,i,l)=>l.findIndex(y=>y.src===x.src||y.label&&x.label&&y.label===x.label)===i).map((x,i)=>[x,i]).sort((p,q)=>top(p[0])-top(q[0])||p[1]-q[1]).map(p=>p[0]);
 }
 /* official Legend art: where the face is inside the 1120 x 630 picture */
 const FACE={bangalore:[562,131],horizon:[480,108],pathfinder:[562,195],wraith:[597,174],revenant:[534,127],octane:[571,135],ash:[549,155],valkyrie:[599,146],bloodhound:[539,160],crypto:[528,183],loba:[543,122],caustic:[569,174],alter:[653,157],axle:[515,150],ballistic:[630,110],catalyst:[560,105],conduit:[572,152],fuse:[589,111],gibraltar:[525,140],lifeline:[565,262],"mad-maggie":[566,117],mirage:[572,152],newcastle:[548,157],rampart:[420,157],seer:[560,152],sparrow:[519,146],vantage:[560,146],wattson:[572,146]};
@@ -29,7 +29,7 @@ const legSrc=(l,small)=>`./assets/legends/${l}${small||LITE?"-s":""}.webp`,legNa
 /* who stands on the account: the Legend its heirloom belongs to, then the Legend it is played on most. An item any Legend can use can be shown with any of them. */
 function cast(a,items,used){
  const t=String(a.title).toLowerCase().replace(/\bvalk\b/,"valkyrie"),d=String(a.details||""),own=[...new Set(items.map(x=>x.group).filter(g=>FACE[g]))].sort((p,q)=>(t.includes(q)?1:0)-(t.includes(p)?1:0)||(t.indexOf(p)-t.indexOf(q)));
- const kills=[...d.matchAll(/([\d,]+)\s+([A-Z][a-z]+(?: Maggie)?)\s+kills/g)].map(m=>[Number(m[1].replace(/,/g,"")),m[2].toLowerCase().replace(" ","-")]).filter(k=>FACE[k[1]]).sort((p,q)=>q[0]-p[0]).map(k=>k[1]);
+ const kills=[...[...d.matchAll(/([\d,]+)\s+([A-Z][a-z]+(?: Maggie)?)\s+kills/g)].map(m=>[m[1],m[2]]),...[...d.matchAll(/([A-Z][a-z]+(?: Maggie)?)\s*[:\u2013-]\s*([\d,]+)\s+kills/gi)].map(m=>[m[2],m[1]])].map(m=>[Number(m[0].replace(/,/g,"")),m[1].toLowerCase().replace(" ","-")]).filter(k=>FACE[k[1]]).sort((p,q)=>q[0]-p[0]).map(k=>k[1]);
  const any=items.some(x=>!FACE[x.group]),free=l=>!used.has(l);
  return own.find(free)||kills.find(free)||(any||!items.length?SPARE.find(free):null)||own[0]||kills[0]||"wraith";
 }
@@ -77,7 +77,7 @@ window.acSeasonList=function(a,max){
  return show.length?`<ul class="seas">${show.map(s=>`<li title="Season ${s.n}${APEX.NAMES[s.n]?": "+APEX.NAMES[s.n]:""}"><img src="${APEX.badge(s.kind,s.n)}" alt="${s.kind==="predator"?"Predator":"Master"}" loading="lazy" width="46" height="46"><span>S${s.n}${s.place?` <b>#${s.place}</b>`:""}</span></li>`).join("")}${all.length>max?`<li class="more">+${all.length-max}</li>`:""}</ul>`:"";
 };
 window.acTracks=(a,n)=>`<dl class="tracks">${APEX.trackers(a,n).map(t=>`<div${t.best?' class="top"':""}><dt>${t.label}</dt><dd>${t.text}</dd></div>`).join("")}</dl>`;
-window.acWorks=a=>`<ul class="works" aria-label="Works on">${APEX.works(a).map(w=>`<li${w.ok?"":' class="no"'}>${w.t}${w.ok?"":'<span class="sr-only"> not supported</span>'}</li>`).join("")}</ul>`;
+window.acWorks=a=>!String(a.platform||"").trim()?`<ul class="works" aria-label="Works on"><li>Ask us on Discord which platforms</li></ul>`:`<ul class="works" aria-label="Works on">${APEX.works(a).map(w=>`<li${w.ok?"":' class="no"'}>${w.t}${w.ok?"":'<span class="sr-only"> not supported</span>'}</li>`).join("")}</ul>`;
 /* face crop used in the Legend bar: the head fills the tile */
 const face=(l,w,h,z=205)=>{const k=h/z,[x,y]=FACE[l];return`background-image:url(${legSrc(l,1)});background-size:${(1120*k).toFixed(1)}px ${(630*k).toFixed(1)}px;background-position:${(w/2-x*k).toFixed(1)}px ${(h*.47-y*k).toFixed(1)}px`};
 window.acFace=face;
@@ -187,7 +187,7 @@ function paint(now){
  const n=P.length;if(!n)return;const U=unf<1?(unf<=0?0:1-R.pow(1-unf,4)):1,ly=unf<1?innerHeight/2-lu.getBoundingClientRect().top:0,C0=unf<1?(mob?ly:W/2+.15*(ly-H/2)):0;const t=now/1000,sum=P.reduce((v,p)=>v+p.o,0)||1,free=(mob?H-top0:W)-n*ss,th=R.atan2(S,mob?W:H)*180/R.PI;let at=0;
  P.forEach((p,i)=>{
   const len=ss+free*p.o/sum,k=sm(cl((len-ss)/R.max(1,big-ss))),a=at+(mob?top0:0),b=a+len,m=(a+b)/2,cx=mob?0:m,cy=mob?m:0;at+=len;
-  let A=i?a:-S*2,B=i<n-1?b:(mob?H:W)+S*2;if(U<1){A=C0+(A-C0)*U;B=C0+(B-C0)*U;if(lines2&&(!i||i===n-1)){const l=lines2[i?1:0],q=i?B:A;l.style.translate=mob?`0 ${px(q)}`:`${px(q)} 0`;l.style.opacity=cl(1.35-U*1.1)}if(n<2&&lines2)lines2[1].style.translate=mob?`0 ${px(B)}`:`${px(B)} 0`}const h=S/2,poly=mob?`polygon(0 ${px(A+h)},${px(W)} ${px(A-h)},${px(W)} ${px(B-h)},0 ${px(B+h)})`:`polygon(${px(A+h)} 0,${px(B+h)} 0,${px(B-h)} ${px(H)},${px(A-h)} ${px(H)})`,e=still||OP.used?1:eo(cl((boot-i*.11)/.75)),go=(1-e)*(i%2?-1:1);
+  let A=i?a:-S*2,B=i<n-1?b:(mob?H:W)+S*2;if(U<1){A=C0+(A-C0)*U;B=C0+(B-C0)*U;if(lines2&&(!i||i===n-1)){const l=lines2[i?1:0],q=i?B:A;l.style.translate=mob?`0 ${px(q)}`:`${px(q)} 0`;l.style.opacity=cl(1.35-U*1.1)}if(n<2&&lines2)lines2[1].style.translate=mob?`0 ${px(B)}`:`${px(B)} 0`}const h=S/2,poly=mob?`polygon(0 ${px(A+h)},${px(W)} ${px(A-h)},${px(W)} ${px(B-h)},0 ${px(B+h)})`:`polygon(${px(A+h)} 0,${px(B+h)} 0,${px(B-h)} ${px(H)},${px(A-h)} ${px(H)})`,e=1,go=(1-e)*(i%2?-1:1);
   if(p.poly!==poly)p.cut.style.clipPath=p.poly=poly;p.cut.style.transform=e<1?(mob?`translateX(${px(go*W)})`:`translateY(${px(go*H)})`):"none";p.k=k;
   {const ea=U<1?C0+(a-C0)*U:a;p.edge.style.transform=mob?`translate3d(${px(go*W)},${px(ea-1.5)},0) skewY(${-th}deg)`:`translate3d(${px(ea-2)},${px(go*H)},0) skewX(${-th}deg)`}
   const X=i===cur?tx:0,Y=i===cur?ty:0;
@@ -223,7 +223,7 @@ function choose(i,first){
  if(i===cur||!P[i])return;const was=P[cur],p=P[i];cur=i;if(was){was.info.classList.remove("on");was.info.setAttribute("aria-hidden","true");was.info.inert=true;was.wait=0;was.hit.setAttribute("aria-expanded","false")}
  P.forEach((q,n)=>q.el.classList.toggle("on",n===i));p.hit.setAttribute("aria-expanded","true");if(LITE&&!first){p.map.src=FX.mapSrc(p.L.world);p.item.src=p.it.src}charge=R.min(charge,.12);over=-1;if(G2)G2.preload(p.it.src);
  if(first||still)reveal(p,first);else p.wait=1;
- if(!still&&!(PH&&first))setTimeout(()=>{if(cur===i){p.q=.001;wake()}},first?700:240);
+ if(!still&&!first)setTimeout(()=>{if(cur===i){p.q=.001;wake()}},240);
  if(still){P.forEach((q,n)=>q.o=n===i?1:0);paint(6e3)}
  if(mob&&!first){const y=lu.getBoundingClientRect().top+scrollY+top0+i*ss-(i?12:top0);if(scrollY>y||scrollY+innerHeight<y+big)scrollTo({top:y,behavior:still?"auto":"smooth"})}wake()}
 if(mq("(hover:hover)")&&!still)lu.addEventListener("pointermove",e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1});
@@ -238,7 +238,7 @@ window.AC={PW,arrive,ART,fit,isGun,look,money,lines,turn,box,still,FACE,legSrc,L
 window.acAfterLoad=function(accounts){
  list=[...accounts].sort((a,b)=>Number(b.price)-Number(a.price)||b.id-a.id);row.replaceChildren();P=[];cur=-1;$("stockTitle").textContent=`All ${accounts.length} accounts`;if(window.acReady)window.acReady(list);
  if(!list.length){row.innerHTML='<div class="lu-none"><h2 class="wide">Next drop soon</h2><p>New accounts are posted on Discord first.</p><a class="go" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div>';return}
- P=list.slice(0,MAX).map(make);P.forEach(p=>{p.info.inert=true});luSize();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(luSize);boot=still?9:0;const go1=()=>{held0=false;document.body.classList.add("opened");theLine();if(lines2)lines2.forEach(l=>l.classList.remove("wait"));if(lines2)unf=0;last=performance.now();choose(0,true);P.forEach((p,i)=>p.o=i?0:1);paint(performance.now())};if(OP.busy&&!still){held0=true;P.forEach((p,i)=>p.o=i?0:1);row.style.visibility="hidden";OP.then(()=>{row.style.visibility="";go1()})}else go1();
+ P=list.slice(0,MAX).map(make);P.forEach(p=>{p.info.inert=true});luSize();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(luSize);boot=still?9:0;const go1=()=>{held0=false;document.body.classList.add("opened");theLine();if(lines2)lines2.forEach(l=>l.classList.remove("wait"));if(lines2)unf=0;last=performance.now();choose(0,true);P.forEach((p,i)=>p.o=i?0:1);paint(performance.now());if(!still)row.animate([{opacity:0},{opacity:1}],{duration:520,easing:"ease-out"})};if(OP.busy&&!still){held0=true;P.forEach((p,i)=>p.o=i?0:1);row.style.visibility="hidden";OP.then(()=>{row.style.visibility="";go1()})}else go1();
  if(location.hash==="#accounts"&&document.body.classList.contains("few"))scrollTo(0,0)};
 if(OP.busy)OP.then(()=>{if(!P.length&&!OP.cut){document.body.classList.add("opened");theLine()}});else if(OP.used&&!OP.cut)theLine();
 window.acFailed=()=>{if(lines2){lines2.forEach(l=>l.remove());lines2=null}document.body.classList.add("few");row.innerHTML='<div class="lu-none"><h2 class="wide">The shop did not load</h2><p>Refresh the page, or see the accounts on Discord.</p><a class="go" href="https://discord.gg/apexcheap" target="_blank" rel="noopener noreferrer">Open Discord</a></div>'};

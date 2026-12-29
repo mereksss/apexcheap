@@ -34,6 +34,7 @@ const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const whose=it=>{const l=(it.id.match(/^p-(.+)$/)||it.id.match(/-([a-z]+)-tier/)||[])[1];return l?legName(l):""};
 /* what it is, whose it is, and the big word behind it */
 function about(it){
+ if(it.note)return{word:"",kind:it.note,leg:it.group?home:""};
  if(it.sort==="H")return{word:"Mythic",kind:"Mythic melee",leg:home};
  if(it.on)return{word:gunny(it)?"":it.on||"",kind:`${it.on} ${it.kind}`,leg:""};
  if(gunny(it))return{word:"",kind:/^void-disruption/.test(it.id)?"R-301 mythic weapon":"Reactive skin",leg:""};
@@ -47,7 +48,7 @@ function about(it){
 window.acShows=a=>look(a.id).items.some(x=>x.label&&!/badge$/i.test(x.label));
 /* guns get the stage to themselves, the way the game shows them */
 const gunny=it=>!!it.shot&&it.sort!=="P"&&it.sort!=="H"||!it.group&&!!it.w&&it.ang!=null&&R.abs(it.ang)<=30&&it.w>it.hh*1.6;
-const rank=x=>x.group?0:x.sort==="M"||x.sort==="P"||/^(void-disruption|apex-|p-)/.test(x.id)?1:x.sort==="L"?3:2;
+const rank=x=>x.group?0:x.sort==="M"||x.sort==="P"||/^(void-disruption|apex-|[pm]-)/.test(x.id)?1:x.sort==="L"||/legendary|collab|Prime/.test(x.note||"")?3:2;
 const tall=it=>it.sort==="P"||/^(apex|p)-/.test(it.id);
 /* free space for the item: from the top of the banner down to its name */
 function room(){const g=$("spGap").getBoundingClientRect(),c=insp.querySelector(".sp-cap").getBoundingClientRect(),h=Math.max(g.height,c.top-g.top-8);return{left:g.left,top:g.top,width:g.width,height:h}}
@@ -122,7 +123,7 @@ $("spQ").onclick=useQ;
 if(!still&&matchMedia("(hover:hover)").matches)insp.addEventListener("pointermove",e=>{const r=insp.getBoundingClientRect();insp.style.setProperty("--mx",((e.clientX-r.left)/r.width*2-1).toFixed(3));insp.style.setProperty("--my",((e.clientY-r.top)/r.height*2-1).toFixed(3))});
 new IntersectionObserver(es=>insp.classList.toggle("off",!es[0].isIntersecting),{threshold:.35}).observe(insp);
 function show(a){
- openId=Number(a.id);const L=look(a.id),s=APEX.seasons(a),kind=rank,names=["Mythics","Mythic weapons and prestige skins","Reactive skins","Legendary skins"],extra=APEX.named(a),also=extra.length?`<p>Also on it: ${extra.map(E).join(", ")}</p>`:"";
+ openId=Number(a.id);const L=look(a.id),s=APEX.seasons(a),kind=rank,names=["Mythics","Mythic weapons and prestige skins","Reactive skins","Legendary skins"],extra=APEX.named(a).filter(n=>/\(|\d/.test(n)||!L.items.some(x=>x.label&&n.toLowerCase().includes(x.label.toLowerCase()))),also=extra.length?`<p>Also on it: ${extra.map(E).join(", ")}</p>`:"";
  home=L.leg;{const l=L.all.filter(x=>x.label),f=l[0];items=l.map((x,i)=>[x,i]).sort((p,q)=>(q[0]===f)-(p[0]===f)||kind(p[0])-kind(q[0])||p[1]-q[1]).map(x=>x[0])}
  const known=window.acShows(a);insp.classList.toggle("bare",!known);if(!known)items=L.items.slice(0,1).map(x=>({...x,label:x.label||""}));
  {const l=lines(a),c0=code(a);$("accountModalTitle").innerHTML=(c0?`<small>#${c0}</small>`:"")+E(l[0]||a.title)+(l[1]?`<span>${E(l.slice(1).join(" "))}</span>`:"")}
@@ -132,7 +133,7 @@ function show(a){
  /* the account's own video */
  {const v=APEX.video(a),b=$("accountModalShowcase"),t=$("spVid"),name=`${code(a)?"#"+code(a)+" ":""}${lines(a).join(" ")}`,go=e=>{if(v.yt||v.file){e.preventDefault();play(v,name)}};b.hidden=!v;t.hidden=!v||!(v.yt||v.file);if(v){b.href=v.url;b.innerHTML='<span class="lg">Watch video</span><span class="sm">Video</span>';b.onclick=go;t.onclick=go;const im=t.querySelector("img");im.hidden=!v.yt;if(v.yt){im.onload=()=>{if(im.naturalWidth<200&&!im.dataset.lo){im.dataset.lo=1;im.src=`https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`}};delete im.dataset.lo;im.src=`https://i.ytimg.com/vi/${v.yt}/maxresdefault.jpg`}}}
  $("inspectWorks").innerHTML="<h3>Works on</h3>"+acWorks(a);
- document.querySelectorAll("#accountModalDescription .ac-desc-sec").forEach(d=>{const h=d.querySelector("h4");if(h){const t=h.textContent.trim().toUpperCase();if(t==="RANKED")d.remove();else h.textContent={MYTHICS:"Mythics",COLLECTION:"Collection",DELIVERY:"Delivery"}[t]||h.textContent}});
+ document.querySelectorAll("#accountModalDescription .ac-desc-sec").forEach(d=>{const h=d.querySelector("h4");if(h){const t=h.textContent.trim().toUpperCase();if(t==="RANKED")d.remove();else h.textContent=t.charAt(0)+t.slice(1).toLowerCase()}});
  $("spText").open=!LITE;$("spText").hidden=!$("accountModalDescription").textContent.trim();
  document.querySelectorAll("#accountModalDescription li,#accountModalDescription p").forEach(x=>{if(/https?:\/\/\S*youtu/i.test(x.textContent))x.remove()});
  const near=APEX.similar(a,x=>look(x.id).all.filter(y=>y.group).map(y=>y.group),3);$("inspectLike").innerHTML=near.length?`<h3>Similar accounts</h3><div>${near.map(b=>`<button type="button" data-like="${b.id}" ><i style="${face(look(b.id).leg,150,104,230)}"></i><span>${E(lines(b).join(" "))}</span><b>${money(b.price)}</b></button>`).join("")}</div>`:"";
