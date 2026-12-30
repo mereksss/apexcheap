@@ -6,13 +6,13 @@ const box=document.getElementById("mains");if(!box||!window.AC_MAINS)return;
 const D=window.AC_MAINS;for(const l in D)D[l].items=D[l].items.filter(x=>x[3]!=="rare");const {ART,PW,arrive,FACE,legSrc,legName,LITE,SM,fit,isGun,still}=AC,$=s=>box.querySelector(s),R=Math,ALL=Object.keys(D),usd=n=>"$"+R.round(n).toLocaleString("en-US");
 const API="https://apexcheap-backend-production.up.railway.app";
 const stage=$(".mn-stage"),legs=$(".mn-legs"),things=$(".mn-things"),slots=$(".mn-slots"),roster=$(".mn-roster"),bg=$(".mn-bg");
-const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=550`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
+const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=570`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
 const PH=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches;let cur="",base=25,live=new Map(),shown=25,near=false,on={},leg=null,raf=0,last=0;
 try{const s=localStorage.getItem("ac_main");if(D[s])cur=s}catch(e){}
 const first=l=>{const i=D[l].items;return(i.find(x=>x[3]==="heirloom")||i.find(x=>x[3]==="uni")||i[0])[1]};
 const picks=l=>on[l]||(on[l]=[first(l)]);
 /* the shop's own price when it has one, the same rule as the custom build */
-function cost(x){let p=null;for(const id of[x[1],...x[6]])if(live.has(id)){const y=live.get(id);if(y.available===false)return null;if(Number(y.price)>0){p=Number(y.price);break}}p=p===null?x[5]:p;return R.max({heirloom:70,uni:60,prestige:60}[x[3]]||0,p)}
+function cost(x){let p=null;for(const id of[x[1],...x[6]])if(live.has(id)){const y=live.get(id);if(y.available===false)return null;if(y.off>0)return Number(y.price);if(Number(y.price)>0){p=Number(y.price);break}}p=p===null?x[5]:p;return R.max({heirloom:70,uni:60,prestige:60}[x[3]]||0,p)}
 const KIND={heirloom:"Heirloom",prestige:"Prestige skin",uni:"Universal melee",collab:"Collab skin",rare:"Skin"},skin=x=>x[3]!=="heirloom"&&x[3]!=="uni";
 const code=l=>"a"+D[l].items.filter(x=>picks(l).includes(x[1])&&cost(x)!==null).map(x=>x[0]).sort((a,b)=>a-b).map(i=>i.toString(36).padStart(2,"0")).join("");
 /* ---- the stage ---- */
@@ -41,10 +41,11 @@ function stock(){const l=cur,ids=picks(l).slice().reverse(),keep=new Map();[...t
 function gone(e){e.dataset.out=1;if(still){e.remove();return}e.firstChild.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translate(20%,14%) rotate(10deg)"}],{duration:340,easing:"cubic-bezier(.5,0,.85,.4)",fill:"forwards"}).finished.then(()=>e.remove(),()=>e.remove())}
 function world(m){const o=bg.lastElementChild,u=`./assets/maps/${m}${LITE?"-s":""}.webp`;if(o&&o.dataset.m===m)return;const im=new Image();im.alt="";im.decoding="async";im.dataset.m=m;im.onload=()=>{im.classList.add("in");setTimeout(()=>{while(bg.firstElementChild&&bg.firstElementChild!==im&&im.isConnected)bg.firstElementChild.remove()},still?0:1100)};im.src=u;bg.append(im)}
 /* ---- price and list ---- */
+let baseWas=0;const was0=x=>{for(const id of[x[1],...x[6]])if(live.has(id))return live.get(id).off>0?Number(live.get(id).was):0;return 0},before=x=>{const w=was0(x);return w?`<s>${usd(w)}</s>`:""};
 let pr=0;
-function total(){const s=picks(cur).reduce((t,id)=>{const c=cost(D[cur].items.find(x=>x[1]===id));return t+(c||0)},base),b=$(".mn-price b");cancelAnimationFrame(pr);if(still||!near){shown=s;b.textContent=usd(s)}else{const a=shown,t0=performance.now();const f=t=>{const k=R.min(1,(t-t0)/520),e=1-R.pow(1-k,3);shown=a+(s-a)*e;b.textContent=usd(shown);if(k<1)pr=requestAnimationFrame(f)};pr=requestAnimationFrame(f)}
+function total(){const s=picks(cur).reduce((t,id)=>{const c=cost(D[cur].items.find(x=>x[1]===id));return t+(c||0)},base),b=$(".mn-price b"),w=picks(cur).reduce((t,id)=>{const x=D[cur].items.find(y=>y[1]===id),c=cost(x);return t+(c?was0(x)||c:0)},baseWas||base);{let e=$(".mn-price s");if(w>s){if(!e){e=document.createElement("s");$(".mn-price").prepend(e)}e.textContent=usd(w)}else if(e)e.remove()}cancelAnimationFrame(pr);if(still||!near){shown=s;b.textContent=usd(s)}else{const a=shown,t0=performance.now();const f=t=>{const k=R.min(1,(t-t0)/520),e=1-R.pow(1-k,3);shown=a+(s-a)*e;b.textContent=usd(shown);if(k<1)pr=requestAnimationFrame(f)};pr=requestAnimationFrame(f)}
  $(".mn-go").href="./custom-build.html"+(code(cur).length>1?"?b="+code(cur):"")}
-function list(){const p=picks(cur);slots.innerHTML=D[cur].items.map(x=>{const c=cost(x),y=p.includes(x[1]);return`<li><button type="button" data-id="${x[1]}" aria-pressed="${y}"${c===null?" disabled":""} class="${skin(x)?"fig":""}"><span class="mn-pic"><img src="${SM(src(x[4]))}" alt="" decoding="async"></span><span class="mn-txt"><b>${x[2].replace(/</g,"&lt;")}</b><small>${KIND[x[3]]}</small></span><em>${c===null?"Sold out":"+"+usd(c)}</em></button></li>`}).join("")}
+function list(){const p=picks(cur);slots.innerHTML=D[cur].items.map(x=>{const c=cost(x),y=p.includes(x[1]);return`<li><button type="button" data-id="${x[1]}" aria-pressed="${y}"${c===null?" disabled":""} class="${skin(x)?"fig":""}"><span class="mn-pic"><img src="${SM(src(x[4]))}" alt="" decoding="async"></span><span class="mn-txt"><b>${x[2].replace(/</g,"&lt;")}</b><small>${KIND[x[3]]}</small></span><em>${c===null?"Sold out":before(x)+"+"+usd(c)}</em></button></li>`}).join("")}
 function mark(){slots.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(picks(cur).includes(b.dataset.id))))}
 function show(l,say){if(l===cur&&leg)return;const from=ALL.indexOf(cur),d=ALL.indexOf(l)>=from?1:-1;cur=l;
  [...legs.children].forEach(x=>{if(x.dataset.out)return;x.dataset.out=1;if(still){x.remove();return}x.animate([{opacity:getComputedStyle(x).opacity,translate:"0 0"},{opacity:0,translate:`${-d*6}% 0`}],{duration:360,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>x.remove(),()=>x.remove())});
@@ -64,7 +65,7 @@ if(!still&&matchMedia("(hover:hover)").matches)box.addEventListener("pointermove
 let rz=0,lw=innerWidth;addEventListener("resize",()=>{if(PH&&innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(!leg)return;leg.e=layLeg(leg.im,leg.l);if(leg.q>=1){leg.im.style.opacity=1}[...things.children].forEach(e=>{delete e.__w});if(!still){}picks(cur).slice().reverse().forEach((id,n)=>{const e=[...things.children].find(c=>c.dataset.id===id&&!c.dataset.out);if(e)spot(e,n,D[cur].items.find(x=>x[1]===id))})},160)});
 /* nothing loads until the visitor is close to it */
 const go=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;go.disconnect();if(FX.ok)glow=FX.view($(".mn-light"),{world:"rift",bare:true,q:()=>leg&&leg.q<1&&leg.gate||null});const l=cur||"wraith";cur="";leg=null;show(l,false);
- fetch(API+"/api/builder/pricing",{cache:"no-store"}).then(r=>r.ok?r.json():0).then(d=>{if(!d||!Array.isArray(d.items))return;live=new Map(d.items.filter(i=>i&&i.id).map(i=>[i.id,i]));if(Number(d.base_price)>=0)base=Number(d.base_price);for(const l in on)on[l]=on[l].filter(id=>cost(D[l].items.find(x=>x[1]===id))!==null);list();total()}).catch(()=>{});
+ fetch(API+"/api/builder/pricing",{cache:"no-store"}).then(r=>r.ok?r.json():0).then(d=>{if(!d||!Array.isArray(d.items))return;live=new Map(d.items.filter(i=>i&&i.id).map(i=>[i.id,i]));if(Number(d.base_price)>=0){base=Number(d.base_price);baseWas=Number(d.base_was)||0}for(const l in on)on[l]=on[l].filter(id=>cost(D[l].items.find(x=>x[1]===id))!==null);list();total()}).catch(()=>{});
  near=true},{rootMargin:"0px 0px -25% 0px"});
 go.observe(box);
 window.MAINS={show,get cur(){return cur},get q(){return leg?leg.q:1},picks:()=>picks(cur),done(){if(leg){leg.q=1;step()}}};

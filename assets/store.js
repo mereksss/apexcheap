@@ -36,7 +36,7 @@ function cast(a,items,used){
 /* the one or two accounts that cost about twice as much as the usual one */
 function golden(list){const p=list.map(a=>Number(a.price)||0).sort((x,y)=>x-y),mid=p[p.length>>1]||0;return new Set(list.length<2?[]:[...list].sort((x,y)=>y.price-x.price).slice(0,list.length<5?1:2).filter(a=>a.price>=400&&a.price>=mid*1.9).map(a=>Number(a.id)))}
 function assign(list){
- const rich=golden(list);
+ const rich=golden(list),dear=[...list].sort((p,q)=>q.price-p.price||q.id-p.id).map(a=>a.id);
  looks.clear();const used=new Set(),worlds=new Set(),legs=new Set(),spare=["predator","reactor","hex","smoke","dive","portal","volt","toxic","rift","magma","frost","gravity","dawn"];
  for(const a of [...list].sort((p,q)=>q.id-p.id)){
   let items=find(a);const leg=cast(a,items,legs);legs.add(leg);
@@ -46,7 +46,7 @@ function assign(list){
   if(!items.length){const r=ac8Rank(a);items=[RANK[r]||{src:(ac19ImageList(a)[0]||"./assets/icon-512.png"),h:345,w:1120,hh:630,ang:null}]}
   used.add(items[0].label||items[0].src);
   const preds=Object.values(APEX.seasons(a)).filter(x=>x.kind==="predator").length;
-  const world=[FX.pick(items[0]),...(preds>2?["predator"]:[]),...items.slice(1).map(FX.pick),...spare].find(w=>!worlds.has(w))||FX.pick(items[0]);worlds.add(world);
+  const eve=AC_SALE.on(),world=[...(eve?a.id===dear[0]?["frost"]:a.id===dear[1]?["rift"]:[]:[]),FX.pick(items[0]),...(preds>2?["predator"]:[]),...items.slice(1).map(FX.pick),...spare].find(w=>!worlds.has(w)&&!(eve&&w==="frost"&&a.id!==dear[0]))||FX.pick(items[0]);worlds.add(world);
   looks.set(Number(a.id),{all:items,items,world,leg,gold:rich.has(Number(a.id)),also:APEX.not(a),melee:items.filter(x=>x.group&&x.group!=="shards")});
  }
 }
@@ -89,7 +89,7 @@ window.acCardHtml=function(a){
  return `<article class="acard bn live-account-card ${trim}" data-account-id="${id}" tabindex="0" style="view-transition-name:b${id}" aria-label="View ${e(a.title)}, ${money(a.price)}">`+
  `<div class="bn-frame"><div class="bn-pic">${gold?'<div class="bn-fan" aria-hidden="true"></div>':""}<img class="bn-leg" src="${legSrc(L.leg,!gold)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="bn-shade"></div><div class="band-art" aria-hidden="true"></div></div>${lead?`<span class="lead">${lead}</span>`:""}${APEX.video(a)?'<span class="bn-vid">Video</span>':""}${acSeasonList(a,gold?6:3)}</div>`+
  `<div class="bn-in"><h2>${e(l[0]||"Apex account")}${l[1]?`<small${/master/i.test(l[1])&&!/pred/i.test(l[1])?' class="ms"':""}>${e(l.slice(1).join(" "))}</small>`:""}</h2>${acTracks(a,gold?5:3)}`+
- `<div class="acard-buy"><span class="acard-price">${money(a.price)}</span><button type="button" class="go live-buy" data-buy-id="${id}">${gold?"Buy account":"Buy"}</button></div></div></article>`;
+ `<div class="acard-buy"><span class="acard-price">${AC_SALE.price(a)}</span><button type="button" class="go live-buy" data-buy-id="${id}">${gold?"Buy account":"Buy"}</button></div></div></article>`;
 };
 function hang(){
  if(document.body.classList.contains("few"))return;
@@ -154,10 +154,10 @@ function make(a,i){
  const trim=L.gold?"#f0bf55":kinds.includes("predator")?"#e3242f":kinds.length?"#a65cf0":"#8a93a6",fan=L.melee.length>5?L.melee.slice(0,12):[],rk=l[1]?` class="rk${/master/i.test(l[1])&&!/pred/i.test(l[1])?" ms":""}"`:"";
  el.className="lp";el.style.setProperty("--trim",trim);
  el.innerHTML=`<div class="lp-cut"><img class="lp-map" src="${FX.mapSrc(L.world,LITE&&i)}" alt="" decoding="async" onerror="this.onerror=null;this.src='./assets/olympus.webp'">${fan.map(f=>`<img class="lp-fan" src="${LITE?SM(f.src):f.src}" alt="" decoding="async">`).join("")}<img class="lp-leg" src="${legSrc(L.leg)}" alt="" decoding="async" onerror="this.style.display='none'"><img class="lp-item" src="${LITE&&i?SM(L.items[0].src):L.items[0].src}" alt="" decoding="async" onerror="this.style.display='none'"><i class="lp-low"></i><i class="lp-side"></i><i class="lp-dim"></i>`+
- `<button class="lp-hit" type="button" aria-expanded="false" aria-label="${e(a.title)}, ${money(a.price)}"><span class="lp-tag"><b>${money(a.price)}</b><strong>${e(l[0]||"Apex account")}</strong>${l[1]?`<em${rk}>${e(l.slice(1).join(" "))}</em>`:""}</span></button></div><i class="lp-edge"></i>`+
+ `<button class="lp-hit" type="button" aria-expanded="false" aria-label="${e(a.title)}, ${money(a.price)}"><span class="lp-tag"><b>${AC_SALE.price(a)}</b><strong>${e(l[0]||"Apex account")}</strong>${l[1]?`<em${rk}>${e(l.slice(1).join(" "))}</em>`:""}</span></button></div><i class="lp-edge"></i>`+
  `<div class="pick lp-info" aria-hidden="true"><p class="pick-code">${code?`#${code}`:""}${lead?` <b>${lead}</b>`:""}</p><h2 class="pick-title">${l.slice(0,2).map((t,n)=>`<span${n?rk:""}>${e(t)}</span>`).join("")}</h2><div class="pick-seas">${acSeasonList(a,3)}</div><div class="pick-tracks">${acTracks(a,4)}</div>`+
  (own.length>1?`<ul class="pick-own">${own.slice(0,own.length>6?5:6).map((x,n)=>`<li><button type="button" data-n="${n}" aria-pressed="${!n}" aria-label="Show ${e(x.label)}" title="${e(x.label)}"><img src="${SM(x.src)}" alt="" loading="lazy" decoding="async"></button></li>`).join("")}${own.length>6?`<li><button type="button" data-all aria-label="See everything on this account">+${own.length-5}</button></li>`:""}</ul>`:"")+
- `<div class="pick-works">${acWorks(a)}</div><p class="lp-price">${money(a.price)}</p><div class="pick-buy"><button class="go" data-buy type="button">Buy account</button>${v?'<button class="go quiet" data-video type="button">Watch video</button>':""}<button class="go quiet" data-more type="button">Details</button></div></div>`;
+ `<div class="pick-works">${acWorks(a)}</div><p class="lp-price">${AC_SALE.price(a)}</p><div class="pick-buy"><button class="go" data-buy type="button">Buy account</button>${v?'<button class="go quiet" data-video type="button">Watch video</button>':""}<button class="go quiet" data-more type="button">Details</button></div></div>`;
  row.append(el);const q=s=>el.querySelector(s),p={a,L,el,v,own,cut:q(".lp-cut"),map:q(".lp-map"),leg:q(".lp-leg"),item:q(".lp-item"),low:q(".lp-low"),side:q(".lp-side"),dim:q(".lp-dim"),hit:q(".lp-hit"),tag:q(".lp-tag"),edge:q(".lp-edge"),info:q(".lp-info"),it:L.items[0],fan:fan.map((it,n)=>({it,im:el.querySelectorAll(".lp-fan")[n],v:it===L.items[0]?0:1})),o:i?0:.0001,vel:0,hov:0,q:1,s:0};
  p.hit.onclick=()=>{if(held){held=0;return}i===cur?openAccountDetails(a.id):choose(i)};
  p.hit.onpointerdown=ev=>{held=0;if(i!==cur||ev.button||PH)return;press=ev.timeStamp;wake()};

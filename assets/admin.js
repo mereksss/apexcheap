@@ -12,7 +12,7 @@ async function call(method,path,body){const h={Authorization:"Basic "+key};let b
  let d={};try{d=await r.json()}catch(e){}if(r.status===401)throw Object.assign(Error("Wrong username or password."),{auth:true});
  if(!r.ok)throw Error(typeof d.detail==="string"?d.detail:r.status===422?"One of the fields is not right. Check the number fields.":"The server refused this ("+r.status+").");return d}
 const body=(a,over)=>{const o={title:a.title,price:Number(a.price)||0,level:a.level??null,mythics:Number(a.mythics)||0,ranks:a.ranks||"",platform:a.platform||"",details:a.details||"",image_url:a.image_url||"",showcase_url:a.showcase_url||"",status:a.status||"available",...over};return o};
-async function load(){const d=await call("GET","/api/admin/accounts");all=(Array.isArray(d)?d:d.accounts||[]).sort((a,b)=>(b.status==="available")-(a.status==="available")||Number(code(b))-Number(code(a))||b.id-a.id);draw();codes()}
+async function load(){const d=await call("GET","/api/admin/accounts");all=(Array.isArray(d)?d:d.accounts||[]).sort((a,b)=>(b.status==="available")-(a.status==="available")||Number(code(b))-Number(code(a))||b.id-a.id);draw();codes();sale()}
 
 /* ---------- what differs from the Discord shop, read on 26 December 2026. Each line shows only while the shop still has the old value ---------- */
 const V={"0024":"PHthLgC1wuE","0028":"MDmG21rIdok"},SOLD=["0023","0025","0027","0030","0031","0032","0033","0034"],PRICE={"0024":[500,250],"0028":[385,204]};
@@ -34,6 +34,15 @@ async function runPlan(b){const on=[...$("plan").querySelectorAll("input:checked
 
 /* ---------- list ---------- */
 function draw(){drawPlan();$("list").innerHTML=all.length?all.map(a=>`<article class="acc${a.status==="available"?"":" off"}">${a.image_url?`<img src="${esc(pic(a.image_url))}" alt="" loading="lazy">`:'<span class="noimg"></span>'}<div><b>${esc(a.title)}</b><p>${[a.showcase_url?"Has a video":"No video",a.level?"level "+Number(a.level).toLocaleString("en-US"):"",a.platform].filter(Boolean).map(esc).join(", ")}</p></div><span class="cost">${usd(a.price)}</span><div class="do">${Object.keys(STATE).map(s=>`<button type="button" class="chip${a.status===s?" on":""}" data-state="${s}" data-id="${a.id}" aria-pressed="${a.status===s}">${STATE[s]}</button>`).join("")}<button type="button" class="chip" data-edit="${a.id}">Edit</button></div></article>`).join(""):'<p class="none">No accounts yet. Press Add account.</p>'}
+
+/* ---------- New Year sale: the normal prices stay as they are, this only sets the percent ---------- */
+async function sale(){let d;try{d=await call("GET","/api/admin/sale")}catch(e){$("sale").hidden=true;return}const over=Date.parse(d.now)>=Date.parse(d.ends);$("sale").hidden=over;if(over)return;
+ $("saleSay").textContent=`It ends by itself on ${new Date(d.ends).toLocaleString("en-GB",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}, your time. Your normal prices are not changed. Custom build items have 40% to 60% off, one of five has 20% to 35%, and coins, shards and the base account have 20%.`;
+ const F=$("saleForm").elements;F.on.checked=d.wanted;$("saleList").innerHTML=d.accounts.map(a=>`<li><b>${esc(a.title)}</b><label><input name="off" data-code="${esc(a.code)}" inputmode="numeric" maxlength="2" value="${a.off}" aria-label="Percent off for #${esc(a.code)}"> % off</label><span data-was="${a.was}">${usd(a.was)} becomes ${usd(cutTo(a.was,a.off))}</span></li>`).join("")}
+const cutTo=(w,o)=>o>0?Math.max(1,Math.floor(w*(100-o)/100+1e-9)):w;
+document.addEventListener("input",e=>{if(e.target.name!=="off")return;const s=e.target.closest("li").querySelector("span"),o=Number(e.target.value);s.textContent=/^\d{1,2}$/.test(e.target.value)&&o<=80?`${usd(+s.dataset.was)} becomes ${usd(cutTo(+s.dataset.was,o))}`:"Use 0 to 80"});
+document.addEventListener("submit",async e=>{if(e.target.id!=="saleForm")return;e.preventDefault();const b=e.target.querySelector("button"),A={};for(const i of e.target.querySelectorAll("[data-code]")){if(!/^\d{1,2}$/.test(i.value.trim())||+i.value>80)return toast("Use a percent from 0 to 80.");A[i.dataset.code]=+i.value}
+ b.disabled=true;try{await call("PUT","/api/admin/sale",{on:e.target.elements.on.checked,accounts:A});toast(e.target.elements.on.checked?"Saved. The sale is on.":"Saved. The sale is off.");await sale()}catch(x){x.auth?leave(x.message):toast(x.message)}finally{b.disabled=false}});
 
 /* ---------- promo codes: who gets what ---------- */
 let promo=null;const cash=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});

@@ -36,3 +36,6 @@ footer{margin-top:clamp(64px,9vw,110px);padding:26px 0 44px;border-top:1px solid
 .film.still{aspect-ratio:1200/630;clip-path:none}main section>.say+.rows{margin-top:22px}
 @media(min-width:861px){.looms article:only-child{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;padding:34px 0}.looms article:only-child img{height:320px}.looms article:only-child h3{margin-top:0;font-size:32px}}
 @media(max-width:560px){.top nav{gap:16px}.top nav a{font-size:16px;letter-spacing:-.01em}}
+.drop{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 20px;text-align:center;text-decoration:none;font-weight:650;background:linear-gradient(90deg,#15080b,#7a1420 50%,#15080b)}.rows s,dd s{margin-right:.45em;font-size:.72em;font-weight:500;color:var(--soft);text-decoration-color:var(--red)}
+main .howto{margin-top:34px}.howto ol{list-style:decimal;padding-left:1.3em}.howto .guide ol{padding:0;list-style:none}
+.lead.pay-lead{padding-top:34px}.pay-lead .say{margin-top:10px}main .pay-lead+.howto{margin-top:22px;padding-top:0}
