@@ -57,7 +57,7 @@ void main(){vec2 u=(vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)-C)/F;lo=1.-S(.6,4.1,
    gl.uniform1i(u.M,0);gl.uniform1i(u.N,1);gl.uniform2f(u.R,W,H);gl.uniform2f(u.C,cx*sc,cy*sc);gl.uniform1f(u.F,fs*sc);cx>w*.55?gl.uniform2f(u.E,.27,.42):gl.uniform2f(u.E,-.05,.04);gl.uniform2f(u.Q,k/mw,k/mh);this.g=[cx,cy,fs]},
   draw(T,P,lights){const l=new Float32Array(12),k=new Float32Array(9);lights.slice(-3).forEach((o,i)=>{l.set([(o.x-this.g[0])/this.g[2],(o.y-this.g[1])/this.g[2],o.v,0],i*4);k.set(o.c,i*3)});gl.uniform1f(u.T,T);gl.uniform1f(u.P,P);gl.uniform4fv(u.L,l);gl.uniform3fv(u.K,k);gl.drawArrays(gl.TRIANGLES,0,3)},
   clear(){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}}}
-const LX=0.582,LY=0.140;
+const LX=0.580,LY=0.191;
 function night(){const sec=document.getElementById("newyear");if(!sec)return;const fog=smoke(sec.querySelector(".ny-smoke")),squad=sec.querySelector(".ny-squad");const cv=sec.querySelector("canvas"),g=cv.getContext("2d");if(!g)return;
  const R=Math,MAX=PH?620:1300,X=new Float32Array(MAX),Y=new Float32Array(MAX),VX=new Float32Array(MAX),VY=new Float32Array(MAX),TX=new Float32Array(MAX),TY=new Float32Array(MAX),A=new Float32Array(MAX),L=new Float32Array(MAX),K=new Uint8Array(MAX),M=new Uint8Array(MAX);
  let W=0,Hh=0,next=0,raf=0,last=0,seen=false,plan=0,pts=[],rockets=[],gm=null,hit=-1,cans=[],glow=[],from=0;const LIT=[[1,.74,.42],[1,.42,.32],[.45,.68,1]];
