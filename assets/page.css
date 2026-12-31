@@ -40,3 +40,7 @@ footer{margin-top:clamp(64px,9vw,110px);padding:26px 0 44px;border-top:1px solid
 main .howto{margin-top:34px}.howto ol{list-style:decimal;padding-left:1.3em}.howto .guide ol{padding:0;list-style:none}
 .lead.pay-lead{padding-top:34px}.pay-lead .say{margin-top:10px}main .pay-lead+.howto{margin-top:22px;padding-top:0}
 @media(max-width:700px){.pay-lead .say{display:none}.lead.pay-lead{padding-top:18px}main .pay-lead+.howto{margin-top:12px}}
+
+/* follow us */
+.soc{display:flex;flex-wrap:wrap;gap:10px}.soc a{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(226,198,142,.28);background:rgba(255,255,255,.03);color:#f5f0e7;transition:color .2s,border-color .2s,background-color .2s}.soc a:hover{color:#16130c;background:#e2c68e;border-color:#e2c68e}.soc svg{width:21px;height:21px;fill:currentColor}.soc a:focus-visible{outline:3px solid #dcb974;outline-offset:2px}
+footer .soc{margin:18px 0 20px}
