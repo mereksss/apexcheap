@@ -18,7 +18,8 @@ function seasons(a){
  return out;
 }
 const PLAT={pc:/\bpc\b|\bea\b|steam/i,playstation:/psn|playstation|ps[45]/i,xbox:/xbox/i,switch:/switch|nintendo/i};
-function runsOn(a,p){if(!p)return true;const t=String(a.platform||"");if(!t||/any/i.test(t))return true;return t.split(/·|,/).some(x=>PLAT[p].test(x)&&!/not\s+link/i.test(x))}
+/* the owner, 31 December 2026: every account works on every platform */
+function runsOn(){return true}
 const num=s=>{const m=String(s||"").match(/([\d,.]+)\s*([kKmM]?)/);return m?Number(m[1].replace(/,/g,""))*({k:1e3,m:1e6}[m[2].toLowerCase()]||1):0};
 function kills(a){try{const n=num(window.ac15ExtractStats(a).kills);return n<100?0:n}catch(e){return 0}}
 /* stat trackers, read from the listing text */

@@ -20,7 +20,7 @@ function html(s={}){say=s.text||null;const fast=s.build?"Instant order":"Instant
 const val=(r,n)=>{const i=r.querySelector(`input[name=${n}]:checked`);return i?i.value:""};
 function read(root){const r=root.querySelector(".pk")||root;const w=val(r,"pk-method");if(w!=="crypto"&&w)return{method:w,coin:""};const c=val(r,"pk-coin"),n=val(r,"pk-net");return{method:"crypto",coin:NET[c]?(n?c+"_"+n:""):c,half:NET[c]&&!n?c:""}}
 /* the guide loads only when somebody asks for it */
-let gd=null;const V="?v=670",loadGuide=()=>gd||(gd=new Promise((ok,no)=>{if(window.AC_GUIDE)return ok();const c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href="./assets/guide.css"+V;s.src="./assets/guide.js"+V;let n=0;const y=()=>++n===2&&ok(),x=()=>{gd=null;c.remove();s.remove();no()};c.onload=s.onload=y;c.onerror=s.onerror=x;document.head.append(c,s)}));
+let gd=null;const V="?v=680",loadGuide=()=>gd||(gd=new Promise((ok,no)=>{if(window.AC_GUIDE)return ok();const c=document.createElement("link"),s=document.createElement("script");c.rel="stylesheet";c.href="./assets/guide.css"+V;s.src="./assets/guide.js"+V;let n=0;const y=()=>++n===2&&ok(),x=()=>{gd=null;c.remove();s.remove();no()};c.onload=s.onload=y;c.onerror=s.onerror=x;document.head.append(c,s)}));
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-how]");if(!b)return;e.preventDefault();loadGuide().then(()=>window.AC_GUIDE.open(b.dataset.how),()=>{location.href="./how-to-pay.html#"+b.dataset.how})});
 /* "" when the choice is complete, otherwise what is still missing */
 function miss(root){const s=read(root);if(s.method==="paypal")return"PayPal orders are made on our Discord. Use the Discord button above.";if(s.method==="skrill"||s.coin)return"";const w=root.querySelector(s.half?"[name=pk-net]":"[name=pk-coin]");if(w)w.focus();return s.half?`Choose the network for ${s.half}.`:"Choose a coin."}
@@ -36,7 +36,7 @@ function of(p={}){const k=p.type==="skrill",coin=String(p.currency||""),c=COIN.f
 const US={BTC:"Bitcoin",ETH:"Ethereum",LTC:"Litecoin",SOL:"Solana",USDC:"USDC",USDT:"USDT"};
 /* the amount in the coin itself, at the price of this minute, with a code to scan. Without a live price the dollar amount stays as it was */
 const DIG={BTC:6,ETH:5,LTC:4,SOL:4,USDC:2,USDT:2},URI={BTC:"bitcoin",LTC:"litecoin"};let qrJs=null;
-const qr=()=>qrJs||(qrJs=new Promise((ok,no)=>{if(window.AC_QR)return ok();const s=document.createElement("script");s.src="./assets/qr.js?v=670";s.onload=()=>ok();s.onerror=()=>{qrJs=null;no()};document.head.append(s)}));
+const qr=()=>qrJs||(qrJs=new Promise((ok,no)=>{if(window.AC_QR)return ok();const s=document.createElement("script");s.src="./assets/qr.js?v=680";s.onload=()=>ok();s.onerror=()=>{qrJs=null;no()};document.head.append(s)}));
 if(window.customElements&&!customElements.get("ac-coin"))customElements.define("ac-coin",class extends HTMLElement{
  connectedCallback(){if(this.t)return;this.usd=Number(this.getAttribute("usd"));this.coin=this.getAttribute("coin");this.to=this.getAttribute("to");if(!(this.usd>0)||!DIG[this.coin]||!this.to)return;
   this.innerHTML=`<div class="cn-q" role="img" aria-label="Code to scan with your wallet app"></div><div class="cn-a"><small>Send this amount</small><b></b><p></p><div><button type="button" class="chip">Copy amount</button><a class="chip" hidden>Open in your wallet</a></div></div>`;

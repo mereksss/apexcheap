@@ -6,7 +6,7 @@ const box=document.getElementById("mains");if(!box||!window.AC_MAINS)return;
 const D=window.AC_MAINS;for(const l in D)D[l].items=D[l].items.filter(x=>x[3]!=="rare");const {ART,PW,arrive,FACE,legSrc,legName,LITE,SM,fit,isGun,still}=AC,$=s=>box.querySelector(s),R=Math,ALL=Object.keys(D),usd=n=>"$"+R.round(n).toLocaleString("en-US");
 const API="https://apexcheap-backend-production.up.railway.app";
 const stage=$(".mn-stage"),legs=$(".mn-legs"),things=$(".mn-things"),slots=$(".mn-slots"),roster=$(".mn-roster"),bg=$(".mn-bg");
-const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=670`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
+const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=680`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
 const PH=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches;let cur="",base=25,live=new Map(),shown=25,near=false,on={},leg=null,raf=0,last=0;
 try{const s=localStorage.getItem("ac_main");if(D[s])cur=s}catch(e){}
 const first=l=>{const i=D[l].items;return(i.find(x=>x[3]==="heirloom")||i.find(x=>x[3]==="uni")||i[0])[1]};
