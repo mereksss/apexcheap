@@ -542,7 +542,7 @@ body::before{background:linear-gradient(oklch(.13 .014 258/.72),oklch(.13 .014 2
 
 /* =============== v8: abilities, mythic wall, gold banners =============== */
 .ac-brand-mark,.brand-mark,.logo-mark{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:auto!important;height:auto!important;overflow:visible!important}
-.ac-brand-mark img{width:58px!important;height:44px!important;object-fit:contain!important;border-radius:0!important;background:none!important;display:block}
+.ac-brand-mark img{width:48px!important;height:48px!important;object-fit:contain!important;border-radius:0!important;background:none!important;display:block}
 .ac-nav a{font-size:17px}
 .stage-items .st-fan{position:absolute;left:0;top:0;max-width:none;z-index:0;will-change:transform;filter:brightness(.92) drop-shadow(0 8px 12px oklch(.06 .01 258/.7))}
 .stage-items .st-leg,.stage-items .st-item{will-change:transform}
@@ -608,7 +608,7 @@ body::before{background:linear-gradient(oklch(.13 .014 258/.72),oklch(.13 .014 2
  .pick-buy .go{font-size:17px;min-height:52px}.rail button b{font-size:14.5px}
 }
 @media(max-width:760px){
- .ac-brand-mark img{width:50px!important;height:38px!important}
+ .ac-brand-mark img{width:42px!important;height:42px!important}
  .inventory .live-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .acard.gold .bn-pic{min-height:min(104vw,480px)}.acard.bn.gold h2{font-size:32px}.acard.gold .bn-in .tracks{display:grid;grid-template-columns:repeat(3,auto)}.acard.gold .bn-in .tracks div:nth-child(n+4){display:none}
  .acard.gold .bn-in .acard-buy{flex-direction:row;align-items:center}.acard.gold .acard-price{font-size:42px}
