@@ -1,7 +1,7 @@
 /* Shop filters, picture categories, and the full account view. */
 (()=>{
 "use strict";
-const $=id=>document.getElementById(id),R=Math,E=marketEscape,{ART,look,money,lines,turn,box,still,FACE,legSrc,legName,face,fit,isGun,PW,arrive,LITE,SM}=AC;
+const $=id=>document.getElementById(id),R=Math,E=marketEscape,{ART,look,money,lines,turn,box,still,FACE,legSrc,legName,face,fit,isGun,PW,arrive,LITE,SM}=AC,legH=l=>`./assets/legends/${l}-h${LITE?"s":""}.webp`;
 const LEG={raptor:"Raptor's Claw",shards:"Shards",bangalore:"Bangalore",horizon:"Horizon",wraith:"Wraith",valkyrie:"Valkyrie",bloodhound:"Bloodhound",lifeline:"Lifeline",pathfinder:"Pathfinder",octane:"Octane",mirage:"Mirage",caustic:"Caustic",gibraltar:"Gibraltar",revenant:"Revenant",rampart:"Rampart",wattson:"Wattson",crypto:"Crypto",loba:"Loba",seer:"Seer",ash:"Ash",fuse:"Fuse",buster:"Buster Sword"};
 let list=[],own="",season=0,price="",plat="";
 const has=(a,g)=>{const L=look(a.id);return L.all.some(x=>x.group===g)||L.also.includes(g)};
@@ -63,7 +63,7 @@ function place(it){
 /* the Legend in the scene: comes in with the ability on their Q, and can use it again */
 let leg=null,base=null,move=null,arf=0,alast=0,later=0;
 function layLeg(im,l){
- const o=insp.getBoundingClientRect(),g=room(),slim=innerWidth<=760||innerWidth<innerHeight*.9,H=slim?g.height*1.25:R.min(o.height*1.02,o.width*.66),k=H/630,x=(g.left-o.left)+g.width*(slim?.5:.76)-(FACE[l][0]*.6+224)*k,y=slim?g.top-o.top-g.height*.12:o.height*.035;
+ const o=insp.getBoundingClientRect(),g=room(),slim=innerWidth<=760||innerWidth<innerHeight*.9,H=slim?g.height*1.25:R.min(o.height*1.30,o.width*.82),k=H/630,x=(g.left-o.left)+g.width*(slim?.5:.76)-(FACE[l][0]*.6+224)*k,y=slim?g.top-o.top-g.height*.12:R.min(o.height*.02,o.height*.27-FACE[l][1]*k);
  im.style.width=1120*k+"px";im.style.height=H+"px";im.style.left=x+"px";im.style.top=y+"px";return{leg:l,w:1120*k,h:H,x:x+560*k,y:y+H/2};
 }
 function drawLeg(){
@@ -78,7 +78,7 @@ function legend(l){
  if(leg&&leg.l===l)return;const old=leg;leg=null;
  [...legBox.children].forEach(x=>{if(x.dataset.out)return;x.dataset.out=1;if(still){x.remove();return}x.animate([{opacity:getComputedStyle(x).opacity,translate:"0 0"},{opacity:0,translate:"-5% 0"}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>x.remove(),()=>x.remove())});
  const b=$("spQ");b.hidden=!l;if(!l)return;b.querySelector("span").textContent=PW[l][4];b.querySelector("i").style.setProperty("--ic",`url("${new URL(`./assets/abilities/${l}.svg`,location.href).href}")`);b.title=`${legName(l)}'s ability`;
- const im=new Image();im.alt="";im.dataset.l=l;im.onerror=()=>{im.remove();if(leg&&leg.im===im)leg.q=1};im.src=legSrc(l);const e=layLeg(im,l);legBox.append(im);leg={l,im,e,q:still||PH?1:0,d:PW[l][3]>7?2.1:1.5};if(!still&&!PH)im.style.opacity=0;run();
+ const im=new Image();im.alt="";im.dataset.l=l;im.onerror=()=>{im.remove();if(leg&&leg.im===im)leg.q=1};im.src=legH(l);const e=layLeg(im,l);legBox.append(im);leg={l,im,e,q:still||PH?1:0,d:PW[l][3]>7?2.1:1.5};if(!still&&!PH)im.style.opacity=0;run();
 }
 function useQ(){if(still||!leg||leg.q<1)return;leg.q=0;leg.again=true;run()}
 /* the item in front */
@@ -109,7 +109,7 @@ function put(i,d){
  strip.querySelectorAll("button").forEach((b,k)=>{b.setAttribute("aria-pressed",String(k===i));if(k===i){const l=b.offsetLeft-strip.clientWidth/2+b.offsetWidth/2;if(strip.scrollWidth>strip.clientWidth+4)strip.scrollTo({left:l,behavior:still||!d?"auto":"smooth"})}});
  $("inspectTabs").querySelectorAll("[data-i]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.i)===i)));
  /* have the next one ready before its turn */
- const lp=loop(),nx=items[lp.includes(i)?lp[(lp.indexOf(i)+1)%lp.length]:(i+1)%items.length];if(nx&&nx!==it){new Image().src=nx.src;const l=about(nx).leg;if(l)new Image().src=legSrc(l)}
+ const lp=loop(),nx=items[lp.includes(i)?lp[(lp.indexOf(i)+1)%lp.length]:(i+1)%items.length];if(nx&&nx!==it){new Image().src=nx.src;const l=about(nx).leg;if(l)new Image().src=legH(l)}
 }
 const calm=it=>gunny(it)||it.sort==="H"?0:.2;
 const pause=x=>{insp.classList.toggle("paused",x);$("spPlay").setAttribute("aria-label",x?"Play":"Pause")};

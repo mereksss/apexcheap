@@ -1098,6 +1098,19 @@ body::before{background:linear-gradient(rgba(8,9,12,.86),rgba(8,9,12,.95) 60%,#0
 .go:disabled{background:none;box-shadow:inset 0 0 0 1px var(--hair2);clip-path:none!important;color:var(--soft);cursor:default}
 @media(max-width:760px){.gone-note{flex:1;margin:0;padding:8px 12px;font-size:14.5px;line-height:1.3}}
 
+/* an account with a crown of heirlooms */
+.lp-aura{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity;background:radial-gradient(closest-side,oklch(.86 .13 62/.92),oklch(.66 .19 42/.72) 17%,oklch(.48 .19 29/.58) 38%,oklch(.28 .11 24/.46) 64%,transparent)}
+.lp.crown .lp-cut{background:oklch(.10 .012 258)}.lp.crown .lp-map{opacity:.34}
+body:not(.x) .lp.crown .lp-low{background:linear-gradient(oklch(.10 .012 258/.72),transparent 20%,transparent 50%,oklch(.10 .014 20/.66) 73%,oklch(.10 .012 258/.98) 94%)}
+body:not(.x) .tall .lp.crown .lp-low{background:linear-gradient(oklch(.10 .012 258/.6),transparent 16%,transparent 36%,oklch(.10 .014 20/.80) 53%,oklch(.10 .012 258/.98) 66%)}
+/* one left edge for the whole page */
+@media(min-width:761px){.mn-top,.mn-copy,.mn-ros,.mains{--mn:var(--pad)}}
+.ny-smoke{-webkit-mask-image:linear-gradient(transparent 1%,#000 20%);mask-image:linear-gradient(transparent 1%,#000 20%)}
+/* the details window: the same light behind the Legend */
+.sp .fx-world.in{opacity:.42}
+.sp-legs:not(.sp-light)::before{content:"";position:absolute;inset:0;background:radial-gradient(34% 62% at 81% 30%,oklch(.72 .16 52/.72),oklch(.50 .19 32/.55) 34%,oklch(.30 .12 25/.38) 66%,transparent)}
+@media(max-width:760px),(max-aspect-ratio:9/10){.sp-legs:not(.sp-light)::before{background:radial-gradient(80% 34% at 50% 26%,oklch(.70 .16 52/.66),oklch(.48 .18 32/.5) 40%,oklch(.28 .11 25/.34) 70%,transparent)}}
+
 /* ================= v470: promo codes, real counters ================= */
 html.pc-open{overflow:hidden}
 .promo{position:fixed;inset:0;width:min(1120px,calc(100vw - 48px));max-width:none;height:fit-content;max-height:min(900px,calc(100dvh - 48px));margin:auto;padding:clamp(26px,3vw,44px);border:0;overflow:auto;overscroll-behavior:contain;color:#f4efe6;background:linear-gradient(90deg,rgba(10,11,14,.97) 30%,rgba(10,11,14,.8)),url("./maps/storm-point-s.webp") 60% 40%/cover #0a0b0e;box-shadow:0 0 0 1px rgba(226,198,142,.32),0 40px 120px rgba(0,0,0,.7)}.promo:not([open]){display:none}.promo::backdrop{background:rgba(4,5,7,.8)}
