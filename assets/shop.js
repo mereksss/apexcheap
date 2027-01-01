@@ -157,7 +157,7 @@ function show(a){
 }
 /* video window: the account's own video, or the item in the game */
 const tv=$("tv");let before=null,was=false;
-function play(v,title){
+function play(v,title){if(window.PULSE)PULSE("video",(String(title).match(/#\d{2,6}/)||[""])[0]);
  before=document.activeElement;was=insp.classList.contains("paused");pause(true);$("tvTitle").textContent=title;$("tvOut").href=v.url;$("tvOut").textContent=v.yt?"Open on YouTube":"Open in a new tab";const box=$("tvBox");box.replaceChildren();
  if(v.yt){const f=document.createElement("iframe");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.title=title;f.src=`https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1${v.at?`&start=${v.at}`:""}`;box.append(f)}
  else{const m=document.createElement("video");m.src=v.file;m.controls=true;m.autoplay=true;m.playsInline=true;box.append(m)}
