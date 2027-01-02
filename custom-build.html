@@ -20,10 +20,11 @@
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>for(const n of["pagereveal","pageswap"])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of[v.ready,v.finished])p.catch(()=>{})})</script>
 <link rel="preconnect" href="https://apexcheap-backend-production.up.railway.app" crossorigin>
-<link rel="stylesheet" href="./assets/build.css?v=710">
-<link rel="stylesheet" href="./assets/pick.css?v=710">
-<link rel="stylesheet" href="./assets/sale.css?v=710">
-<script src="./assets/pulse.js?v=710"></script><script src="./assets/sale.js?v=710"></script>
+<link rel="stylesheet" href="./assets/build.css?v=730">
+<link rel="stylesheet" href="./assets/pick.css?v=730">
+<link rel="stylesheet" href="./assets/sale.css?v=730">
+<link rel="stylesheet" href="./assets/made.css?v=730">
+<script src="./assets/pulse.js?v=730"></script><script src="./assets/sale.js?v=730"></script>
 </head>
 <body>
 <a class="skip" href="#rack">Skip to the items</a>
@@ -50,6 +51,7 @@
     <div class="plate">
       <h1 class="title" id="title">Build your account</h1>
       <p class="lead" id="lead">Pick what it should have. We find it and send you a price. You pay nothing until you accept.</p>
+      <button class="how-link" type="button" data-made="open">How is it made?</button>
       <ul class="ranks" id="benchRanks" aria-label="Ranks"></ul>
     </div>
     <div class="till">
@@ -72,16 +74,30 @@
     <div class="shelf" id="shelf" role="tabpanel" tabindex="-1"></div>
   </section>
 </main>
+<section class="made" id="made" aria-labelledby="madeTitle"><div class="md-in">
+  <div class="md-stage" aria-hidden="true"><canvas></canvas></div>
+  <div class="md-copy"><h2 id="madeTitle">How your account is made</h2>
+    <ol class="md-steps">
+      <li class="on"><button type="button"><b>A real account</b><span><i>We start with an existing Apex account. It's the base for your build.</i></span></button></li>
+      <li><button type="button"><b>Your items</b><span><i>We buy what you picked and add it to that account.</i></span></button></li>
+      <li><button type="button"><b>Our part</b><span><i>How we do it stays in the box. It takes from 10 minutes to 8 hours, and you see the time before you pay.</i></span></button></li>
+      <li><button type="button"><b>Your account</b><span><i>You get full access. The login and all details go to your email as soon as it's ready.</i></span></button></li>
+    </ol>
+    <div class="md-act"><a class="go" href="#rack" data-made="done">Pick your items</a><button class="md-again" type="button">Watch again</button></div></div>
+  <div class="md-bars"><button type="button" aria-label="A real account"><i></i></button><button type="button" aria-label="Your items"><i></i></button><button type="button" aria-label="Our part"><i></i></button><button type="button" aria-label="Your account"><i></i></button></div>
+  <div class="md-mail" aria-hidden="true"><img src="./assets/icon-cube-96.png" alt="" width="44" height="44" loading="lazy"><b>APEXCHEAP</b><time>now</time><p>Your account is ready. Login inside.</p></div>
+</div></section>
 <div class="dock" id="dock"><button class="dock-list" id="dockList" type="button"><b id="dockPrice"></b><span id="dockCount"></span></button><button class="wipe" id="dockWipe" type="button" data-wipe="1" hidden aria-label="Clear build, hold"><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Clear</b></span></button><button class="go" id="dockSend" type="button">Send request</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><p></p><button type="button">Undo</button></div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-in" id="sheetIn"></div></dialog>
 <noscript><p class="nojs">This page needs JavaScript. You can also order on <a href="https://discord.gg/apexcheap">Discord</a>.</p></noscript>
-<script src="./assets/flow.js?v=710"></script>
-<script defer src="./assets/live.js?v=710"></script>
-<script src="./assets/catalog.js?v=710"></script>
-<script src="./assets/apex.js?v=710"></script>
-<script src="./assets/d3.js?v=710"></script><script src="./assets/mesh.js?v=710"></script><script src="./assets/rx.js?v=710"></script><script src="./assets/real.js?v=710"></script><script src="./assets/act.js?v=710"></script><script src="./assets/turn.js?v=710"></script><script src="./assets/pile.js?v=710"></script><script src="./assets/scene.js?v=710"></script>
-<script src="./assets/pick.js?v=710"></script>
-<script src="./assets/build.js?v=710"></script>
+<script src="./assets/flow.js?v=730"></script>
+<script defer src="./assets/live.js?v=730"></script>
+<script src="./assets/catalog.js?v=730"></script>
+<script src="./assets/apex.js?v=730"></script>
+<script src="./assets/d3.js?v=730"></script><script src="./assets/mesh.js?v=730"></script><script src="./assets/rx.js?v=730"></script><script src="./assets/real.js?v=730"></script><script src="./assets/act.js?v=730"></script><script src="./assets/turn.js?v=730"></script><script src="./assets/pile.js?v=730"></script><script src="./assets/scene.js?v=730"></script>
+<script src="./assets/pick.js?v=730"></script>
+<script src="./assets/build.js?v=730"></script>
+<script defer src="./assets/made.js?v=730"></script>
 </body>
 </html>

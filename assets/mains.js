@@ -6,7 +6,7 @@ const box=document.getElementById("mains");if(!box||!window.AC_MAINS)return;
 const D=window.AC_MAINS;for(const l in D)D[l].items=D[l].items.filter(x=>x[3]!=="rare");const {ART,PW,arrive,FACE,legSrc,legName,LITE,SM,fit,isGun,still}=AC,$=s=>box.querySelector(s),R=Math,ALL=Object.keys(D),legH=l=>`./assets/legends/${l}-h${LITE?"s":""}.webp`,usd=n=>"$"+R.round(n).toLocaleString("en-US");
 const API="https://apexcheap-backend-production.up.railway.app";
 const stage=$(".mn-stage"),legs=$(".mn-legs"),things=$(".mn-things"),slots=$(".mn-slots"),roster=$(".mn-roster"),bg=$(".mn-bg");
-const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=710`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
+const src=a=>`./assets/${a[0]==="a"?"art":"build"}/${a.slice(2)}?v=730`,art=new Map(ART.map(x=>[x.src.split("/").pop().split("?")[0],x]));
 const PH=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches;let cur="",base=25,live=new Map(),shown=25,near=false,on={},leg=null,raf=0,last=0;
 try{const s=localStorage.getItem("ac_main");if(D[s])cur=s}catch(e){}
 const first=l=>{const i=D[l].items;return(i.find(x=>x[3]==="heirloom")||i.find(x=>x[3]==="uni")||i[0])[1]};
@@ -68,5 +68,8 @@ const go=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;g
  fetch(API+"/api/builder/pricing",{cache:"no-store"}).then(r=>r.ok?r.json():0).then(d=>{if(!d||!Array.isArray(d.items))return;live=new Map(d.items.filter(i=>i&&i.id).map(i=>[i.id,i]));if(Number(d.base_price)>=0){base=Number(d.base_price);baseWas=Number(d.base_was)||0}for(const l in on)on[l]=on[l].filter(id=>cost(D[l].items.find(x=>x[1]===id))!==null);list();total()}).catch(()=>{});
  near=true},{rootMargin:"0px 0px -25% 0px"});
 go.observe(box);
-window.MAINS={show,get cur(){return cur},get q(){return leg?leg.q:1},picks:()=>picks(cur),done(){if(leg){leg.q=1;step()}}};
+/* for the film about how it is made: this Legend with what is picked here, and a few more things people often add */
+function film(){const l=cur||"wraith",k=x=>skin(x)?"fig":"melee",P=picks(l).map(id=>D[l].items.find(x=>x[1]===id)).filter(Boolean).slice(0,3),pr=D[l].items.find(x=>x[3]==="prestige"&&!P.includes(x)),I=P.map(x=>({src:src(x[4]),kind:k(x)}));I.sort((a,b)=>(a.kind==="fig")-(b.kind==="fig"));
+ I.push({src:"./assets/art/shards-heirloom.webp",kind:"gem"});if(pr&&I.length<4)I.push({src:src(pr[4]),kind:"fig"});if(I.length<4)I.push({src:"./assets/build/m-void-disruption.webp",kind:"gun"});return{leg:l,items:I}}
+window.MAINS={film,show,get cur(){return cur},get q(){return leg?leg.q:1},picks:()=>picks(cur),done(){if(leg){leg.q=1;step()}}};
 })();
