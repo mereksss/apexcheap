@@ -2,7 +2,7 @@
    It plays by itself when it is in view, the steps jump to their place in it, and it uses what the visitor picked. */
 (()=>{"use strict";
 const box=document.getElementById("made");if(!box)return;
-const V="?v=740",$=s=>box.querySelector(s),$$=s=>[...box.querySelectorAll(s)],cv=$("canvas"),stage=$(".md-stage"),steps=$$(".md-steps li"),bars=$$(".md-bars button"),post=$(".md-post");
+const V="?v=750",$=s=>box.querySelector(s),$$=s=>[...box.querySelectorAll(s)],cv=$("canvas"),stage=$(".md-stage"),steps=$$(".md-steps li"),bars=$$(".md-bars button"),post=$(".md-post");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches,fine=matchMedia("(hover:hover)").matches;
 const narrow=matchMedia("(max-width:900px),(max-aspect-ratio:1/1)"),phone=()=>narrow.matches;
 const STEP=[0,3.85,8.05,12.35],END=17.6;

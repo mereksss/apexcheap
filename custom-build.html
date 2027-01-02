@@ -20,11 +20,11 @@
 <link rel="preload" href="./assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>for(const n of["pagereveal","pageswap"])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of[v.ready,v.finished])p.catch(()=>{})})</script>
 <link rel="preconnect" href="https://apexcheap-backend-production.up.railway.app" crossorigin>
-<link rel="stylesheet" href="./assets/build.css?v=740">
-<link rel="stylesheet" href="./assets/pick.css?v=740">
-<link rel="stylesheet" href="./assets/sale.css?v=740">
-<link rel="stylesheet" href="./assets/made.css?v=740">
-<script src="./assets/pulse.js?v=740"></script><script src="./assets/sale.js?v=740"></script>
+<link rel="stylesheet" href="./assets/build.css?v=750">
+<link rel="stylesheet" href="./assets/pick.css?v=750">
+<link rel="stylesheet" href="./assets/sale.css?v=750">
+<link rel="stylesheet" href="./assets/made.css?v=750">
+<script src="./assets/pulse.js?v=750"></script><script src="./assets/sale.js?v=750"></script>
 </head>
 <body>
 <a class="skip" href="#rack">Skip to the items</a>
@@ -38,14 +38,18 @@
 <main class="shell">
   <section class="bench" id="bench" aria-label="Your build">
     <div class="scene" id="scene" data-rank="" data-empty="1">
-      <img class="scene-map" id="sceneMap" src="./assets/maps/kings-canyon-night.webp" srcset="./assets/maps/kings-canyon-night-s.webp 960w,./assets/maps/kings-canyon-night.webp 1920w" sizes="(max-width:1020px) 300px,1920px" alt="" decoding="async">
+      <img class="scene-map" id="sceneMap" src="./assets/maps/kings-canyon-1.webp" srcset="./assets/maps/kings-canyon-1-s.webp 960w,./assets/maps/kings-canyon-1.webp 1920w" sizes="(max-width:1020px) 300px,1920px" alt="" decoding="async">
       <canvas class="scene-gl" id="stageGl" aria-hidden="true"></canvas>
       <div class="scene-leg" id="sceneLeg" aria-hidden="true"></div>
       <div class="scene-shade"></div>
       <canvas class="scene-pile" id="stagePile" aria-hidden="true"></canvas>
       <div class="scene-items" id="sceneItems" aria-hidden="true"></div>
       <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
-      <button class="shr" id="shr" type="button" data-card="1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8L12 3.5 16.5 8M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b>Share</b></button><button class="wipe" id="wipe" type="button" data-wipe="1" hidden><i></i><span><kbd>X</kbd><b>Hold to clear</b></span></button>
+      <button class="shr" id="shr" type="button" data-card="1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8L12 3.5 16.5 8M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b>Share</b></button><button class="grow" id="grow" type="button" data-show="1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b>Full screen</b></button><button class="wipe" id="wipe" type="button" data-wipe="1" hidden><i></i><span><kbd>X</kbd><b>Hold to clear</b></span></button>
+      <button class="mapb" id="mapBtn" type="button" data-map="1" aria-label="Change the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5l5.5-2 6 2.5 5.5-2v12.5l-5.5 2-6-2.5-5.5 2zM9 4.5v12.5M15 7v12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><b id="mapName">Kings Canyon</b></button>
+      <div class="held" id="heldBox" hidden><button type="button" data-turn="-1" aria-label="Item before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><p><b id="heldName"></b><span id="heldCost"></span></p><button type="button" data-turn="1" aria-label="Next item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
+      <div class="gala" id="gala" hidden><div class="g-say"><p class="title" id="galaTitle"></p><p class="g-has" id="galaHas"></p></div><div class="g-buy"><p class="price" id="galaPrice"></p><button class="go" id="galaGo" type="button"></button></div></div>
+      <button class="g-x" id="galaX" type="button" data-show="0" aria-label="Close full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
       <i class="rim" aria-hidden="true"></i>
     </div>
     <div class="plate">
@@ -75,7 +79,7 @@
   </section>
 </main>
 <section class="made" id="made" aria-labelledby="madeTitle"><div class="md-in">
-  <div class="md-stage" aria-hidden="true"><img class="md-post" src="./assets/made-0.webp?v=740" alt="" decoding="async" fetchpriority="low"><canvas></canvas></div>
+  <div class="md-stage" aria-hidden="true"><img class="md-post" src="./assets/made-0.webp?v=750" alt="" decoding="async" fetchpriority="low"><canvas></canvas></div>
   <div class="md-copy"><h2 id="madeTitle">How your account is made</h2>
     <ol class="md-steps">
       <li class="on"><button type="button"><b>A real account</b><span><i>We start with an existing Apex account. It's the base for your build.</i></span></button></li>
@@ -90,13 +94,13 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><p></p><button type="button">Undo</button></div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-in" id="sheetIn"></div></dialog>
 <noscript><p class="nojs">This page needs JavaScript. You can also order on <a href="https://discord.gg/apexcheap">Discord</a>.</p></noscript>
-<script src="./assets/flow.js?v=740"></script>
-<script defer src="./assets/live.js?v=740"></script>
-<script src="./assets/catalog.js?v=740"></script>
-<script src="./assets/apex.js?v=740"></script>
-<script src="./assets/d3.js?v=740"></script><script src="./assets/mesh.js?v=740"></script><script src="./assets/rx.js?v=740"></script><script src="./assets/real.js?v=740"></script><script src="./assets/act.js?v=740"></script><script src="./assets/turn.js?v=740"></script><script src="./assets/pile.js?v=740"></script><script src="./assets/scene.js?v=740"></script>
-<script src="./assets/pick.js?v=740"></script>
-<script src="./assets/build.js?v=740"></script>
-<script defer src="./assets/made.js?v=740"></script>
+<script src="./assets/flow.js?v=750"></script>
+<script defer src="./assets/live.js?v=750"></script>
+<script src="./assets/catalog.js?v=750"></script>
+<script src="./assets/apex.js?v=750"></script>
+<script src="./assets/d3.js?v=750"></script><script src="./assets/mesh.js?v=750"></script><script src="./assets/rx.js?v=750"></script><script src="./assets/real.js?v=750"></script><script src="./assets/act.js?v=750"></script><script src="./assets/turn.js?v=750"></script><script src="./assets/pile.js?v=750"></script><script src="./assets/scene.js?v=750"></script>
+<script src="./assets/pick.js?v=750"></script>
+<script src="./assets/build.js?v=750"></script>
+<script defer src="./assets/made.js?v=750"></script>
 </body>
 </html>
