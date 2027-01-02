@@ -2,11 +2,13 @@
    It plays by itself when it is in view, the steps jump to their place in it, and it uses what the visitor picked. */
 (()=>{"use strict";
 const box=document.getElementById("made");if(!box)return;
-const V="?v=730",$=s=>box.querySelector(s),$$=s=>[...box.querySelectorAll(s)],cv=$("canvas"),stage=$(".md-stage"),steps=$$(".md-steps li"),bars=$$(".md-bars button"),mail=$(".md-mail");
+const V="?v=740",$=s=>box.querySelector(s),$$=s=>[...box.querySelectorAll(s)],cv=$("canvas"),stage=$(".md-stage"),steps=$$(".md-steps li"),bars=$$(".md-bars button"),post=$(".md-post");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=matchMedia("(max-width:760px),(hover:none) and (pointer:coarse)").matches,fine=matchMedia("(hover:hover)").matches;
 const narrow=matchMedia("(max-width:900px),(max-aspect-ratio:1/1)"),phone=()=>narrow.matches;
-const STEP=[0,3.85,8.05,12.35],END=17.6,MAIL=14.3;
-let B=null,wait=null,t=0,to=null,rate=0,on=false,seen=false,raf=0,last=0,cur=-1,mine="",skip=null,done=false,drag=0,spin=0,held=null,dlg=null,slow=0,cnt=0,bad=0,dpr=0,late=0;
+const STEP=[0,3.85,8.05,12.35],END=17.6;
+let B=null,wait=null,t=0,to=null,rate=0,on=false,seen=false,raf=0,last=0,cur=-1,mine="",skip=null,done=false,drag=0,spin=0,held=null,dlg=null,slow=0,cnt=0,sum=0,was=0,fixed=false,dpr=0,late=0,warm=false;
+/* the picture of the closed cube: points per unit, where its corner lies from the middle of the scene, its width */
+const POST={u:180,x:-326,y:-110,w:678};
 
 /* what goes into the cube: the visitor's own picks, or a fair example */
 const A="./assets/",art=s=>small?s.replace(/assets\/(art|build)\//,"assets/$1-m/"):s;
@@ -19,29 +21,31 @@ async function fill(){const o=order(),n=o.names||[],m=(o.total||0)-Math.min(2,n.
  say.textContent=two.length?`We buy ${[...two,...(m>0?[`${m} more`]:[])].join(", ").replace(/, ([^,]*)$/," and $1")} and add ${many?"them":"it"} to that account.`:o.total?"We add what you picked to that account.":said;if(k===mine)return;mine=k;late=0;skip=B.room(o.items.length);await B.fill({leg:o.leg,src:`${A}legends/${o.leg}-h${small?"s":""}.webp${V}`,items:o.items})}
 
 const script=s=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=s;e.async=true;e.onload=ok;e.onerror=()=>no(Error(s));document.head.append(e)});
-const rest=()=>new Promise(f=>window.requestIdleCallback?requestIdleCallback(()=>f(),{timeout:400}):setTimeout(f,40));
-function still(){box.classList.add("flat");const i=new Image();i.alt="";i.decoding="async";i.src=`${A}made.webp${V}`;cv.replaceWith(i)}
+const pic=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error(s));i.src=s});
+function still(){box.classList.add("flat");const i=new Image();i.alt="";i.decoding="async";i.src=`${A}made.webp${V}`;cv.replaceWith(i);if(post)post.remove()}
 function load(){return wait||(wait=(async()=>{
  if(calm||!window.WebGL2RenderingContext)throw 0;
- const[,b]=await Promise.all([script(`${A}box.js${V}`),fetch(`${A}cube.bin${V}`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}),document.fonts&&document.fonts.load?document.fonts.load('700 40px "Archivo"').catch(()=>{}):0]);
- await rest();B=AC_BOX.make(cv,{parts:b,small});await rest();size();await fill();for(let i=0;i<60&&B.left>0;i++)await new Promise(f=>setTimeout(f,50));
- /* every moment of it is drawn once out of sight, so nothing has to be prepared while it plays */
- B.pose(0,0);await B.ready();for(const x of[1.6,5.2,10.2,14,0]){B.pose(x,x);B.draw();await rest()}
+ const[,b,env]=await Promise.all([script(`${A}box.js${V}`),fetch(`${A}cube.bin${V}`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}),pic(`${A}cube-light.webp${V}`)]);
+ /* the cube itself is enough to begin: the pictures arrive while the lid opens */
+ B=AC_BOX.make(cv,{parts:b,env,small});size();fill().catch(()=>{});await B.ready();B.pose(0,performance.now()/1000);B.draw();
  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();B=null;still()},{once:true});
- new ResizeObserver(()=>{if(B&&size())kick()}).observe(stage);box.classList.add("ready");kick()})().catch(e=>{if(e)console.warn("made",e.message||e);B=null;still()}))}
-function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return false;const cap=Math.sqrt((small?1.25e6:2.3e6)/(w*h));dpr=Math.max(.8,Math.min(devicePixelRatio||1,2,cap)*(1-.22*slow));if(phone())B.size(w,h,dpr,0,h*.035,.93);else{/* the scene stands between the text and the right edge */const c=$(".md-copy"),x=c.offsetLeft+c.offsetWidth,m=x+(w-x)*.46;B.size(w,h,dpr,m-w/2,-h*.008,1,2*Math.min(m-x,w-m)*1.05)}return true}
+ box.classList.add("ready");warm=true;kick()})().catch(e=>{if(e)console.warn("made",e.message||e);B=null;still()}))}
+/* the closed cube stands there as a picture from the first moment, exactly where the film will draw it */
+const where=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return null;if(phone())return[w,h,0,h*.035,.93,w];/* the scene stands between the text and the right edge */const c=$(".md-copy"),x=c.offsetLeft+c.offsetWidth,m=x+(w-x)*.46;return[w,h,m-w/2,-h*.008,1,2*Math.min(m-x,w-m)*1.05]};
+function hang(){const p=where();if(!p||!post)return;const[w,h,ox,oy,k,vw]=p,tall=w/h/k<1.15,u=h/Math.max((tall?4.95:5.15)/k,(tall?3.3:3)*h/vw),s=u/POST.u;post.style.cssText=`width:${(POST.w*s).toFixed(1)}px;left:${(w/2+ox+POST.x*s).toFixed(1)}px;top:${(h/2+oy+POST.y*s+(tall?0:.150*u)).toFixed(1)}px`}
+function size(){const p=where();if(!p)return false;const[w,h,ox,oy,k,vw]=p,cap=Math.sqrt((small?1.25e6:2.3e6)/(w*h));dpr=Math.max(.8,Math.min(devicePixelRatio||1,2,cap)*(1-.22*slow));B.size(w,h,dpr,ox,oy,k,vw);return true}
 
 /* ---- time ---- */
 const mark=()=>{const i=t>=STEP[3]?3:t>=STEP[2]?2:t>=STEP[1]?1:0;if(i!==cur){cur=i;steps.forEach((s,n)=>{s.classList.toggle("on",n===i);s.classList.toggle("past",n<i);s.firstElementChild.setAttribute("aria-current",n===i?"step":"false")});bars.forEach((s,n)=>s.setAttribute("aria-current",n===i?"step":"false"))}
  for(let n=0;n<4;n++){const a=STEP[n],b=n<3?STEP[n+1]:END,k=Math.max(0,Math.min(1,(t-a)/(b-a))).toFixed(3);steps[n].style.setProperty("--p",k);if(bars[n])bars[n].style.setProperty("--p",k)}
- mail.classList.toggle("in",t>=MAIL&&!(t>=END-.05&&phone()));const d=t>=END-.05;if(d!==done){done=d;box.classList.toggle("done",d)}};
+ const d=t>=END-.05;if(d!==done){done=d;box.classList.toggle("done",d)}};
 function frame(now){raf=0;if(!B||!on)return;const ms=now-last,dt=Math.min(.05,ms/1000);last=now;
  if(to!==null){t+=rate*dt;if(rate>=0?t>=to:t<=to){t=to;to=null}}else if(t<END){/* wait for a picture that is still on its way */if((t>.85&&t<3.5&&!B.leg||t>3.9&&t<4.2&&B.left>0)&&late<4)late+=dt;else t=Math.min(END,t+dt);if(skip&&t>skip[0]&&t<skip[1])t=skip[1]}
  /* a push with the finger or the mouse turns the cube, then it settles back */
  if(!held){spin*=Math.exp(-dt*3.2);drag+=spin*dt;const back=Math.abs(spin)<.6?1-Math.exp(-dt*2.6):0;drag-=drag*back}
- B.drag=drag;B.pose(t,now/1000);B.draw();mark();
- /* if the device cannot keep up, draw fewer points, not fewer frames */
- if(ms<200&&slow<2){cnt++;if(ms>25)bad++;if(cnt>=80){if(bad>44){slow++;size()}cnt=bad=0}}
+ B.drag=drag;B.pose(t,now/1000);B.draw();if(warm&&t>.12)warm=B.warm();mark();
+ /* if the device cannot keep up, draw fewer points, not fewer frames. A phone that saves its battery shows 30 a second whatever we do: then the picture stays sharp */
+ if(ms<200&&slow<2&&!fixed){sum+=ms;if(++cnt>=45){const a=sum/cnt;sum=cnt=0;if(was&&a>was*.88){slow=0;fixed=true;size()}else if(a>22){was=a;slow++;size()}else was=0}}
  kick()}
 function kick(){if(!raf&&B&&on&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
@@ -56,7 +60,10 @@ stage.addEventListener("pointermove",e=>{if(!held)return;const w=stage.clientWid
 for(const n of["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(n,()=>{if(held){if(performance.now()-held.at>90)spin=0;spin=Math.max(-9,Math.min(9,spin));held=null}});
 
 /* ---- when it may run ---- */
-new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting&&!wait)load()},{rootMargin:"900px 0px"}).observe(box);
+/* first the page itself: the cube starts to get ready when everything above it is done, or as soon as somebody scrolls towards it */
+const over=document.querySelector('[data-made="open"]');
+function near(){if(near.on)return;near.on=1;new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting&&!wait){o.disconnect();load()}},{rootMargin:over?"250px 0px":"1500px 0px"}).observe(box)}
+if(document.readyState==="complete")setTimeout(near,1200);else addEventListener("load",()=>setTimeout(near,1600),{once:true});addEventListener("scroll",()=>setTimeout(near,60),{once:true,passive:true});
 const look=new IntersectionObserver(e=>{const x=e[e.length-1];seen=x.isIntersecting&&(x.intersectionRatio>.4||x.intersectionRect.height>innerHeight*.45);if(dlg&&dlg.open)return;if(seen)start();else if(!x.isIntersecting||x.intersectionRatio<.12){on=false;stop()}},{threshold:[0,.12,.25,.4,.55,.7]});look.observe(box);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else kick()});
 
@@ -71,5 +78,7 @@ for(const a of document.querySelectorAll('a[href="#made"]'))a.addEventListener("
 document.addEventListener("click",e=>{const b=e.target.closest("[data-made]");if(!b)return;const w=b.dataset.made;if(w==="open"){e.preventDefault();openFilm()}else if(w==="done"&&dlg&&dlg.open){e.preventDefault();dlg.close()}});
 for(const b of document.querySelectorAll('[data-made="open"]'))for(const n of["pointerenter","touchstart","focus"])b.addEventListener(n,()=>load(),{once:true,passive:true});
 if(location.hash==="#how"&&document.querySelector('[data-made="open"]')){history.replaceState(null,"",location.pathname+location.search);openFilm()}
-mark();
+hang();new ResizeObserver(()=>{hang();if(B&&size())kick()}).observe(stage);mark();
+/* the files wait in the browser's store before anyone presses the button */
+if(document.querySelector('[data-made="open"]')&&!calm)addEventListener("load",()=>setTimeout(()=>{for(const f of["box.js","cube.bin","cube-light.webp"])fetch(A+f+V,{priority:"low"}).catch(()=>{})},1800),{once:true});
 window.AC_MADE={open:openFilm,start,get t(){return t},get film(){return B},go,hold(v){on=false;stop();t=v;to=null;B.pose(t,t+20);B.draw();mark()}}})();

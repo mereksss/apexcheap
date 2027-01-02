@@ -1,7 +1,7 @@
 /* Shop filters, picture categories, and the full account view. */
 (()=>{
 "use strict";
-const $=id=>document.getElementById(id),R=Math,E=marketEscape,{ART,look,money,lines,turn,box,still,FACE,legSrc,legName,face,fit,isGun,PW,arrive,LITE,SM}=AC,legH=l=>`./assets/legends/${l}-h${LITE?"s":""}.webp`;
+const $=id=>document.getElementById(id),R=Math,E=marketEscape,{ART,look,money,lines,turn,box,still,FACE,legSrc,legName,face,fit,isGun,PW,arrive,LITE,SM}=AC,legH=l=>`./assets/legends/${l}-h${LITE?"s":""}.webp?v=740`;
 const LEG={raptor:"Raptor's Claw",shards:"Shards",bangalore:"Bangalore",horizon:"Horizon",wraith:"Wraith",valkyrie:"Valkyrie",bloodhound:"Bloodhound",lifeline:"Lifeline",pathfinder:"Pathfinder",octane:"Octane",mirage:"Mirage",caustic:"Caustic",gibraltar:"Gibraltar",revenant:"Revenant",rampart:"Rampart",wattson:"Wattson",crypto:"Crypto",loba:"Loba",seer:"Seer",ash:"Ash",fuse:"Fuse",buster:"Buster Sword"};
 let list=[],own="",season=0,price="",plat="";
 const has=(a,g)=>{const L=look(a.id);return L.all.some(x=>x.group===g)||L.also.includes(g)};
@@ -57,8 +57,9 @@ function place(it){
  if(it.sort==="H")return fit(it,gx+g.width*(slim?.5:.3),gy+g.height*.5,g.width*(slim?.8:.5),g.height*(slim?1:.98),[it.ang||0],1.4);
  if(gun)return fit(it,gx+g.width*(slim?.5:.52),gy+g.height*(slim?.54:.5),g.width*(slim?.96:.93),g.height*(slim?.94:.92),[it.ang],1.5);
  if(tall(it))return fit(it,gx+g.width*(slim?.5:.55),gy+g.height*.52,g.width*.62,g.height*(slim?1.04:1.06),[0]);
- const wants=isGun(it)?[-12]:[-46,46],mw=g.width*(slim?.92:.52),mh=g.height*(slim?.76:.9);
- return fit(it,gx+g.width*(slim?.52:.36),gy+g.height*(slim?.56:.5),R.min(mw,760),mh,wants,1.5);
+ if(slim&&it.group==="shards")return fit(it,gx+g.width*.75,gy+g.height*.70,g.width*.50,g.height*.52,[0],1.2);
+ const wants=isGun(it)?[-12]:[-46,46],mw=g.width*(slim?.92:.52),mh=g.height*(slim?.66:.9);
+ return fit(it,gx+g.width*(slim?.54:.36),gy+g.height*(slim?.65:.5),R.min(mw,760),mh,wants,1.5);
 }
 /* the Legend in the scene: comes in with the ability on their Q, and can use it again */
 let leg=null,base=null,move=null,arf=0,alast=0,later=0;
@@ -126,7 +127,7 @@ function show(a){
  openId=Number(a.id);const L=look(a.id),s=APEX.seasons(a),kind=rank,names=["Mythics","Mythic weapons and prestige skins","Reactive skins","Legendary skins"],extra=APEX.named(a).filter(n=>/\(|\d/.test(n)||!L.items.some(x=>x.label&&n.toLowerCase().includes(x.label.toLowerCase()))),also=extra.length?`<p>Also on it: ${extra.map(E).join(", ")}</p>`:"";
  home=L.leg;{const l=L.all.filter(x=>x.label),f=l[0];items=l.map((x,i)=>[x,i]).sort((p,q)=>(q[0]===f)-(p[0]===f)||kind(p[0])-kind(q[0])||p[1]-q[1]).map(x=>x[0])}
  const known=window.acShows(a);insp.classList.toggle("bare",!known);if(!known)items=L.items.slice(0,1).map(x=>({...x,label:x.label||""}));
- {const l=lines(a),c0=code(a);$("accountModalTitle").innerHTML=(c0?`<small>#${c0}</small>`:"")+E(l[0]||a.title)+(l[1]?`<span>${E(l.slice(1).join(" "))}</span>`:"")}
+ {const w=AC.words(a),c0=code(a);$("accountModalTitle").innerHTML=(c0?`<small>#${c0}</small>`:"")+E(w.own.join(", ")||w.rk[0]||a.title)+(w.rk.length&&w.own.length?`<span>${E(w.rk.join(" "))}</span>`:"")}
  $("inspectLeads").innerHTML=APEX.leads(a.id).slice(0,1).map(t=>`<li>${t}</li>`).join("");
  $("inspectTrack").innerHTML=APEX.stats(a).map(t=>`<div${t.best?' class="top"':""}><dd>${t.text}</dd><dt>${t.label}${t.best?", best in the shop":""}</dt></div>`).join("");
  $("inspectSeas").innerHTML=Object.keys(s).length?acSeasonList(a,40):"";$("inspectSeas").classList.toggle("many",Object.keys(s).length>4);

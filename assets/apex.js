@@ -21,10 +21,12 @@ const PLAT={pc:/\bpc\b|\bea\b|steam/i,playstation:/psn|playstation|ps[45]/i,xbox
 /* the owner, 31 December 2026: every account works on every platform */
 function runsOn(){return true}
 const num=s=>{const m=String(s||"").match(/([\d,.]+)\s*([kKmM]?)/);return m?Number(m[1].replace(/,/g,""))*({k:1e3,m:1e6}[m[2].toLowerCase()]||1):0};
-function kills(a){try{const n=num(window.ac15ExtractStats(a).kills);return n<100?0:n}catch(e){return 0}}
+/* all kills of the account, not those of one Legend: "11,912 Total Kills" or "Career kills: 16,079" */
+const allKills=a=>{const d=String(a.details||""),m=d.match(/([\d,]{3,}(?:\.\d+)?[km]?)\s+(?:total|career|lifetime)\s+kills/i)||d.match(/(?:total|career|lifetime)\s+kills\s*[:\u2013-]?\s*([\d,]{3,}(?:\.\d+)?[km]?)/i);return m?m[1]:""};
+function kills(a){try{const n=num(allKills(a)||window.ac15ExtractStats(a).kills);return n<100?0:n}catch(e){return 0}}
 /* stat trackers, read from the listing text */
 function stats(a){let v={};try{v=window.ac15ExtractStats(a)}catch(e){}
- const d=String(a.details||""),rankedKd=/ranked\s+k\s*\/\s*d/i.test(d);
+ if(allKills(a))v={...v,kills:allKills(a)};const d=String(a.details||""),rankedKd=/ranked\s+k\s*\/\s*d/i.test(d);
  {const w=d.match(/career wins:?\s*([\d,]+)/i)||d.match(/([\d,]+)\s+career wins/i)||d.match(/([\d,]+)\s+ranked wins/i);if(w)v={...v,wins:w[1]}}
  /* "20 kills" and "4K damage" are badges, not a career */if(num(v.damage)<2e4&&!/(?:total|career|lifetime)\s+damage/i.test(d))v={...v,damage:""};if(num(v.kills)<100&&!/(?:total|career|lifetime)\s+kills/i.test(d))v={...v,kills:""};
  return[["level","Level",a.level],["mythics","Mythics",a.mythics],["kills","Career kills",v.kills],["damage","Career damage",v.damage],["wins",/ranked wins/i.test(d)&&!/career wins/i.test(d)?"Ranked wins":"Career wins",v.wins],["kd",rankedKd?"Ranked K/D":"Lifetime K/D",v.kd],["legendary","Legendary skins",v.legendary]]
